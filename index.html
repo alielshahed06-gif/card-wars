@@ -79,7 +79,7 @@ button{font-family:inherit}
 .card.t-spell{border-color:#7a6bb8;background:linear-gradient(180deg,#241f38,#131022)}
 .card .cost{position:absolute;top:3px;right:3px;width:20px;height:20px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffe9a8,#c08f2e);
   color:#1a1206;font-weight:800;font-size:12px;display:flex;align-items:center;justify-content:center;z-index:4;border:1px solid #7d5c17}
-.card .art{height:34%;display:flex;align-items:center;justify-content:center;font-size:26px;background:radial-gradient(circle at 50% 38%,rgba(255,255,255,.14),rgba(0,0,0,.38) 72%);
+.card .art{height:30%;display:flex;align-items:center;justify-content:center;font-size:26px;background:radial-gradient(circle at 50% 38%,rgba(255,255,255,.14),rgba(0,0,0,.38) 72%);
   border-bottom:1px solid rgba(255,255,255,.07)}
 .card .nm{font-size:10.5px;font-weight:800;line-height:1.15;padding:2px 3px 0;text-align:center;color:#fff3d6;direction:rtl}
 .card .en{font-size:7.5px;color:#8fa0b8;text-align:center;direction:ltr;letter-spacing:.2px;line-height:1}
@@ -104,9 +104,9 @@ button{font-family:inherit}
 @keyframes floatUp{0%{opacity:0;transform:translateY(6px) scale(.8)}25%{opacity:1}100%{opacity:0;transform:translateY(-28px) scale(1.1)}}
 
 /* ---------- hand + controls ---------- */
-.handzone{flex:0 0 auto;display:flex;gap:6px;align-items:flex-end;min-height:118px}
+.handzone{flex:0 0 auto;display:flex;gap:6px;align-items:flex-end;min-height:152px}
 .hand{display:flex;gap:6px;overflow-x:auto;overflow-y:visible;padding:8px 2px 4px;flex:1;scrollbar-width:thin}
-.hand .card{width:92px;height:128px;flex:0 0 auto}
+.hand .card{width:100px;height:152px;flex:0 0 auto}
 .controls{display:flex;flex-direction:column;gap:5px;flex:0 0 auto;align-items:stretch;justify-content:flex-end}
 .btn{border:1px solid #6b5527;background:linear-gradient(180deg,#3a2f18,#241d0f);color:#ffe6b0;border-radius:10px;
   padding:7px 12px;font-size:12px;font-weight:800;cursor:pointer;transition:.15s;white-space:nowrap}
@@ -115,7 +115,7 @@ button{font-family:inherit}
 .btn.primary{background:linear-gradient(180deg,#8a6a22,#5a4414);border-color:var(--gold2);color:#fff8e2}
 .btn.small{padding:4px 8px;font-size:11px}
 .btn.ghost{background:#141b26;border-color:#33415a;color:#c8d4e4}
-.tip{font-size:10px;color:var(--dim);text-align:center;min-height:12px}
+.tip{font-size:11px;color:#c3cfdf;text-align:center;min-height:14px;line-height:1.35}
 .log{position:fixed;inset:auto 8px 8px 8px;max-height:38vh;background:#0c111acc;border:1px solid #2b3a4d;border-radius:12px;
   padding:8px 10px;overflow-y:auto;font-size:11px;line-height:1.5;display:none;z-index:60;backdrop-filter:blur(3px)}
 .log.open{display:block}
@@ -1003,11 +1003,11 @@ function renderHand(){
         sel = { kind:'hand', idx:idx };
         selLane = null;
         render();
-        if(cd.type === 'spell') showTip('اضغط "العب" عشان تلعب التعويذة.');
+        if(cd.type === 'spell') showTip('تعويذة — ' + cd.text + ' اضغط "العب".');
         else {
           const lanes = playableLanes(st, 'p', idx);
           if(!lanes.length) showTip('مفيش لين ينفع للكارت ده دلوقتي.');
-          else showTip('اختار لين من اللوحة.');
+          else showTip(cd.name + ' — ' + cd.text + ' اختار لين من اللوحة.');
         }
       };
     })(i, C[card.id], el);

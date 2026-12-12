@@ -401,7 +401,7 @@ function loadArtPack(i, cb){
   };
   const next = function(j){
     if(j >= m.parts.length){ finish(); return; }
-    fetch(m.parts[j] + '?v=3').then(function(r){
+    fetch(m.parts[j] + '?v=edac911a').then(function(r){
       if(!r.ok) throw new Error('art ' + r.status);
       return r.text();
     }).then(function(t){ s += t.replace(/\s+/g, ''); next(j + 1); })

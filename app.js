@@ -76,7 +76,7 @@ def({ id:'treant', name:'حارس الأشجار', en:'Treant Warden', type:'cre
 def({ id:'spider', name:'عنكبوت الأوراق', en:'Leaf Spider', type:'creature', cost:3, atk:2, hp:4, land:'forest', icon:'🕷️',
   floop:{ cost:1, kind:'buffSelf', atk:1, def:1 }, text:'فلووب (1): +1/+1 لنفسه نهائي.' });
 def({ id:'witch', name:'ساحرة الطحالب', en:'Moss Witch', type:'creature', cost:3, atk:2, hp:3, land:'forest', icon:'🧹',
-  floop:{ cost:2, kind:'draw', n:1 }, text:'فلووب (2): اسحب كارت.' });
+  floop:{ cost:0, kind:'draw', n:1 }, text:'فلووب (ببلاش): اسحب كارت.' });
 def({ id:'leviathan', name:'عظيم الأعماق', en:'Deep Leviathan', type:'creature', cost:6, atk:6, hp:7, land:'sea', icon:'🐋',
   kw:['vengeance'], text:'انتقام: لما يموت، بيضرب اللي قتله بقوة هجومه.' });
 def({ id:'monarch', name:'ملك الغابة', en:'Grove Monarch', type:'creature', cost:5, atk:4, hp:5, land:'forest', icon:'🦌',
@@ -88,7 +88,7 @@ def({ id:'frog', name:'ضفدع القصب', en:'Reed Frog', type:'creature', co
 def({ id:'bear', name:'دبّ الغابة', en:'Grove Bear', type:'creature', cost:4, atk:4, hp:4, land:'forest', icon:'🐻',
   kw:['growth'], text:'نمو: +1 هجوم في أول كل دور ليك.' });
 def({ id:'owl', name:'بومة الحكمة', en:'Owl of Insight', type:'creature', cost:3, atk:2, hp:3, land:'forest', icon:'🦉',
-  kw:['flying'], floop:{ cost:1, kind:'draw', n:1 }, text:'طائر. فلووب (1): اسحب كارت.' });
+  kw:['flying'], floop:{ cost:0, kind:'draw', n:1 }, text:'طائر. فلووب (ببلاش): اسحب كارت.' });
 def({ id:'kelp', name:'عشب البحر', en:'Kelp Wall', type:'creature', cost:2, atk:1, hp:4, land:'sea', icon:'🐚',
   armor:1, text:'درع 1: كل ضربة عليه تقل 1.' });
 def({ id:'dryad', name:'حورية الأشجار', en:'Grove Dryad', type:'creature', cost:3, atk:2, hp:2, land:'forest', icon:'🧝',
@@ -353,7 +353,7 @@ const CINE = {};
 /* تحميل الأصول الكاملة في الخلفية (نسخة الموقع) */
 const ASSET_MAN = {"img": {"parts": ["assets/img.1.b64", "assets/img.2.b64", "assets/img.3.b64"], "order": ["pharaoh", "treeOfLife", "dragon"], "len": {"pharaoh": 129964, "treeOfLife": 191352, "dragon": 139480}, "mime": "image/webp"}, "vid": {"parts": ["assets/vid.1.b64", "assets/vid.2.b64", "assets/vid.3.b64", "assets/vid.4.b64"], "order": ["pharaoh", "treeOfLife", "dragon"], "len": {"pharaoh": 268736, "treeOfLife": 354636, "dragon": 248992}, "mime": "video/mp4"}};
 
-const ART_MAN = [{"parts": ["assets/b1.1.b64", "assets/b1.2.b64"], "order": ["creepingSands", "djinn", "ember", "falcon", "guard", "oasisSpring", "raider", "sage", "sandCamp", "sandstorm", "scarab", "scorpion", "sphinx", "trader", "vulture", "wyrm"], "len": {"creepingSands": 22232, "djinn": 21528, "ember": 27212, "falcon": 19000, "guard": 30224, "oasisSpring": 38144, "raider": 22936, "sage": 27520, "sandCamp": 29824, "sandstorm": 22432, "scarab": 31668, "scorpion": 25144, "sphinx": 21464, "trader": 36372, "vulture": 22904, "wyrm": 23828}, "mime": "image/webp"}];
+const ART_MAN = [{"parts": ["assets/b1.1.b64", "assets/b1.2.b64"], "order": ["creepingSands", "djinn", "ember", "falcon", "guard", "oasisSpring", "raider", "sage", "sandCamp", "sandstorm", "scarab", "scorpion", "sphinx", "trader", "vulture", "wyrm", "avalanche", "bull", "eagle", "forge", "fortress", "giant", "golem", "idol", "ironWill", "quarry", "ram", "reaper", "rockslide", "rune", "sentinel", "slinger", "stoneRain", "watchtower", "whirlwind", "wind"], "len": {"creepingSands": 22232, "djinn": 21528, "ember": 27212, "falcon": 19000, "guard": 30224, "oasisSpring": 38144, "raider": 22936, "sage": 27520, "sandCamp": 29824, "sandstorm": 22432, "scarab": 31668, "scorpion": 25144, "sphinx": 21464, "trader": 36372, "vulture": 22904, "wyrm": 23828, "avalanche": 36952, "bull": 35968, "eagle": 34988, "forge": 32740, "fortress": 39112, "giant": 40656, "golem": 40228, "idol": 36684, "ironWill": 39920, "quarry": 35824, "ram": 31644, "reaper": 32864, "rockslide": 36496, "rune": 34740, "sentinel": 34792, "slinger": 33256, "stoneRain": 31720, "watchtower": 32984, "whirlwind": 35908, "wind": 36328}, "mime": "image/webp"}];
 
 function loadPack(kind, cb){
   const m = ASSET_MAN[kind];
@@ -878,13 +878,31 @@ function attack(st, side, li, targetLi){
   return true;
 }
 
+function floopCost(cd){
+  if(!cd || !cd.floop) return 0;
+  return cd.floop.kind === 'draw' ? 0 : cd.floop.cost;
+}
+function floopBlockReason(st, side, li){
+  const s = st.sides[side];
+  const c = s.lanes[li].creature;
+  if(!c) return null;
+  const cd = C[c.id];
+  if(!cd.floop) return null;
+  if(cd.floop.kind === 'draw'){
+    if(s.hand.length >= HAND_LIMIT) return 'إيدك مليانة (' + HAND_LIMIT + ') — مش هتقدر تسحب';
+    if(!s.deck.length) return 'الديك خلص — مفيش كروت تسحبها';
+  }
+  if(s.ap < floopCost(cd)) return 'محتاج ' + floopCost(cd) + ' نقطة عمل';
+  return null;
+}
 function canFloop(st, side, li){
   const s = st.sides[side];
   const c = s.lanes[li].creature;
   if(!c || c.tapped || st.over) return false;
   const cd = C[c.id];
   if(!cd.floop) return false;
-  return s.ap >= cd.floop.cost;
+  if(floopBlockReason(st, side, li)) return false;
+  return s.ap >= floopCost(cd);
 }
 
 function floopDests(st, side, li, includeOccupied){
@@ -905,7 +923,7 @@ function floop(st, side, li, destLi){
   const f = cd.floop;
   if(f.kind === 'move'){
     if(destLi == null || destLi === li) return false;
-    s.ap -= f.cost;
+    s.ap -= floopCost(cd);
     c.tapped = true;
     const other2 = s.lanes[destLi].creature;
     s.lanes[li].creature = other2 || null;
@@ -915,7 +933,7 @@ function floop(st, side, li, destLi){
     else log(st, C[c.id].name + ' اتحرك للين ' + (destLi+1) + '.');
     return true;
   }
-  s.ap -= f.cost;
+  s.ap -= floopCost(cd);
   c.tapped = true;
   st.events.push({ t:'floop', side:side, li:li });
   log(st, C[c.id].name + ' عمل فلووب.');
@@ -1706,10 +1724,15 @@ function actionChips(li, creature){
   if(canFloop(st, 'p', li)){
     const f = C[creature.id].floop;
     if(f.kind === 'move'){
-      mk('➜ تحرّك (' + f.cost + ')', '', function(){ mode = { kind:'moveDest', li:li, dests:floopDests(st, 'p', li, true) }; render(); });
+      mk('➜ تحرّك (' + floopCost(C[creature.id]) + ')', '', function(){ mode = { kind:'moveDest', li:li, dests:floopDests(st, 'p', li, true) }; render(); });
     } else {
-      mk('✨ فلووب (' + (f.cost ? f.cost : 'ببلاش') + ')', '', function(){ doAction({ type:'floop', side:'p', li:li }); });
+      mk('✨ فلووب (' + (floopCost(C[creature.id]) ? floopCost(C[creature.id]) : 'ببلاش') + ')', '', function(){ doAction({ type:'floop', side:'p', li:li }); });
     }
+  }
+  else if(C[creature.id].floop && floopBlockReason(st, 'p', li)){
+    const reason = floopBlockReason(st, 'p', li);
+    const bt = mk('✨ فلووب — ' + reason, 'ghost', function(){ showTip(reason, true); });
+    bt.disabled = true;
   }
   mk('🔥 دمّر', 'danger', function(){
     if(st.active !== 'p' || st.over) return;

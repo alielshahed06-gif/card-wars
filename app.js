@@ -1543,7 +1543,9 @@ function showPreview(card, o){
   const p = $('preview');
   if(!p) return;
   const built = cardHtml(card, { big:true, board:o.board, side:o.side, li:o.li });
-  p.innerHTML = '<div class="' + built.cls + '">' + built.html + '</div>';
+  const cd = C[card.id] || {};
+  const cap = (heroArt(card.id) && cd.text) ? '<div class="pvtext">' + cd.text + '</div>' : '';
+  p.innerHTML = '<div class="' + built.cls + '">' + built.html + '</div>' + cap;
   p.classList.add('show');
 }
 function hidePreview(){ const p = $('preview'); if(p) p.classList.remove('show'); }
@@ -2134,7 +2136,9 @@ function showCardInfo(card, side, li){
   const built = cardHtml(card, { big:true, board:true, side:side, li:li });
   $('modal').innerHTML = '<div class="box"><div class="' + built.cls + '">' + built.html + '</div>' +
     '<p class="sub">هجوم ' + atkOf(st, side, li) + ' · صحة ' + hpOf(st, side, li) + '/' + maxHpOf(st, side, li) +
-    ' · أرض ' + LAND[cd.land].ar + '</p><button class="btn" id="closeInfo">تمام</button></div>';
+    ' · أرض ' + LAND[cd.land].ar + '</p>' +
+    ((heroArt(card.id) && cd.text) ? '<p class="ctext">' + cd.text + '</p>' : '') +
+    '<button class="btn" id="closeInfo">تمام</button></div>';
   $('modal').style.display = 'flex';
   $('closeInfo').onclick = function(){ $('modal').style.display = 'none'; };
 }

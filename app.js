@@ -56,7 +56,7 @@ def({ id:'vulture', name:'نسر الكثبان', en:'Dune Vulture', type:'creat
 def({ id:'sphinx', name:'أبو الهول الرملي', en:'Sand Sphinx', type:'creature', cost:6, atk:6, hp:6, land:'desert', icon:'🦁',
   floop:{ cost:3, kind:'damageAllEnemy', n:1 }, text:'فلووب (3): 1 ضرر لكل مخلوقات الخصم.' });
 def({ id:'nomad', name:'بدويّ الكثبان', en:'Dune Nomad', type:'creature', cost:2, atk:2, hp:2, land:'field', icon:'🐪',
-  floop:{ cost:1, kind:'move' }, text:'فلووب (1): اتحرك لأي لين فاضي عندك.' });
+  floop:{ cost:1, kind:'move' }, text:'فلووب (1): اتحرك لأي لين عندك — لو فيها وحش بيتبادلوا مكان.' });
 def({ id:'ember', name:'جمرة الصحراء', en:'Desert Ember', type:'creature', cost:3, atk:3, hp:1, land:'desert', icon:'🔥',
   kw:['haste'], text:'سرعة: يهجم أول دور ينزل فيه.' });
 def({ id:'grub', name:'يرقة رملية', en:'Sand Grub', type:'creature', cost:1, atk:1, hp:1, land:'desert', icon:'🐛',
@@ -887,9 +887,13 @@ function canFloop(st, side, li){
   return s.ap >= cd.floop.cost;
 }
 
-function floopDests(st, side, li){
+function floopDests(st, side, li, includeOccupied){
   const out = [];
-  for(let i=0;i<LANES;i++) if(i !== li && !st.sides[side].lanes[i].creature) out.push(i);
+  for(let i=0;i<LANES;i++){
+    if(i === li) continue;
+    if(st.sides[side].lanes[i].creature && !includeOccupied) continue;
+    out.push(i);
+  }
   return out;
 }
 
@@ -900,13 +904,15 @@ function floop(st, side, li, destLi){
   const cd = C[c.id];
   const f = cd.floop;
   if(f.kind === 'move'){
-    if(destLi == null || s.lanes[destLi].creature) return false;
+    if(destLi == null || destLi === li) return false;
     s.ap -= f.cost;
     c.tapped = true;
-    s.lanes[li].creature = null;
+    const other2 = s.lanes[destLi].creature;
+    s.lanes[li].creature = other2 || null;
     s.lanes[destLi].creature = c;
-    st.events.push({ t:'move', side:side, from:li, to:destLi });
-    log(st, C[c.id].name + ' اتحرك للين ' + (destLi+1) + '.');
+    st.events.push({ t:'move', side:side, from:li, to:destLi, swap:!!other2 });
+    if(other2) log(st, C[c.id].name + ' اتبادل مكانه مع ' + C[other2.id].name + '.');
+    else log(st, C[c.id].name + ' اتحرك للين ' + (destLi+1) + '.');
     return true;
   }
   s.ap -= f.cost;
@@ -1610,7 +1616,8 @@ function highlightFor(side, li){
     for(let i=0;i<mode.targets.length;i++) if(mode.targets[i].side === side && mode.targets[i].li === li) return ' target';
   }
   if(mode.kind === 'attackTarget' && side === 'a') return ' target';
-  if(mode.kind === 'moveDest' && side === 'p' && mode.dests.indexOf(li) >= 0) return ' target';
+  if(mode.kind === 'moveDest' && side === 'p' && mode.dests.indexOf(li) >= 0)
+    return st.sides.p.lanes[li].creature ? ' target swap' : ' target';
   return '';
 }
 
@@ -1688,7 +1695,7 @@ function actionChips(li, creature){
   if(canFloop(st, 'p', li)){
     const f = C[creature.id].floop;
     if(f.kind === 'move'){
-      mk('➜ تحرّك (' + f.cost + ')', '', function(){ mode = { kind:'moveDest', li:li, dests:floopDests(st, 'p', li) }; render(); });
+      mk('➜ تحرّك (' + f.cost + ')', '', function(){ mode = { kind:'moveDest', li:li, dests:floopDests(st, 'p', li, true) }; render(); });
     } else {
       mk('✨ فلووب (' + f.cost + ')', '', function(){ doAction({ type:'floop', side:'p', li:li }); });
     }

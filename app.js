@@ -687,13 +687,59 @@ function applyOnPlay(st, side, li, e){
   checkWin(st);
 }
 
-function playCard(st, side, handIdx, li){
-  if(st.over) return false;
-  if(!canPlay(st, side, handIdx, li)) return false;
+function sacSumOf(st, side, sac){
+  const s = st.sides[side];
+  let sum = 0;
+  const lis = [];
+  for(let i=0;i<(sac||[]).length;i++){
+    const k = parseInt(sac[i], 10);
+    if(!(k >= 0 && k < LANES)) continue;
+    if(lis.indexOf(k) >= 0) continue;
+    const c = s.lanes[k].creature;
+    if(!c) continue;
+    lis.push(k);
+    sum += (C[c.id].cost || 0);
+  }
+  return { sum: sum, lis: lis };
+}
+
+function canPlayWithSac(st, side, handIdx, li, sac){
   const s = st.sides[side];
   const card = s.hand[handIdx];
+  if(!card) return false;
+  const info = sacSumOf(st, side, sac);
+  if(!info.lis.length) return canPlay(st, side, handIdx, li);
+  const stash = [];
+  for(let i=0;i<info.lis.length;i++){ stash.push(s.lanes[info.lis[i]].creature); s.lanes[info.lis[i]].creature = null; }
+  s.ap += info.sum;
+  const ok = canPlay(st, side, handIdx, li);
+  s.ap -= info.sum;
+  for(let i=0;i<info.lis.length;i++) s.lanes[info.lis[i]].creature = stash[i];
+  return ok;
+}
+
+function playCard(st, side, handIdx, li, sac){
+  if(st.over) return false;
+  const s = st.sides[side];
+  const card0 = s.hand[handIdx];
+  if(!card0) return false;
+  if(C[card0.id].type === 'spell') return false;
+  const info = sacSumOf(st, side, sac);
+  if(!canPlayWithSac(st, side, handIdx, li, info.lis)) return false;
+  if(info.lis.length){
+    const stash = [];
+    for(let i=0;i<info.lis.length;i++){ stash.push(s.lanes[info.lis[i]].creature); s.lanes[info.lis[i]].creature = null; }
+    for(let i=0;i<info.lis.length;i++){
+      s.lanes[info.lis[i]].creature = stash[i];
+      const nm = C[stash[i].id].name;
+      destroy(st, side, info.lis[i], null);
+      log(st, sideName(side) + ' ضحّى بـ' + nm + ' عشان ينزّل كارت أكبر.');
+    }
+  }
+  const card = s.hand[handIdx];
+  if(!card) return false;
   const cd = C[card.id];
-  s.ap -= cd.cost;
+  s.ap = Math.max(0, s.ap + info.sum - cd.cost);
   s.hand.splice(handIdx, 1);
   if(cd.type === 'creature'){
     card.dmg = 0; card.atkBuff = 0; card.defBuff = 0; card.tapped = false; card.frozen = false; card.noAttack = false;
@@ -963,7 +1009,7 @@ function applyAction(st, a){
     const card = st.sides[a.side].hand[a.handIdx];
     if(!card) return false;
     if(C[card.id].type === 'spell') return castSpell(st, a.side, a.handIdx, a.target || null);
-    return playCard(st, a.side, a.handIdx, a.li);
+    return playCard(st, a.side, a.handIdx, a.li, a.sac);
   }
   if(a.type === 'attack') return attack(st, a.side, a.li, a.targetLi);
   if(a.type === 'floop') return floop(st, a.side, a.li, a.destLi, a.target);
@@ -1669,10 +1715,16 @@ function render(){
   renderHand();
   renderControls();
   renderLog();
+  renderSacBar();
 }
 
 function highlightFor(side, li){
   if(!mode) return '';
+  if(mode.kind === 'sacPick' && side === 'p'){
+    if(mode.picked.indexOf(li) >= 0) return ' target';
+    if(st.sides.p.lanes[li].creature) return ' drop';
+    return '';
+  }
   if(mode.kind === 'place'){
     if(side === 'p' && li === mode.li) return ' drop';
     if(side === 'p' && canPlay(st, 'p', mode.handIdx, li)) return ' drop';
@@ -1687,6 +1739,44 @@ function highlightFor(side, li){
   if(mode.kind === 'moveDest' && side === 'p' && mode.dests.indexOf(li) >= 0)
     return st.sides.p.lanes[li].creature ? ' target swap' : ' target';
   return '';
+}
+
+function ownBoardCount(st){
+  let n = 0;
+  for(let i=0;i<LANES;i++) if(st.sides.p.lanes[i].creature) n++;
+  return n;
+}
+
+function renderSacBar(){
+  const bar = $('sacbar');
+  if(!mode || mode.kind !== 'sacPick'){ if(bar) bar.remove(); return; }
+  const card = st.sides.p.hand[mode.handIdx];
+  if(!card){ if(bar) bar.remove(); return; }
+  const cd = C[card.id];
+  let sum = 0;
+  for(let i=0;i<mode.picked.length;i++){
+    const c = st.sides.p.lanes[mode.picked[i]].creature;
+    if(c) sum += (C[c.id].cost || 0);
+  }
+  const total = sum + st.sides.p.ap;
+  const enough = total >= cd.cost;
+  let el = bar;
+  if(!el){ el = document.createElement('div'); el.id = 'sacbar'; el.className = 'sacbar'; document.body.appendChild(el); }
+  el.innerHTML = '<div class="sactxt">🗡 تضحية لـ <b>' + cd.name + '</b> · التكلفة ' + cd.cost +
+    ' · مجموعك <b>' + total + '</b>' + (enough ? ' ✓' : ' (ناقص ' + (cd.cost - total) + ')') + '</div>' +
+    '<button class="btn primary" id="sacgo"' + (enough ? '' : ' disabled') + '>نزّل الكارت</button>' +
+    '<button class="btn ghost" id="saccancel">إلغاء</button>';
+  const picked = mode.picked.slice();
+  const hid = mode.handIdx;
+  const go = $('sacgo');
+  if(go) go.onclick = function(){
+    if(!enough) return;
+    mode = { kind:'place', handIdx: hid, sac: picked, li: -1 };
+    render();
+    showTip('اختار لين من اللي مضوّي عشان تنزّل ' + cd.name + '.');
+  };
+  const cx = $('saccancel');
+  if(cx) cx.onclick = function(){ mode = null; sel = null; render(); };
 }
 
 function renderBoard(){
@@ -1766,6 +1856,7 @@ function actionChips(li, creature){
     b.textContent = label;
     b.onclick = function(ev){ ev.stopPropagation(); fn(); };
     chips.appendChild(b);
+    return b;
   };
   if(canAttack(st, 'p', li)){
     if(hasKw(creature, 'flying')) mk('⚔ هجوم على لين', '', function(){ mode = { kind:'attackTarget', li:li }; render(); });
@@ -1784,7 +1875,7 @@ function actionChips(li, creature){
   else if(C[creature.id].floop && floopBlockReason(st, 'p', li)){
     const reason = floopBlockReason(st, 'p', li);
     const bt = mk('✨ فلووب — ' + reason, 'ghost', function(){ showTip(reason, true); });
-    bt.disabled = true;
+    if(bt) bt.disabled = true;
   }
   mk('🔥 دمّر', 'danger', function(){
     if(st.active !== 'p' || st.over) return;
@@ -1831,10 +1922,15 @@ function renderHand(){
           }
         } else {
           const lanes = playableLanes(st, 'p', idx);
-          mode = { kind:'place', handIdx:idx, li:-1 };
-          const why = whyNot(idx);
-          if(why) showTip(why, true);
-          else showTip('اختار لين من اللي مضوّي (' + lanes.length + ' لين ينفع).');
+          if(st.sides.p.ap < cd.cost && ownBoardCount(st) > 0){
+            mode = { kind:'sacPick', handIdx:idx, picked: [] };
+            showTip('مش معاك نقاط كفاية (' + st.sides.p.ap + ' من ' + cd.cost + ') — اضغط على مخلوقات من طاولتك عشان تضحي بيها.');
+          } else {
+            mode = { kind:'place', handIdx:idx, li:-1 };
+            const why = whyNot(idx);
+            if(why) showTip(why, true);
+            else showTip('اختار لين من اللي مضوّي (' + lanes.length + ' لين ينفع).');
+          }
         }
         render();
       };
@@ -2232,8 +2328,14 @@ $('board').addEventListener('click', function(ev){
   if(!slot || !st || st.over) return;
   const side = slot.dataset.side, li = parseInt(slot.dataset.li, 10);
 
-  if(mode && mode.kind === 'place' && side === 'p' && canPlay(st, 'p', mode.handIdx, li)){
-    doAction({ type:'play', side:'p', handIdx: mode.handIdx, li:li });
+  if(mode && mode.kind === 'sacPick' && side === 'p'){
+    if(!st.sides.p.lanes[li].creature){ showTip('اللين دي مفيهاش مخلوق تضحي بيه.', true); return; }
+    const k = mode.picked.indexOf(li);
+    if(k >= 0) mode.picked.splice(k, 1); else mode.picked.push(li);
+    sfx('click'); render(); return;
+  }
+  if(mode && mode.kind === 'place' && side === 'p' && canPlayWithSac(st, 'p', mode.handIdx, li, mode.sac)){
+    doAction({ type:'play', side:'p', handIdx: mode.handIdx, li:li, sac: mode.sac || null });
     return;
   }
   if(mode && mode.kind === 'place' && side === 'p'){

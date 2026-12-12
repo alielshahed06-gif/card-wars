@@ -2124,7 +2124,37 @@ function fxArrow(a, b){
   setTimeout(function(){ if(el.parentNode) el.parentNode.removeChild(el); }, 540);
 }
 
+/* ===== أنيميشن مخصوص لكل أسطوري: التنين تلج، الشجرة جذور، الفرعون رمل ===== */
+const LEG_FX = { dragon:'ice', treeOfLife:'roots', pharaoh:'sand' };
+let legPulse = null;
+
+function fxLegHit(kind, host, dur){
+  if(!host || !kind) return;
+  const o = document.createElement('div');
+  o.className = 'fxleg fxleg-' + kind;
+  let inner = '';
+  if(kind === 'ice'){ for(let i=0;i<8;i++) inner += '<i style="--i:' + i + '"></i>'; }
+  else if(kind === 'roots'){ for(let i=0;i<6;i++) inner += '<b style="--i:' + i + '"></b>'; }
+  else { for(let i=0;i<3;i++) inner += '<u style="--i:' + i + '"></u>'; }
+  o.innerHTML = inner;
+  host.appendChild(o);
+  setTimeout(function(){ if(o.parentNode) o.parentNode.removeChild(o); }, dur || 1200);
+}
+
+function fxLegShot(kind, a, b, cb){
+  if(!a || !b){ if(cb) cb(); return; }
+  const ra = a.getBoundingClientRect(), rb = b.getBoundingClientRect();
+  const x1 = ra.left + ra.width / 2, y1 = ra.top + ra.height / 2;
+  const x2 = rb.left + rb.width / 2, y2 = rb.top + rb.height / 2;
+  const el = document.createElement('div');
+  el.className = 'fxlegshot fxlegshot-' + kind;
+  el.style.cssText = 'left:' + x1 + 'px;top:' + y1 + 'px;--dx:' + (x2 - x1) + 'px;--dy:' + (y2 - y1) + 'px';
+  document.body.appendChild(el);
+  setTimeout(function(){ if(el.parentNode) el.parentNode.removeChild(el); if(cb) cb(); }, 330);
+}
+
 function animate(events){
+  legPulse = null;
   for(let i=0;i<events.length;i++){
     const e = events[i];
     if(e.t === 'summon'){
@@ -2181,6 +2211,8 @@ function animate(events){
         fc.classList.remove('fx-floop'); void fc.offsetWidth; fc.classList.add('fx-floop');
         setTimeout(function(){ fc.classList.remove('fx-floop'); }, 640);
         fxBurst(fc, fxc, 7, 'sweep');
+        const lk = cc && LEG_FX[cc.id];
+        if(lk){ legPulse = lk; fxLegHit(lk, fc, 1000); sfx(lk === 'ice' ? 'freeze' : lk === 'roots' ? 'grow' : 'play'); }
       }
     } else if(e.t === 'attack'){
       const c = document.querySelector('.card[data-side="' + e.side + '"][data-li="' + e.li + '"]');
@@ -2192,7 +2224,12 @@ function animate(events){
         c.style.setProperty('--fxy', e.side === 'p' ? '-16px' : '16px');
         c.classList.remove('fx-atk'); void c.offsetWidth; c.classList.add('fx-atk');
         setTimeout(function(){ c.classList.remove('fx-atk'); }, 660);
-        fxArrow(c, tgt);
+        const lk = cc && LEG_FX[cc.id];
+        if(lk){
+          fxLegShot(lk, c, tgt, function(){ fxLegHit(lk, tgt, 1200); sfx(lk === 'ice' ? 'freeze' : lk === 'roots' ? 'grow' : 'play'); });
+        } else {
+          fxArrow(c, tgt);
+        }
       }
       if(tgt){
         tgt.classList.remove('fx-impact'); void tgt.offsetWidth; tgt.classList.add('fx-impact');
@@ -2201,7 +2238,10 @@ function animate(events){
     } else if(e.t === 'hit'){
       floatAt('.slot[data-side="' + e.side + '"][data-li="' + e.li + '"]', '-' + e.n, 'dmgbig');
       const c = document.querySelector('.card[data-side="' + e.side + '"][data-li="' + e.li + '"]');
-      if(c){ c.classList.add('hit'); setTimeout(function(){ c.classList.remove('hit'); }, 340); }
+      if(c){
+        c.classList.add('hit'); setTimeout(function(){ c.classList.remove('hit'); }, 340);
+        if(legPulse) fxLegHit(legPulse, c, 1100);
+      }
     } else if(e.t === 'heroHit'){
       floatAt('.slot[data-side="' + e.side + '"][data-li="0"]', '-' + e.n);
       if(e.side === 'p') shake();

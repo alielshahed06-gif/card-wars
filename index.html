@@ -114,6 +114,8 @@ button{font-family:inherit}
   padding:4px 7px;font-size:10.5px;font-weight:700;cursor:pointer;box-shadow:0 2px 6px rgba(0,0,0,.55)}
 .chip:hover{background:linear-gradient(180deg,#54431f,#2f2612);border-color:var(--gold)}
 .chip.ghost{background:#121a25;border-color:#33415a;color:#b9c7d8}
+.chip.danger{background:linear-gradient(180deg,#4a1414,#2a0a0a);border-color:#a33a3a;color:#ffc0c0}
+.chip.danger:hover{background:linear-gradient(180deg,#6a1c1c,#380c0c);border-color:#e06060}
 
 /* ---------- الكروت ---------- */
 .card{position:relative;width:100%;height:auto;max-width:168px;max-height:100%;aspect-ratio:5/7;margin:auto;
@@ -391,7 +393,8 @@ button{font-family:inherit}
     background:rgba(8,12,18,.94);border:1px solid #33465e;box-shadow:0 6px 18px rgba(0,0,0,.6)}
   .tip:empty{display:none}
   .tip.warn{background:rgba(52,12,12,.96);border-color:#a33a3a}
-  .chip{font-size:9.5px;padding:3px 6px}
+  .chips{bottom:2px;left:2px;right:2px;gap:2px}
+  .chip{font-size:8px;padding:2px 3px;line-height:1.15;border-radius:6px}
   .modal h2{font-size:19px}
 }
 @media (max-height:660px){
@@ -1331,6 +1334,16 @@ function applyAction(st, a){
   }
   if(a.type === 'attack') return attack(st, a.side, a.li, a.targetLi);
   if(a.type === 'floop') return floop(st, a.side, a.li, a.destLi);
+  if(a.type === 'destroy'){
+    const s2 = st.sides[a.side];
+    if(!s2 || a.li == null || a.li < 0 || a.li >= LANES) return false;
+    if(!s2.lanes[a.li].creature) return false;
+    if(a.side === 'p' && st.active !== 'p') return false;
+    const nm = C[s2.lanes[a.li].creature.id].name;
+    destroy(st, a.side, a.li, null);
+    log(st, 'دمّرت ' + nm + ' بنفسك — اللين فضيت.');
+    return true;
+  }
   if(a.type === 'end') return endTurn(st);
   return false;
 }
@@ -2040,6 +2053,10 @@ function actionChips(li, creature){
       mk('✨ فلووب (' + f.cost + ')', '', function(){ doAction({ type:'floop', side:'p', li:li }); });
     }
   }
+  mk('🔥 دمّر', 'danger', function(){
+    if(st.active !== 'p' || st.over) return;
+    doAction({ type:'destroy', side:'p', li:li });
+  });
   mk('✖', 'ghost', function(){ selLane = null; mode = null; render(); });
   return chips;
 }

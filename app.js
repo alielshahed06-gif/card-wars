@@ -2495,10 +2495,31 @@ $('board').addEventListener('click', function(ev){
 
   if(mode && mode.kind === 'sacPick' && side === 'p'){
     const laneHas = !!st.sides.p.lanes[li].creature;
+    const pickIdx = mode.picked.indexOf(li);
+    const infoNow = sacSumOf(st, 'p', mode.picked);
+    const handCardNow = st.sides.p.hand[mode.handIdx];
+    const costNow = handCardNow ? C[handCardNow.id].cost : 0;
+    const enoughNow = (infoNow.sum + st.sides.p.ap) >= costNow;
+    if(pickIdx >= 0){
+      /* لين داخل التضحية: لو الاختيار كفاية ينزّل الكارت هنا على طول، وإلا بتتشال من التضحية */
+      if(enoughNow && canPlayWithSac(st, 'p', mode.handIdx, li, infoNow.lis)){
+        doAction({ type:'play', side:'p', handIdx: mode.handIdx, li: li, sac: infoNow.lis.slice() });
+        return;
+      }
+      mode.picked.splice(pickIdx, 1);
+      sfx('click'); render();
+      showTip('شيلناها من التضحية — مجموعك بقى ' + (sacSumOf(st, 'p', mode.picked).sum + st.sides.p.ap) + ' من ' + costNow + '.');
+      return;
+    }
     if(laneHas){
-      const k = mode.picked.indexOf(li);
-      if(k >= 0) mode.picked.splice(k, 1); else mode.picked.push(li);
-      sfx('click'); render(); return;
+      mode.picked.push(li);
+      sfx('click'); render();
+      const sum2 = sacSumOf(st, 'p', mode.picked);
+      const tot2 = sum2.sum + st.sides.p.ap;
+      showTip(tot2 >= costNow
+        ? ('المجموع ' + tot2 + ' من ' + costNow + ' ✓ — دوس على لين مضوّية (أو على لين من اللي اخترتها) عشان تنزّل الكارت.')
+        : ('المجموع ' + tot2 + ' من ' + costNow + ' — ناقص ' + (costNow - tot2) + '. اختار مخلوق تاني.'));
+      return;
     }
     // لين فاضية: لو اللي اتاختار كفاية، نزّل الكارت هنا على طول (من غير ما يحتاج زر التأكيد)
     const info = sacSumOf(st, 'p', mode.picked);

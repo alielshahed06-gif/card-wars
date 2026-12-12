@@ -32,7 +32,7 @@
     '.pkstat small{font-size:11px;color:#8fa1b8;font-weight:700}' +
     '.pktxt{font-size:14.5px;line-height:1.95;color:#eef4fb;margin:0 0 12px;padding:12px 14px;border-radius:12px;' +
       'border:1px solid rgba(217,164,65,.28);background:rgba(217,164,65,.07)}' +
-    '.pkkw{font-size:12.5px;color:#ffd98a;margin:0 0 8px;line-height:1.7}' +
+    '.pkchip.kw{color:#ffd98a;border-color:rgba(217,164,65,.5);background:rgba(217,164,65,.14)}' +
     '.pkup{font-size:12px;color:#9df0c6;margin:0 0 10px}' +
     '.pkfoot{display:flex;align-items:center;gap:9px;flex-wrap:wrap;border-top:1px solid #22303f;padding-top:13px}' +
     '.pkcount{font-size:12.5px;color:#a8b8cc;font-weight:700}' +
@@ -147,8 +147,8 @@
     var landTxt = cd.legendary ? '★ أي أرض' : (LAND[cd.land] ? LAND[cd.land].icon + ' ' + LAND[cd.land].ar : 'أي أرض');
     var typeTxt = cd.type === 'creature' ? 'مخلوق' : (cd.type === 'spell' ? 'تعويذة' : 'مبنى');
     var kws = [];
-    if(cd.kw) for(var i=0;i<cd.kw.length;i++){ if(KW[cd.kw[i]]) kws.push(KW[cd.kw[i]].ar + ' — ' + KW[cd.kw[i]].tip); }
-    if(cd.armor) kws.push('درع ' + cd.armor + ' — كل ضربة عليه تقل ' + cd.armor + '.');
+    if(cd.kw) for(var i=0;i<cd.kw.length;i++){ if(KW[cd.kw[i]]) kws.push(KW[cd.kw[i]].ar); }
+    if(cd.armor) kws.push('درع ' + cd.armor);
     var statsHtml = '';
     if(cd.type === 'creature'){
       var a = (cd.atk || 0) + lv, h = (cd.hp || 0) + lv;
@@ -172,9 +172,9 @@
             '<span class="pkchip">' + typeTxt + '</span>' +
             '<span class="pkchip">' + landTxt + '</span>' +
             (cd.legendary ? '<span class="pkchip leg">أسطوري</span>' : '') +
+            kws.map(function(k){ return '<span class="pkchip kw">' + k + '</span>'; }).join('') +
           '</div>' +
           statsHtml +
-          (kws.length ? '<p class="pkkw">' + kws.join(' · ') + '</p>' : '') +
           '<p class="pktxt">' + (cd.text || 'مفيش قدرات زيادة.') + '</p>' +
           '<div class="pkfoot">' +
             '<span class="pkcount" id="pkCount"></span>' +

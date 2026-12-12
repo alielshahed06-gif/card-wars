@@ -1538,6 +1538,7 @@ function loadSave(){
 function clearSave(){ storeSet(SAVE_KEY, ''); }
 
 function resumeGame(o){
+  if(typeof clearHeroFx === 'function') clearHeroFx();
   st = { seed:o.seed, r:rnd(o.seed || 1), turn:o.turn, active:o.active, winner:o.winner,
     over:!!o.over, log:o.log || [], events:[],
     sides:{ p:sideLoad(o.sides.p, true), a:sideLoad(o.sides.a, false) } };
@@ -1573,7 +1574,8 @@ function legCounts(side){
 
 function barHtml(side){
   const s = st.sides[side];
-  const pct = Math.max(0, s.hero) / START_HP * 100;
+  const hpShown = Math.max(0, s.hero);
+  const pct = hpShown / START_HP * 100;
   let pips = '';
   for(let i=0;i<MAX_AP;i++) pips += '<span class="pip' + (i < s.ap ? ' on' : '') + '"></span>';
   const low = s.hero <= 8 ? ' low' : '';
@@ -1581,7 +1583,7 @@ function barHtml(side){
   return '<div class="who">' + (side === 'p' ? 'إنت' : 'الخصم') +
     '<small>' + DECKS[s.deckKey].name + '</small></div>' +
     '<div class="hpwrap"><div class="hpbar' + low + '"><div class="hpfill' + (side === 'p' ? ' friendly' : '') +
-    '" style="width:' + pct + '%"></div></div><div class="hptext">' + s.hero + '/25</div></div>' +
+    '" style="width:' + pct + '%"></div></div><div class="hptext">' + hpShown + '/25</div></div>' +
     '<div class="pips">' + pips + '</div>' +
     '<div class="apbadge">' + s.ap + ' نقطة</div>' +
     '<div class="counters">' +
@@ -1726,7 +1728,10 @@ function highlightFor(side, li){
   }
   if(mode.kind === 'place'){
     if(side === 'p' && li === mode.li) return ' drop';
-    if(side === 'p' && canPlay(st, 'p', mode.handIdx, li)) return ' drop';
+    if(side === 'p'){
+      const ok = mode.sac && mode.sac.length ? canPlayWithSac(st, 'p', mode.handIdx, li, mode.sac) : canPlay(st, 'p', mode.handIdx, li);
+      if(ok) return ' drop';
+    }
   }
   if(mode.kind === 'target'){
     for(let i=0;i<mode.targets.length;i++) if(mode.targets[i].side === side && mode.targets[i].li === li) return ' target';
@@ -1761,6 +1766,11 @@ function renderSacBar(){
   const enough = total >= cd.cost;
   let el = bar;
   if(!el){ el = document.createElement('div'); el.id = 'sacbar'; el.className = 'sacbar'; document.body.appendChild(el); }
+  const hz = document.querySelector('.handzone');
+  if(hz){
+    const gap = Math.max(6, window.innerHeight - hz.getBoundingClientRect().top + 6);
+    el.style.bottom = gap + 'px';
+  }
   el.innerHTML = '<div class="sactxt">🗡 تضحية لـ <b>' + cd.name + '</b> · التكلفة ' + cd.cost +
     ' · مجموعك <b>' + total + '</b>' + (enough ? ' ✓' : ' (ناقص ' + (cd.cost - total) + ')') + '</div>' +
     '<button class="btn primary" id="sacgo"' + (enough ? '' : ' disabled') + '>نزّل الكارت</button>' +
@@ -2307,11 +2317,41 @@ function aiStep(){
   doAction(a);
 }
 
+function heroDown(loser, winner){
+  const lb = document.getElementById(loser === 'p' ? 'playerBar' : 'enemyBar');
+  const wb = document.getElementById(winner === 'p' ? 'playerBar' : 'enemyBar');
+  if(lb){
+    lb.classList.add('hero-down');
+    const d = document.createElement('div');
+    d.className = 'heroDust';
+    lb.appendChild(d);
+    setTimeout(function(){ if(d.parentNode) d.parentNode.removeChild(d); }, 1300);
+  }
+  if(wb) wb.classList.add('hero-win');
+  sfx(loser === 'p' ? 'lose' : 'win');
+}
+
+function heroBeat(win, draw){
+  const b = document.createElement('div');
+  b.id = 'endbeat';
+  b.className = 'endbeat ' + (draw ? 'draw' : win ? 'win' : 'lose');
+  b.innerHTML = '<div class="ebword">' + (draw ? 'تعادل' : win ? 'كسبت' : 'خسرت') + '</div>' +
+    '<div class="ebsub">' + (draw ? 'الاثنين وقعوا' : win ? 'الخصم وقع' : 'بطلك وقع') + '</div>';
+  document.body.appendChild(b);
+  setTimeout(function(){ if(b.parentNode) b.parentNode.removeChild(b); }, 1600);
+}
+
 function finish(){
   clearTimeout(aiTimer);
   clearSave();
-  sfx(st.winner === 'p' ? 'win' : 'lose');
   const win = st.winner === 'p', draw = st.winner === 'draw';
+  if(draw){ heroDown('p', 'a'); heroDown('a', 'p'); }
+  else heroDown(win ? 'a' : 'p', win ? 'p' : 'a');
+  heroBeat(win, draw);
+  setTimeout(function(){ showResult(win, draw); }, 980);
+}
+
+function showResult(win, draw){
   $('modal').innerHTML = '<div class="box"><h2 class="' + (win ? 'win' : 'lose') + '">' + (draw ? 'تعادل' : win ? 'كسبت!' : 'خسرت') + '</h2>' +
     '<p>' + (draw ? 'الاثنين وقعوا في نفس الوقت.' : win ? 'بطلك صحيح والخصم وقع. لعبت كويس.' : 'بطلك وقع. جرّب تاني — غالباً محتاج تحمي اللين اللي فيه مخلوق كبير.') + '</p>' +
     '<p class="sub">عدد الأدوار: ' + st.turn + '</p>' +
@@ -2345,7 +2385,16 @@ function showMenu(){
   if(ab) ab.onclick = function(){ sfx('click'); arOpen(); };
 }
 
+function clearHeroFx(){
+  const ids = ['playerBar','enemyBar'];
+  for(let i=0;i<ids.length;i++){
+    const b = document.getElementById(ids[i]);
+    if(b) b.classList.remove('hero-down','hero-win');
+  }
+}
+
 function startGame(deckKey){
+  clearHeroFx();
   const seed = ((Date.now() % 99991) + 7) | 0;
   st = newGame(seed, deckKey);
   st.events = [];

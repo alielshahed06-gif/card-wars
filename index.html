@@ -426,6 +426,8 @@ button{font-family:inherit}
 .holo.rise{animation:holoFade 1.9s forwards}
 @keyframes holoFade{0%{opacity:0}12%{opacity:1}80%{opacity:1}100%{opacity:0}}
 
+.card.holo-on .art span{opacity:.20;filter:blur(.7px);transition:opacity .3s}
+.card.holo-on .art{background:radial-gradient(circle at 50% 34%, rgba(255,225,140,.5), rgba(0,0,0,.6) 80%)}
 .holo-leg .hfig{font-size:50px}
 .holo-leg .ghost{font-size:50px}
 .holo-leg .hreflect{font-size:50px}
@@ -1803,7 +1805,7 @@ function renderBoard(){
     if(al.creature){
       const celA = cardEl(al.creature, { board:true, side:'a', li:i });
       slotA.appendChild(celA);
-      if(C[al.creature.id].legendary) celA.appendChild(holoEl(al.creature, 'persist'));
+      if(C[al.creature.id].legendary){ celA.classList.add('holo-on'); celA.appendChild(holoEl(al.creature, 'persist')); }
     }
     else slotA.innerHTML = '<div class="empty">فاضي</div>';
     if(al.building){
@@ -1825,7 +1827,7 @@ function renderBoard(){
     if(pl.creature){
       const cel = cardEl(pl.creature, { board:true, side:'p', li:i, sel: selLane === i });
       slotP.appendChild(cel);
-      if(C[pl.creature.id].legendary) cel.appendChild(holoEl(pl.creature, 'persist'));
+      if(C[pl.creature.id].legendary){ cel.classList.add('holo-on'); cel.appendChild(holoEl(pl.creature, 'persist')); }
     }
     else slotP.innerHTML = '<div class="empty">' + (mode && mode.kind === 'place' ? 'هنا' : 'فاضي') + '</div>';
     if(pl.building){
@@ -2131,4 +2133,4 @@ updateMuteBtn();
 showMenu();
 </script>
 </body>
-</html>
+  </html>

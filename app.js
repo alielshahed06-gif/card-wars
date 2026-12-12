@@ -48,7 +48,7 @@ def({ id:'idol', name:'تمثال الصخر', en:'Stone Idol', type:'creature',
 def({ id:'spear', name:'رمّاح الحقول', en:'Field Spearman', type:'creature', cost:1, atk:1, hp:2, land:'field', icon:'🔱',
   text:'بيتنزل في أي أرض.' });
 def({ id:'trader', name:'تاجر الواحة', en:'Oasis Trader', type:'creature', cost:2, atk:1, hp:3, land:'desert', icon:'🧺',
-  floop:{ cost:1, kind:'draw', n:1 }, text:'فلووب (1): اسحب كارت.' });
+  floop:{ cost:0, kind:'draw', n:1 }, text:'فلووب (ببلاش): اسحب كارت.' });
 def({ id:'scarab', name:'جعران الصحراء', en:'Dune Scarab', type:'creature', cost:2, atk:1, hp:2, land:'desert', icon:'🐞',
   onDeath:{ kind:'summon', card:'grub' }, text:'لما يموت بينزل يرقة 1/1 في مكانه.' });
 def({ id:'vulture', name:'نسر الكثبان', en:'Dune Vulture', type:'creature', cost:4, atk:3, hp:3, land:'desert', icon:'🦤',
@@ -1704,7 +1704,7 @@ function actionChips(li, creature){
     if(f.kind === 'move'){
       mk('➜ تحرّك (' + f.cost + ')', '', function(){ mode = { kind:'moveDest', li:li, dests:floopDests(st, 'p', li, true) }; render(); });
     } else {
-      mk('✨ فلووب (' + f.cost + ')', '', function(){ doAction({ type:'floop', side:'p', li:li }); });
+      mk('✨ فلووب (' + (f.cost ? f.cost : 'ببلاش') + ')', '', function(){ doAction({ type:'floop', side:'p', li:li }); });
     }
   }
   mk('🔥 دمّر', 'danger', function(){

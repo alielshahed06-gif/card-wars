@@ -735,6 +735,17 @@ button{font-family:inherit}
   animation:slamFade .5s ease-out forwards}
 @keyframes slamFade{0%{opacity:1}100%{opacity:0}}
 .cine{background:rgba(2,4,8,.72)!important}
+.aracts{display:flex;gap:3px;flex-wrap:wrap;justify-content:center;margin-top:2px}
+.aracts button{font-family:inherit;font-size:9.5px;padding:3px 6px;border-radius:7px;cursor:pointer;
+  border:1px solid #33465e;background:#16202d;color:#dce8f6}
+.aracts button:hover{background:#22334a}
+.arfloat{position:absolute;top:6px;left:50%;transform:translateX(-50%);font-size:13px;font-weight:900;
+  pointer-events:none;z-index:12;animation:arFloat .9s ease-out forwards;white-space:nowrap}
+.arfloat.dmg{color:#ff8a8a;text-shadow:0 2px 6px #000}
+.arfloat.safe{color:#8dffab;text-shadow:0 2px 6px #000;font-size:10.5px}
+@keyframes arFloat{0%{opacity:0;transform:translateX(-50%) translateY(6px)}
+  20%{opacity:1}100%{opacity:0;transform:translateX(-50%) translateY(-22px)}}
+.arslot{position:relative}
 </style>
 </head>
 <body>
@@ -2867,7 +2878,7 @@ function playCine(id, name, onDone){
    ساحة التجارب — حط وحش قصاد وحش وشوف تأثير الهجوم
    ========================================================= */
 const AR_LANDS = ['desert','forest','mountain','sea'];
-const AR = { a:[null,null,null,null], p:[null,null,null,null], land:['desert','forest','mountain','sea'], built:[0,0,0,0], sel:null, filter:'all' };
+const AR = { a:[null,null,null,null], p:[null,null,null,null], land:['desert','forest','mountain','sea'], built:[0,0,0,0], sel:null, act:null, filter:'all' };
 
 function arAtk(c, li, foe){
   if(!c) return 0;
@@ -2876,10 +2887,62 @@ function arAtk(c, li, foe){
   if(AR.built[li] && cd.land === AR.land[li] && foe && C[foe.id].land !== cd.land) v += 3;
   return v;
 }
-function arHp(c){ return c ? C[c.id].hp : 0; }
+function arHp(c){ return c ? Math.max(0, C[c.id].hp - (c.dmg || 0)) : 0; }
+
+function arFlash(side, li, txt, cls){
+  const row = document.querySelector('.arow.' + side);
+  if(!row) return;
+  const slots = row.querySelectorAll('.arslot');
+  const sl = slots[li];
+  if(!sl) return;
+  const f = document.createElement('div');
+  f.className = 'arfloat ' + (cls || '');
+  f.textContent = txt;
+  sl.appendChild(f);
+  setTimeout(function(){ if(f.parentNode) f.parentNode.removeChild(f); }, 900);
+}
+
+function arAttack(side, li){
+  const foe = side === 'p' ? 'a' : 'p';
+  const me = side === 'p' ? AR.p[li] : AR.a[li];
+  const them = foe === 'p' ? AR.p[li] : AR.a[li];
+  if(!me) return;
+  AR.act = null;
+  const atkEl = document.querySelector('.arow.' + side + ' .arslot:nth-child(' + (li + 2) + ') .card');
+  if(atkEl){ atkEl.classList.add('attack'); setTimeout(function(){ atkEl.classList.remove('attack'); }, 400); }
+  if(!them){ arFlash(foe, li, 'البطل -' + arAtk(me, li, null), 'dmg'); arRender(); return; }
+  const myA = arAtk(me, li, them), foeA = arAtk(them, li, me);
+  const armorF = C[them.id].armor || 0, armorM = C[me.id].armor || 0;
+  const toFoe = Math.max(0, myA - armorF);
+  them.dmg = (them.dmg || 0) + toFoe;
+  arFlash(foe, li, '-' + toFoe, 'dmg');
+  if(!(myA > foeA)){
+    const toMe = Math.max(0, foeA - armorM);
+    me.dmg = (me.dmg || 0) + toMe;
+    arFlash(side, li, '-' + toMe, 'dmg');
+  } else {
+    arFlash(side, li, 'بدون ضرر راجع', 'safe');
+  }
+  setTimeout(function(){
+    if(arHp(them) <= 0){ if(foe === 'p') AR.p[li] = null; else AR.a[li] = null; }
+    if(arHp(me) <= 0){ if(side === 'p') AR.p[li] = null; else AR.a[li] = null; }
+    arRender();
+  }, 260);
+}
+
+function arFloop(side, li){
+  const c = side === 'p' ? AR.p[li] : AR.a[li];
+  if(!c) return;
+  const cd = C[c.id];
+  AR.act = null;
+  const el = document.querySelector('.arow.' + side + ' .arslot:nth-child(' + (li + 2) + ') .card');
+  if(el){ el.classList.add('flooped'); setTimeout(function(){ el.classList.remove('flooped'); }, 760); }
+  arFlash(side, li, cd.floop ? ('فلوب: ' + (cd.floop.cost || 0) + ' نقطة') : 'مفيش فلوب', cd.floop ? 'safe' : 'dmg');
+  arRender();
+}
 
 function arOpen(){
-  AR.a = [null,null,null,null]; AR.p = [null,null,null,null]; AR.built = [0,0,0,0]; AR.sel = null;
+  AR.a = [null,null,null,null]; AR.p = [null,null,null,null]; AR.built = [0,0,0,0]; AR.sel = null; AR.act = null;
   const m = $('modal');
   m.style.display = 'flex';
   m.innerHTML = '<div class="arbox"><div class="arhead">' +
@@ -2937,8 +3000,20 @@ function arSlotCard(c, li, side){
     const a = arAtk(c, li, foe), hp = arHp(c);
     badge.innerHTML = 'هجوم <b>' + a + '</b>' + (AR.built[li] && C[c.id].land === AR.land[li] ? ' <i>(+' + (a - C[c.id].atk) + ')</i>' : '') + ' · صحة <b>' + hp + '</b>';
     el.appendChild(badge);
-    el.onclick = function(ev){ ev.stopPropagation(); if(side === 'a') AR.a[li] = null; else AR.p[li] = null; arRender(); };
+    el.onclick = function(ev){ ev.stopPropagation(); AR.act = (AR.act === side + li ? null : side + li); arRender(); };
     wrap.appendChild(el);
+    if(AR.act === side + li){
+      const bar = document.createElement('div');
+      bar.className = 'aracts';
+      const bAtk = document.createElement('button'); bAtk.textContent = '⚔️ هجوم';
+      const bFlo = document.createElement('button'); bFlo.textContent = '🌀 فلوب';
+      const bDel = document.createElement('button'); bDel.textContent = '🗑️ شيل';
+      bAtk.onclick = function(ev){ ev.stopPropagation(); arAttack(side, li); };
+      bFlo.onclick = function(ev){ ev.stopPropagation(); arFloop(side, li); };
+      bDel.onclick = function(ev){ ev.stopPropagation(); if(side === 'a') AR.a[li] = null; else AR.p[li] = null; AR.act = null; arRender(); };
+      bar.appendChild(bAtk); bar.appendChild(bFlo); bar.appendChild(bDel);
+      wrap.appendChild(bar);
+    }
   } else {
     const ph = document.createElement('div');
     ph.className = 'arempty';

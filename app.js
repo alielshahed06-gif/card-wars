@@ -518,22 +518,29 @@ function destroy(st, side, li, killer){
   log(st, cd.name + ' مات.');
   if(cd.onDeath){
     const od = cd.onDeath;
+    let odTxt = '';
     if(od.kind === 'summon'){
       const tok = mkCard(od.card);
       tok.playedTurn = st.turn;
       lane.creature = tok;
       st.events.push({ t:'summon', side:side, li:li, uid:tok.uid });
       log(st, 'طلع ' + C[od.card].name + ' من ' + cd.name + '.');
+      odTxt = 'نزل ' + C[od.card].name;
     } else if(od.kind === 'damageHero'){
       const foeSide = other(side);
       st.sides[foeSide].hero = Math.max(0, st.sides[foeSide].hero - od.n);
       st.events.push({ t:'heroHit', side:foeSide, n:od.n });
       log(st, cd.name + ' فرقع: ' + od.n + ' ضرر على بطل الخصم.');
+      odTxt = '-' + od.n + ' على بطل الخصم';
     } else if(od.kind === 'healHero'){
       healHero(st, side, od.n);
+      odTxt = '+' + od.n + ' صحة لبطلك';
     } else if(od.kind === 'draw'){
       drawCards(st, side, od.n);
+      odTxt = 'سحب ' + od.n;
     }
+    st.events.push({ t:'ondeath', side:side, li:li, kind:od.kind, n:od.n || 0, txt:odTxt });
+    log(st, 'آخر نفس ' + cd.name + ': ' + odTxt + '.');
   }
   if(cd.kw && cd.kw.indexOf('vengeance') >= 0 && killer && killer.side != null){
     const kl = st.sides[killer.side].lanes[killer.li];
@@ -1019,7 +1026,8 @@ function applyAction(st, a){
     if(a.side === 'p' && st.active !== 'p') return false;
     const nm = C[s2.lanes[a.li].creature.id].name;
     destroy(st, a.side, a.li, null);
-    log(st, 'دمّرت ' + nm + ' بنفسك — اللين فضيت.');
+    const after = s2.lanes[a.li].creature;
+    log(st, 'دمّرت ' + nm + ' بنفسك.' + (after ? ' (فضل ' + C[after.id].name + ' مكانه)' : ' — اللين فضيت.'));
     return true;
   }
   if(a.type === 'paydraw'){
@@ -2257,6 +2265,11 @@ function animate(events){
       if(e.side === 'p') shake();
     } else if(e.t === 'heal'){
       floatAt('.slot[data-side="' + e.side + '"][data-li="0"]', '+' + e.n, 'heal');
+    } else if(e.t === 'ondeath'){
+      const sl = '.slot[data-side="' + e.side + '"][data-li="' + e.li + '"]';
+      floatAt(sl, '💀 ' + (e.txt || 'آخر نفس'), 'ondeath');
+      const c = document.querySelector('.card[data-side="' + e.side + '"][data-li="' + e.li + '"]');
+      if(c){ c.classList.remove('fx-ondeath'); void c.offsetWidth; c.classList.add('fx-ondeath'); }
     } else if(e.t === 'freeze'){
       floatAt('.slot[data-side="' + e.side + '"][data-li="' + e.li + '"]', '❄', 'freeze');
     } else if(e.t === 'grow'){
@@ -2285,6 +2298,7 @@ function playEventSounds(events){
     else if(t === 'heroHit') sfx('hero');
     else if(t === 'death') sfx('death');
     else if(t === 'heal') sfx('heal');
+    else if(t === 'ondeath') sfx('spell');
     else if(t === 'spell') sfx('spell');
     else if(t === 'freeze') sfx('freeze');
     else if(t === 'grow') sfx('grow');

@@ -138,6 +138,8 @@ button{font-family:inherit}
   border-bottom:1px solid rgba(255,255,255,.08);
   text-shadow:0 4px 10px rgba(0,0,0,.85)}
 .card .art span{filter:drop-shadow(0 3px 6px rgba(0,0,0,.7))}
+.card .art.hasart{padding:0;overflow:hidden;font-size:0}
+.card .art.hasart svg{width:100%;height:100%;display:block}
 .tip.warn{color:#ffc2b6;border-color:#a33a3a;background:rgba(64,16,16,.55)}
 @keyframes droppulse{0%{box-shadow:inset 0 0 0 2px rgba(255,217,138,.55)}50%{box-shadow:inset 0 0 0 3px rgba(255,225,150,.95),0 0 18px rgba(255,205,90,.35)}100%{box-shadow:inset 0 0 0 2px rgba(255,217,138,.55)}}
 .slot.drop{animation:droppulse 1.5s ease-in-out infinite}
@@ -638,7 +640,7 @@ def({ id:'guard', name:'حرس الواحة', en:'Oasis Guard', type:'creature',
   armor:1, text:'درع 1: كل ضربة عليه تقل 1.' });
 def({ id:'falcon', name:'صقر الرمال', en:'Sand Falcon', type:'creature', cost:3, atk:3, hp:2, land:'desert', icon:'🦅',
   kw:['ranged'], text:'بعيد: يضرب من غير ما ياخد رد.' });
-def({ id:'slinger', name:'ناثر الحصى', en:'Pebble Slinger', type:'creature', cost:2, atk:1, hp:3, land:'mountain', icon:'🪨',
+def({ id:'slinger', name:'ناثر الحصى', en:'Pebble Slinger', type:'creature', cost:2, atk:1, hp:3, land:'mountain', icon:'⛰️',
   kw:['ranged'], text:'بعيد: يضرب من غير ما ياخد رد.' });
 def({ id:'giant', name:'عملاق الجرانيت', en:'Granite Giant', type:'creature', cost:4, atk:4, hp:5, land:'mountain', icon:'🗿',
   armor:1, text:'درع 1: كل ضربة عليه تقل 1.' });
@@ -648,7 +650,7 @@ def({ id:'sage', name:'حكيم الرمال', en:'Sand Sage', type:'creature', 
   floop:{ cost:1, kind:'healHero', n:2 }, text:'فلووب (1): اشفي بطلك 2.' });
 def({ id:'djinn', name:'جنّ السراب', en:'Mirage Djinn', type:'creature', cost:3, atk:2, hp:4, land:'desert', icon:'🌀',
   floop:{ cost:2, kind:'damageFacing', n:2 }, text:'فلووب (2): 2 ضرر للمخلوق اللي قصاده.' });
-def({ id:'reaper', name:'حصّاد الكثبان', en:'Dune Reaper', type:'creature', cost:4, atk:4, hp:4, land:'mountain', icon:'🪓',
+def({ id:'reaper', name:'حصّاد الكثبان', en:'Dune Reaper', type:'creature', cost:4, atk:4, hp:4, land:'mountain', icon:'🗡️',
   kw:['venom'], text:'سام: أي مخلوق يضربه يفقد 1 هجوم نهائي.' });
 def({ id:'idol', name:'تمثال الصخر', en:'Stone Idol', type:'creature', cost:3, atk:0, hp:7, land:'mountain', icon:'🧱',
   armor:2, text:'درع 2: كل ضربة عليه تقل 2. حيطة بتقفل اللين.' });
@@ -656,7 +658,7 @@ def({ id:'spear', name:'رمّاح الحقول', en:'Field Spearman', type:'cre
   text:'بيتنزل في أي أرض.' });
 def({ id:'trader', name:'تاجر الواحة', en:'Oasis Trader', type:'creature', cost:2, atk:1, hp:3, land:'desert', icon:'🧺',
   floop:{ cost:1, kind:'draw', n:1 }, text:'فلووب (1): اسحب كارت.' });
-def({ id:'scarab', name:'جعران الصحراء', en:'Dune Scarab', type:'creature', cost:2, atk:1, hp:2, land:'desert', icon:'🪲',
+def({ id:'scarab', name:'جعران الصحراء', en:'Dune Scarab', type:'creature', cost:2, atk:1, hp:2, land:'desert', icon:'🐞',
   onDeath:{ kind:'summon', card:'grub' }, text:'لما يموت بينزل يرقة 1/1 في مكانه.' });
 def({ id:'vulture', name:'نسر الكثبان', en:'Dune Vulture', type:'creature', cost:4, atk:3, hp:3, land:'desert', icon:'🦤',
   kw:['flying'], text:'طائر: يهجم على أي لين انت تختاره.' });
@@ -696,7 +698,7 @@ def({ id:'bear', name:'دبّ الغابة', en:'Grove Bear', type:'creature', c
   kw:['growth'], text:'نمو: +1 هجوم في أول كل دور ليك.' });
 def({ id:'owl', name:'بومة الحكمة', en:'Owl of Insight', type:'creature', cost:3, atk:2, hp:3, land:'forest', icon:'🦉',
   kw:['flying'], floop:{ cost:1, kind:'draw', n:1 }, text:'طائر. فلووب (1): اسحب كارت.' });
-def({ id:'kelp', name:'عشب البحر', en:'Kelp Wall', type:'creature', cost:2, atk:1, hp:4, land:'sea', icon:'🪸',
+def({ id:'kelp', name:'عشب البحر', en:'Kelp Wall', type:'creature', cost:2, atk:1, hp:4, land:'sea', icon:'🐚',
   armor:1, text:'درع 1: كل ضربة عليه تقل 1.' });
 def({ id:'dryad', name:'حورية الأشجار', en:'Grove Dryad', type:'creature', cost:3, atk:2, hp:2, land:'forest', icon:'🧝',
   onDeath:{ kind:'healHero', n:4 }, text:'لما تموت بتشفي بطلك 4.' });
@@ -720,7 +722,7 @@ def({ id:'dragon', name:'تنين القمم', en:'Peak Dragon', type:'creature'
 /* ================= حرس الجبال ================= */
 def({ id:'ram', name:'كبش الجبل', en:'Mountain Ram', type:'creature', cost:2, atk:2, hp:2, land:'mountain', icon:'🐏',
   kw:['haste'], text:'سرعة: يهجم أول دور ينزل فيه.' });
-def({ id:'eagle', name:'نسر القمم', en:'Peak Eagle', type:'creature', cost:2, atk:1, hp:2, land:'mountain', icon:'🪽',
+def({ id:'eagle', name:'نسر القمم', en:'Peak Eagle', type:'creature', cost:2, atk:1, hp:2, land:'mountain', icon:'🦅',
   kw:['flying'], text:'طائر: يهجم على أي لين انت تختاره.' });
 def({ id:'sentinel', name:'حارس الممر', en:'Pass Sentinel', type:'creature', cost:3, atk:2, hp:4, land:'mountain', icon:'🧗',
   armor:1, text:'درع 1: كل ضربة عليه تقل 1.' });
@@ -762,7 +764,7 @@ def({ id:'renewal', name:'تجديد', en:'Renewal', type:'spell', cost:2, land:
   effect:{ kind:'draw', n:2 }, text:'اسحب كارتين.' });
 def({ id:'naturesWrath', name:'غضب الطبيعة', en:"Nature's Wrath", type:'spell', cost:4, land:'forest', icon:'🌩️',
   effect:{ kind:'damageAllEnemy', n:2 }, text:'2 ضرر لكل مخلوقات الخصم.' });
-def({ id:'barkShield', name:'درع اللحاء', en:'Bark Shield', type:'spell', cost:1, land:'forest', icon:'🪵',
+def({ id:'barkShield', name:'درع اللحاء', en:'Bark Shield', type:'spell', cost:1, land:'forest', icon:'🛡️',
   effect:{ kind:'buffAllFriendly', atk:0, def:1 }, text:'كل مخلوقاتك +0/+1 نهائي.' });
 def({ id:'seaBreath', name:'نفَس البحر', en:'Sea Breath', type:'spell', cost:2, land:'sea', icon:'🌬️',
   effect:{ kind:'bounceStrongest' }, text:'أرجع أقوى مخلوق معادي لإيد صاحبه.' });
@@ -772,7 +774,7 @@ def({ id:'bloom', name:'إزهار', en:'Bloom', type:'spell', cost:3, land:'for
   effect:{ kind:'buffTarget', atk:2, def:2 }, target:'friendlyCreature', text:'مخلوق تختاره عندك +2/+2 نهائي.' });
 def({ id:'frostbolt', name:'صاعقة الصقيع', en:'Frostbolt', type:'spell', cost:2, land:'sea', icon:'❄️',
   effect:{ kind:'damageFreezeTarget', n:2 }, target:'enemyCreature', text:'2 ضرر لمخلوق تختاره، وما يهجمش الدور الجاي.' });
-def({ id:'rockslide', name:'انهيار صخري', en:'Rockslide', type:'spell', cost:3, land:'mountain', icon:'🪨',
+def({ id:'rockslide', name:'انهيار صخري', en:'Rockslide', type:'spell', cost:3, land:'mountain', icon:'🌋',
   effect:{ kind:'damageStrongest', n:3 }, text:'3 ضرر لأقوى مخلوق عند الخصم.' });
 def({ id:'tideCall', name:'نداء المدّ', en:'Tide Call', type:'spell', cost:3, land:'sea', icon:'🐚',
   effect:{ kind:'summonTokens', card:'wave', count:2 }, text:'نزّل موجتين 1/1 في أول لينين فاضيين عندك.' });
@@ -853,6 +855,102 @@ const DECKS = {
 })();
 
 const MAX_AP = 10, START_HP = 25, HAND_LIMIT = 7, LANES = 4;
+/* =========================================================
+   رسوم الكروت — SVG مرسوم في الصفحة (مفيش صور خارجية)
+   ========================================================= */
+const ART = {};
+
+/* ---------- فرعون الرمال ---------- */
+ART.pharaoh = '<svg viewBox="0 0 100 76" preserveAspectRatio="xMidYMid slice">' +
+'<defs>' +
+'<linearGradient id="phSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3b2a12"/><stop offset=".55" stop-color="#6b4a1c"/><stop offset="1" stop-color="#c99a4e"/></linearGradient>' +
+'<radialGradient id="phSun" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffe9a8" stop-opacity=".95"/><stop offset="1" stop-color="#e0a83a" stop-opacity="0"/></radialGradient>' +
+'<linearGradient id="phGold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe9a8"/><stop offset=".5" stop-color="#e0b04a"/><stop offset="1" stop-color="#8a5f16"/></linearGradient>' +
+'<linearGradient id="phWrap" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e8ddc4"/><stop offset=".5" stop-color="#bfb094"/><stop offset="1" stop-color="#7d7059"/></linearGradient>' +
+'</defs>' +
+'<rect width="100" height="76" fill="url(#phSky)"/>' +
+'<circle cx="72" cy="18" r="18" fill="url(#phSun)"/>' +
+'<path d="M0 56 Q18 48 34 54 Q52 60 68 52 Q84 45 100 53 L100 76 L0 76 Z" fill="#a87a34"/>' +
+'<path d="M0 62 Q22 56 40 61 Q60 67 78 60 Q90 56 100 61 L100 76 L0 76 Z" fill="#8a5f22"/>' +
+'<g opacity=".55" stroke="#ffd98a" fill="none" stroke-width="1.1">' +
+'<path d="M12 50 Q26 44 40 50"/><path d="M56 46 Q70 40 86 47"/><path d="M20 58 Q34 52 48 58"/></g>' +
+'<g>' +
+'<path d="M42 74 Q38 60 44 50 Q50 44 56 50 Q62 60 58 74 Z" fill="url(#phWrap)"/>' +
+'<g stroke="#8a7a5e" stroke-width=".8" fill="none" opacity=".85">' +
+'<path d="M43 68 Q50 65 57 68"/><path d="M42 62 Q50 59 58 62"/><path d="M43 56 Q50 53 57 56"/></g>' +
+'<path d="M40 50 Q50 42 60 50 L58 54 Q50 49 42 54 Z" fill="url(#phGold)"/>' +
+'<path d="M42 34 Q50 28 58 34 Q60 44 58 50 Q50 46 42 50 Q40 44 42 34 Z" fill="url(#phGold)"/>' +
+'<path d="M42 34 Q50 26 58 34 L57 37 Q50 31 43 37 Z" fill="#0f2f4a"/>' +
+'<path d="M44 32 L44 26 L50 30 L56 26 L56 32 Z" fill="#0f2f4a" opacity=".9"/>' +
+'<g fill="#12202c"><ellipse cx="46.4" cy="41" rx="2.1" ry="1.5"/><ellipse cx="53.6" cy="41" rx="2.1" ry="1.5"/></g>' +
+'<g fill="#7ef0ff"><circle cx="46.4" cy="41" r=".85"/><circle cx="53.6" cy="41" r=".85"/></g>' +
+'<path d="M47 46 L53 46 L50 48.5 Z" fill="#8a5f16"/>' +
+'<path d="M49.6 34 L48.2 43 L50.4 48 L51.2 40 L53 36" stroke="#5a3d0c" stroke-width=".9" fill="none" opacity=".9"/>' +
+'<path d="M50 50 L50 47" stroke="#5a3d0c" stroke-width=".8"/>' +
+'</g>' +
+'<g stroke="#ffe9a8" fill="none" stroke-width="1" opacity=".8">' +
+'<path d="M64 58 L74 44"/><path d="M74 44 L72 36"/><path d="M74 44 L80 40"/>' +
+'<circle cx="72" cy="35" r="1.5" fill="#ffe9a8" stroke="none"/><circle cx="81" cy="39" r="1.2" fill="#ffe9a8" stroke="none"/></g>' +
+'<g fill="#ffd98a" opacity=".9"><circle cx="66" cy="50" r=".7"/><circle cx="70" cy="46" r=".6"/><circle cx="77" cy="49" r=".7"/><circle cx="61" cy="55" r=".6"/></g>' +
+'<path d="M8 66 Q24 58 40 66 Q56 74 72 66 Q86 60 100 66" stroke="#ffd98a" stroke-width="1.6" fill="none" opacity=".5"/>' +
+'</svg>';
+
+/* ---------- شجرة الحياة ---------- */
+ART.treeOfLife = '<svg viewBox="0 0 100 76" preserveAspectRatio="xMidYMid slice">' +
+'<defs>' +
+'<linearGradient id="tlSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#06180f"/><stop offset=".6" stop-color="#0d2b19"/><stop offset="1" stop-color="#1a3a22"/></linearGradient>' +
+'<radialGradient id="tlGlow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#9dffc0" stop-opacity=".85"/><stop offset="1" stop-color="#2f8f4e" stop-opacity="0"/></radialGradient>' +
+'<linearGradient id="tlTrunk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6b4a2a"/><stop offset="1" stop-color="#2e1e10"/></linearGradient>' +
+'<linearGradient id="tlLeaf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7fe08a"/><stop offset="1" stop-color="#2c7a42"/></linearGradient>' +
+'</defs>' +
+'<rect width="100" height="76" fill="url(#tlSky)"/>' +
+'<circle cx="50" cy="34" r="30" fill="url(#tlGlow)" opacity=".35"/>' +
+'<g fill="url(#tlLeaf)">' +
+'<circle cx="30" cy="24" r="12"/><circle cx="50" cy="16" r="14"/><circle cx="70" cy="24" r="12"/>' +
+'<circle cx="40" cy="30" r="11"/><circle cx="60" cy="30" r="11"/><circle cx="50" cy="27" r="10"/></g>' +
+'<g fill="#a8f0a0" opacity=".45"><circle cx="44" cy="20" r="4"/><circle cx="60" cy="22" r="3.4"/><circle cx="33" cy="27" r="3"/></g>' +
+'<path d="M46 74 Q44 56 40 44 Q36 34 40 28 L60 28 Q64 34 60 44 Q56 56 54 74 Z" fill="url(#tlTrunk)"/>' +
+'<g stroke="#3a2612" stroke-width=".9" fill="none" opacity=".8"><path d="M50 70 L50 40"/><path d="M45 62 L45 46"/><path d="M55 62 L55 46"/></g>' +
+'<g fill="#0d1b0f"><ellipse cx="46.5" cy="40" rx="2.4" ry="1.7"/><ellipse cx="53.5" cy="40" rx="2.4" ry="1.7"/></g>' +
+'<g fill="#b6ffd0"><circle cx="46.5" cy="40" r=".8"/><circle cx="53.5" cy="40" r=".8"/></g>' +
+'<path d="M45 47 Q50 51 55 47" stroke="#0d1b0f" stroke-width="1.3" fill="none"/>' +
+'<g stroke="#4a3218" stroke-width="1.6" fill="none" stroke-linecap="round">' +
+'<path d="M50 30 Q38 22 28 18"/><path d="M50 30 Q62 22 72 18"/></g>' +
+'<g stroke="#8bffc0" stroke-width="1.2" fill="none" opacity=".9" stroke-linecap="round">' +
+'<path d="M50 74 Q40 70 30 72"/><path d="M50 74 Q60 70 70 72"/><path d="M50 74 Q50 68 50 66"/></g>' +
+'<g fill="#8bffc0" opacity=".55"><circle cx="30" cy="72" r="1.6"/><circle cx="70" cy="72" r="1.6"/><circle cx="50" cy="66" r="1.4"/></g>' +
+'<g fill="#ffe9a8" opacity=".9"><path d="M24 34 q2 -3 4 0 q-2 3 -4 0"/><path d="M74 40 q2 -3 4 0 q-2 3 -4 0"/><path d="M66 50 q2 -3 4 0 q-2 3 -4 0"/></g>' +
+'<g stroke="#e8f0ff" stroke-width="1.1" fill="none" opacity=".85"><path d="M20 26 q2 -2 4 0 q2 2 4 0"/><path d="M70 30 q2 -2 4 0 q2 2 4 0"/></g>' +
+'</svg>';
+
+/* ---------- تنين القمم ---------- */
+ART.dragon = '<svg viewBox="0 0 100 76" preserveAspectRatio="xMidYMid slice">' +
+'<defs>' +
+'<linearGradient id="dgSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0a1524"/><stop offset=".55" stop-color="#22374f"/><stop offset="1" stop-color="#4b637a"/></linearGradient>' +
+'<linearGradient id="dgRock" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9aa6b8"/><stop offset=".5" stop-color="#5d6a7c"/><stop offset="1" stop-color="#333c4a"/></linearGradient>' +
+'<linearGradient id="dgWing" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7f8b9c"/><stop offset="1" stop-color="#2b3340"/></linearGradient>' +
+'</defs>' +
+'<rect width="100" height="76" fill="url(#dgSky)"/>' +
+'<g fill="#1b2836" opacity=".9"><path d="M0 52 L16 30 L30 52 Z"/><path d="M26 52 L44 24 L62 52 Z"/><path d="M60 52 L76 32 L92 52 Z"/><path d="M84 52 L100 36 L100 52 Z"/></g>' +
+'<g fill="#eaf6ff" opacity=".8"><path d="M40 32 L44 24 L48 32 Z"/><path d="M74 38 L76 32 L79 38 Z"/></g>' +
+'<path d="M0 52 Q25 48 50 52 Q75 56 100 52 L100 76 L0 76 Z" fill="#2b3440"/>' +
+'<g stroke="#9aa6b8" stroke-width=".7" fill="none" opacity=".5"><path d="M0 60 Q30 56 60 60 Q80 63 100 60"/></g>' +
+'<path d="M28 40 L12 22 L30 30 L26 14 L42 34 Z" fill="url(#dgWing)"/>' +
+'<path d="M72 40 L88 22 L70 30 L74 14 L58 34 Z" fill="url(#dgWing)"/>' +
+'<path d="M34 44 Q44 34 58 36 Q68 38 70 46 Q72 54 62 58 Q48 62 38 56 Q32 51 34 44 Z" fill="url(#dgRock)"/>' +
+'<g fill="none" stroke="#2b3340" stroke-width=".8" opacity=".85"><path d="M40 44 q4 3 8 0"/><path d="M50 42 q4 3 8 0"/><path d="M44 52 q4 3 8 0"/><path d="M54 50 q4 3 8 0"/></g>' +
+'<path d="M34 46 Q28 42 24 44 Q26 48 32 50 Z" fill="#5d6a7c"/>' +
+'<path d="M34 47 L22 50 L33 52 Z" fill="#4b5768"/>' +
+'<path d="M22 50 q-4 0 -6 2 q4 1 6 0" fill="#cdeeff" opacity=".9"/>' +
+'<circle cx="34" cy="42" r="2.6" fill="#eaf8ff"/><circle cx="34" cy="42" r="1.5" fill="#3fa8e0"/><circle cx="33.4" cy="41.4" r=".6" fill="#fff"/>' +
+'<g stroke="#5d6a7c" stroke-width="1.2" fill="none"><path d="M40 34 L36 28 L42 30"/><path d="M52 34 L56 28 L50 30"/></g>' +
+'<g fill="#dff4ff" opacity=".7"><circle cx="20" cy="54" r="1.6"/><circle cx="16" cy="58" r="1.2"/><circle cx="24" cy="58" r="1.1"/></g>' +
+'<g stroke="#bfe9ff" stroke-width=".9" fill="none" opacity=".65"><path d="M14 52 q-4 2 -6 0"/><path d="M18 50 q-4 2 -7 0"/></g>' +
+'<path d="M8 62 q6 -2 12 0 q6 2 12 0" stroke="#cdeeff" stroke-width="1" fill="none" opacity=".55"/>' +
+'</svg>';
+
+const ART_ON = false;   // الرسوم لسه مسودة — بتتفتح لما تخلص
+function artFor(id){ return (ART_ON && ART[id]) ? ART[id] : null; }
 /* =========================================================
    المحرك — قواعد اللعبة
    ========================================================= */
@@ -1900,7 +1998,8 @@ function cardHtml(card, o){
     (o.board && (card.atkBuff > 0 || card.defBuff > 0) ? ' buffed' : '') +
     (cd.legendary ? ' legendary' : '');
   let inner = '<div class="glow"></div><div class="cost">' + cd.cost + '</div>' + kwBadge(cd) +
-    '<div class="art"><span>' + (cd.icon || '✦') + '</span>' +
+    '<div class="art' + (artFor(card.id) ? ' hasart' : '') + '">' +
+      (artFor(card.id) || ('<span>' + (cd.icon || '✦') + '</span>')) +
       (cd.legendary
         ? '<i class="landtag lt-any">★ أي أرض</i>'
         : '<i class="landtag lt-' + (cd.land || 'field') + '">' + (LAND[cd.land] ? LAND[cd.land].icon + ' ' + LAND[cd.land].ar : 'أي أرض') + '</i>') +
@@ -2435,4 +2534,4 @@ updateMuteBtn();
 showMenu();
 </script>
 </body>
-                 </html>
+  </html>

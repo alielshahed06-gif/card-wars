@@ -548,9 +548,15 @@ button{font-family:inherit}
 .holo.rise{animation:holoFade 1.9s forwards}
 @keyframes holoFade{0%{opacity:0}12%{opacity:1}80%{opacity:1}100%{opacity:0}}
 
-.card.holo-on .art span{opacity:.20;filter:blur(.7px);transition:opacity .3s}
-.card.holo-on .art{background:radial-gradient(circle at 50% 34%, rgba(255,225,140,.5), rgba(0,0,0,.6) 80%)}
+.card.holo-on .art span{opacity:.06;filter:blur(1px);transition:opacity .3s}
+.card.holo-on .art{background:radial-gradient(circle at 50% 30%, rgba(255,235,160,.62), rgba(0,0,0,.72) 82%)}
 .holo-leg .hfig{font-size:50px}
+.holo.persist{opacity:1}
+.holo.persist .hfig{filter:drop-shadow(0 0 8px var(--h1)) drop-shadow(0 0 20px var(--h2))}
+.holo.persist .hbeam.b1{opacity:.6}
+.holo.persist .hcol{opacity:.85}
+.holo.persist .hbase{box-shadow:0 0 22px 6px var(--h1)}
+.card.holo-on{box-shadow:0 0 0 2px rgba(255,215,106,.75),0 0 26px rgba(255,190,70,.45),0 6px 18px rgba(0,0,0,.6)}
 .holo-leg .ghost{font-size:50px}
 .holo-leg .hreflect{font-size:50px}
 .holo-leg.rise{animation:holoFade 2.9s forwards}
@@ -726,13 +732,13 @@ def({ id:'sapling', name:'شتلة ماشية', en:'Walking Sapling', type:'crea
 /* ================= الأسطورية ================= */
 def({ id:'pharaoh', name:'فرعون الرمال', en:'Sand Pharaoh', type:'creature', cost:8, atk:7, hp:7, land:'desert', icon:'🏺',
   legendary:true, onPlay:{ kind:'damageAllEnemy', n:2 }, floop:{ cost:2, kind:'buffSelf', atk:2, def:2 },
-  text:'أسطوري — بينزل في أي أرض. لما ينزل: 2 ضرر لكل مخلوقات الخصم. فلووب (2): +2/+2 لنفسه.' });
+  text:'أسطوري — بينزل في أي أرض، ويهجم أو يعمل فلوب أول دور. لما ينزل: 2 ضرر لكل مخلوقات الخصم. فلووب (2): +2/+2 لنفسه.' });
 def({ id:'treeOfLife', name:'شجرة الحياة', en:'Tree of Life', type:'creature', cost:7, atk:5, hp:9, land:'forest', icon:'🌳',
   legendary:true, armor:1, onPlay:{ kind:'healHero', n:5 }, floop:{ cost:2, kind:'healHero', n:3 },
-  text:'أسطوري — بينزل في أي أرض. درع 1. لما تنزل: اشفي بطلك 5. فلووب (2): اشفي 3.' });
+  text:'أسطوري — بينزل في أي أرض، وتهجم أو تعمل فلوب أول دور. درع 1. لما تنزل: اشفي بطلك 5. فلووب (2): اشفي 3.' });
 def({ id:'dragon', name:'تنين القمم', en:'Peak Dragon', type:'creature', cost:8, atk:7, hp:7, land:'mountain', icon:'🐉',
   legendary:true, kw:['flying','haste'], onPlay:{ kind:'damageStrongest', n:3 },
-  text:'أسطوري — بينزل في أي أرض. طائر وسرعة. لما ينزل: 3 ضرر لأقوى مخلوق عند الخصم.' });
+  text:'أسطوري — بينزل في أي أرض، ويهجم أو يعمل فلوب أول دور. طائر وسرعة. لما ينزل: 3 ضرر لأقوى مخلوق عند الخصم.' });
 /* ================= حرس الجبال ================= */
 def({ id:'ram', name:'كبش الجبل', en:'Mountain Ram', type:'creature', cost:2, atk:2, hp:2, land:'mountain', icon:'🐏',
   kw:['haste'], text:'سرعة: يهجم أول دور ينزل فيه.' });
@@ -1356,7 +1362,7 @@ function canAttack(st, side, li){
   const lane = s.lanes[li];
   const c = lane.creature;
   if(!c || c.tapped || c.noAttack || st.over) return false;
-  if(!hasKw(c, 'haste') && c.playedTurn === st.turn) return false;
+  if(!hasKw(c, 'haste') && !C[c.id].legendary && c.playedTurn === st.turn) return false;
   return true;
 }
 
@@ -1869,8 +1875,26 @@ function sideSave(s){
         creature: l.creature ? cardSave(l.creature) : null };
     }) };
 }
-function ensureLegs(s){
+function ensureLegs(s, isPlayer){
   const def = DECKS[s.deckKey] ? DECKS[s.deckKey].cards : [];
+  if(!isPlayer){
+    // الخصم مالوش أسطوريين — نشيلهم من أي لعبة محفوظة قديمة
+    const pool = def.filter(function(id){ return !C[id].legendary; });
+    const sub = function(){
+      for(let k=0;k<pool.length;k++){
+        const cand = pool[Math.floor(Math.random() * pool.length)];
+        if(cand) return cand;
+      }
+      return pool[0];
+    };
+    for(let i=0;i<s.deck.length;i++) if(C[s.deck[i].id].legendary) s.deck[i] = mkCard(sub());
+    for(let i=0;i<s.hand.length;i++) if(C[s.hand[i].id].legendary) s.hand[i] = mkCard(sub());
+    for(let i=0;i<s.lanes.length;i++){
+      const c = s.lanes[i].creature;
+      if(c && C[c.id].legendary) s.lanes[i].creature = null;
+    }
+    return;
+  }
   const need = def.filter(function(id){ return C[id].legendary; });
   const have = {};
   s.deck.concat(s.hand).forEach(function(c){ have[c.id] = 1; });
@@ -1887,7 +1911,7 @@ function ensureLegs(s){
   });
 }
 
-function sideLoad(o){
+function sideLoad(o, isPlayer){
   const sd = { hero:o.hero, ap:o.ap, turns:o.turns, deckKey:o.deckKey,
     deck:o.deck.map(function(id){ return mkCard(id); }),
     hand:o.hand.map(cardLoad),
@@ -1895,7 +1919,7 @@ function sideLoad(o){
       return { land:l.land, building: l.building ? { id:l.building } : null,
         creature: l.creature ? cardLoad(l.creature) : null };
     }) };
-  ensureLegs(sd);
+  ensureLegs(sd, !!isPlayer);
   return sd;
 }
 
@@ -1922,7 +1946,7 @@ function clearSave(){ storeSet(SAVE_KEY, ''); }
 function resumeGame(o){
   st = { seed:o.seed, r:rnd(o.seed || 1), turn:o.turn, active:o.active, winner:o.winner,
     over:!!o.over, log:o.log || [], events:[],
-    sides:{ p:sideLoad(o.sides.p), a:sideLoad(o.sides.a) } };
+    sides:{ p:sideLoad(o.sides.p, true), a:sideLoad(o.sides.a, false) } };
   seenUids = {}; sel = null; selLane = null; mode = null;
   $('modal').style.display = 'none';
   render();
@@ -2572,4 +2596,4 @@ updateMuteBtn();
 showMenu();
 </script>
 </body>
-  </html>
+                        </html>

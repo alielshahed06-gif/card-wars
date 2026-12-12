@@ -140,6 +140,20 @@ button{font-family:inherit}
 .card .art span{filter:drop-shadow(0 3px 6px rgba(0,0,0,.7))}
 .card .art.hasart{padding:0;overflow:hidden;font-size:0}
 .card .art.hasart svg{width:100%;height:100%;display:block}
+.cfm{position:fixed;inset:0;z-index:120;display:flex;align-items:center;justify-content:center;
+  background:rgba(4,6,10,.72);backdrop-filter:blur(3px);animation:cfmin .18s ease-out}
+@keyframes cfmin{from{opacity:0}to{opacity:1}}
+.cfm .cfmbox{width:min(320px,86vw);text-align:center;padding:16px 16px 12px;border-radius:14px;
+  background:linear-gradient(180deg,#241417,#140c0e);border:1px solid #a33a3a;
+  box-shadow:0 18px 50px rgba(0,0,0,.75),inset 0 0 30px rgba(160,40,40,.18)}
+.cfm .cfmico{font-size:26px;line-height:1;margin-bottom:6px;filter:drop-shadow(0 0 10px rgba(255,90,60,.6))}
+.cfm .cfmtxt{font-size:14px;font-weight:800;color:#fff3ec;line-height:1.5}
+.cfm .cfmtxt b{color:#ffc8a8}
+.cfm .cfmsub{font-size:10px;color:#c79b95;margin-top:5px}
+.cfm .cfmbtns{display:flex;gap:8px;margin-top:13px}
+.cfm .cfmbtns .btn{flex:1;font-size:12px;padding:9px 8px}
+.btn.danger{background:linear-gradient(180deg,#7a2020,#3a0c0c);border-color:#c05555;color:#ffdcdc}
+.btn.danger:hover{background:linear-gradient(180deg,#9c2a2a,#4d1010);border-color:#e07a7a}
 .tip.warn{color:#ffc2b6;border-color:#a33a3a;background:rgba(64,16,16,.55)}
 @keyframes droppulse{0%{box-shadow:inset 0 0 0 2px rgba(255,217,138,.55)}50%{box-shadow:inset 0 0 0 3px rgba(255,225,150,.95),0 0 18px rgba(255,205,90,.35)}100%{box-shadow:inset 0 0 0 2px rgba(255,217,138,.55)}}
 .slot.drop{animation:droppulse 1.5s ease-in-out infinite}
@@ -2171,7 +2185,7 @@ function actionChips(li, creature){
   }
   mk('🔥 دمّر', 'danger', function(){
     if(st.active !== 'p' || st.over) return;
-    doAction({ type:'destroy', side:'p', li:li });
+    confirmDestroy(C[creature.id].name, function(){ doAction({ type:'destroy', side:'p', li:li }); });
   });
   mk('✖', 'ghost', function(){ selLane = null; mode = null; render(); });
   return chips;
@@ -2192,7 +2206,11 @@ function renderHand(){
       bx.title = 'دمّر الكارت ده من إيدك';
       bx.setAttribute('aria-label', 'دمّر الكارت');
       bx.textContent = '✖';
-      bx.onclick = function(ev){ ev.stopPropagation(); burnCard(idx); };
+      bx.onclick = function(ev){
+        ev.stopPropagation();
+        if(!st || st.over || st.active !== 'p'){ showTip('استنى دورك عشان تحرق كارت.', true); return; }
+        confirmDestroy(C[cd.id].name, function(){ burnCard(idx); });
+      };
       el.appendChild(bx);
       el.onclick = function(){
         if(st.active !== 'p' || st.over) return;
@@ -2235,6 +2253,26 @@ function burnCard(idx){
   animate(st.events); playEventSounds(st.events); st.events = [];
   saveGame();
   showTip('الكارت اتحرق. إيدك بقى فيها ' + s.hand.length + ' كارت.');
+}
+
+function confirmDestroy(name, onYes){
+  const old = document.getElementById('cfm');
+  if(old) old.remove();
+  const d = document.createElement('div');
+  d.id = 'cfm';
+  d.className = 'cfm';
+  d.innerHTML = '<div class="cfmbox"><div class="cfmico">🔥</div>' +
+    '<div class="cfmtxt">متأكد إنك عايز تدمّر <b>' + name + '</b>؟</div>' +
+    '<div class="cfmsub">التدمير مش بيترجع.</div>' +
+    '<div class="cfmbtns"><button class="btn danger" id="cfmYes">أيوة، دمّره</button>' +
+    '<button class="btn ghost" id="cfmNo">إلغاء</button></div></div>';
+  document.body.appendChild(d);
+  const close = function(){ const e = document.getElementById('cfm'); if(e) e.remove(); };
+  document.getElementById('cfmYes').onclick = function(ev){ ev.stopPropagation(); close(); onYes(); };
+  document.getElementById('cfmNo').onclick = function(ev){ ev.stopPropagation(); close(); showTip('تمام، الكارت زي ما هو.'); };
+  d.onclick = function(ev){ if(ev.target === d) close(); };
+  const esc = function(ev){ if(ev.key === 'Escape'){ close(); document.removeEventListener('keydown', esc); } };
+  document.addEventListener('keydown', esc);
 }
 
 function showTip(t, warn){

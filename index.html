@@ -7,6 +7,30 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
+<script>
+/* شريط أخطاء: لو حصل أي استثناء في الصفحة يظهر هنا بدل ما اللعبة تختفي */
+(function(){
+  function show(tag, msg, where){
+    try{
+      var b = document.getElementById('errbar');
+      if(!b){
+        b = document.createElement('div');
+        b.id = 'errbar';
+        b.style.cssText = 'position:fixed;left:0;right:0;bottom:0;z-index:99999;background:#7f1d1d;color:#fff;font:11px/1.4 monospace;padding:6px 8px;direction:ltr;text-align:left;white-space:pre-wrap;max-height:40vh;overflow:auto';
+        document.body.appendChild(b);
+      }
+      b.textContent += (b.textContent ? '\n' : '') + tag + ': ' + msg + (where ? ' @ ' + where : '');
+    }catch(_){}
+  }
+  window.addEventListener('error', function(e){
+    var f = (e.filename || '').split('/').pop();
+    show('JS', e.message || 'error', f ? f + ':' + e.lineno : '');
+  });
+  window.addEventListener('unhandledrejection', function(e){
+    show('PROMISE', (e.reason && (e.reason.message || e.reason)) || 'rejected', '');
+  });
+})();
+</script>
 <div id="app">
   <div class="herobar enemy" id="enemyBar"></div>
   <div class="board" id="board"></div>

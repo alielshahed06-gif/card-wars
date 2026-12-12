@@ -1338,7 +1338,10 @@ function checkWin(st){
 function startTurn(st, side){
   const s = st.sides[side];
   s.turns++;
-  s.ap = Math.min(MAX_AP, s.turns);
+  // النقط اللي متصرفتش بتترحّل للدور اللي بعده
+  const carry = Math.max(0, s.ap || 0);
+  s.ap = Math.min(MAX_AP, carry + Math.min(MAX_AP, s.turns));
+  if(carry > 0) log(st, sideName(side) + ' رحّل ' + carry + ' نقطة من الدور اللي فات.');
   for(let i=0;i<LANES;i++){
     const l = s.lanes[i];
     if(l.creature){
@@ -3105,4 +3108,4 @@ function arRender(){
 }
 </script>
 </body>
-        </html>
+    </html>

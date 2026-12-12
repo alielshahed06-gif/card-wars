@@ -308,6 +308,7 @@ button{font-family:inherit}
     <div class="hand" id="hand"></div>
     <div class="controls">
       <div class="tip" id="tip"></div>
+      <button class="btn ghost small" id="btnMute">🔊</button>
       <button class="btn ghost small" id="btnLog">📜 السجل</button>
       <button class="btn primary" id="btnEnd">إنهاء الدور ⏭</button>
     </div>
@@ -1277,6 +1278,158 @@ function aiChoose(st, sideArg){
   return { type:'end', side:side };
 }
 /* =========================================================
+   الصوت — كله متولّد في المتصفح، مفيش ملفات
+   ========================================================= */
+let actx = null, muted = false;
+try{ muted = (localStorage.getItem('cw.mute') === '1'); }catch(e){}
+
+function audioCtx(){
+  if(!actx){
+    try{ actx = new (window.AudioContext || window.webkitAudioContext)(); }catch(e){ actx = null; }
+  }
+  if(actx && actx.state === 'suspended'){ try{ actx.resume(); }catch(e){} }
+  return actx;
+}
+
+function blip(freq, dur, type, vol, slide, delay){
+  const c = audioCtx();
+  if(!c || muted) return;
+  const t0 = c.currentTime + (delay || 0);
+  const o = c.createOscillator(), g = c.createGain();
+  o.type = type || 'sine';
+  o.frequency.setValueAtTime(freq, t0);
+  if(slide) o.frequency.exponentialRampToValueAtTime(Math.max(30, slide), t0 + dur);
+  g.gain.setValueAtTime(0.0001, t0);
+  g.gain.exponentialRampToValueAtTime(vol || 0.12, t0 + 0.012);
+  g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+  o.connect(g); g.connect(c.destination);
+  o.start(t0); o.stop(t0 + dur + 0.03);
+}
+
+function noiseBurst(dur, vol, cutoff){
+  const c = audioCtx();
+  if(!c || muted) return;
+  const n = Math.floor(c.sampleRate * dur);
+  const buf = c.createBuffer(1, n, c.sampleRate);
+  const d = buf.getChannelData(0);
+  for(let i=0;i<n;i++) d[i] = (Math.random()*2 - 1) * (1 - i/n);
+  const src = c.createBufferSource(); src.buffer = buf;
+  const g = c.createGain(); g.gain.value = vol || 0.10;
+  const f = c.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = cutoff || 1400;
+  src.connect(f); f.connect(g); g.connect(c.destination);
+  src.start();
+}
+
+function sfx(name){
+  if(muted) return;
+  switch(name){
+    case 'click': blip(720, 0.05, 'square', 0.05); break;
+    case 'play': blip(230, 0.13, 'triangle', 0.11, 340); noiseBurst(0.06, 0.05, 900); break;
+    case 'attack': noiseBurst(0.12, 0.10, 1800); blip(190, 0.10, 'square', 0.06, 90); break;
+    case 'hit': noiseBurst(0.09, 0.14, 900); blip(120, 0.14, 'sine', 0.09, 60); break;
+    case 'hero': blip(75, 0.30, 'sine', 0.16, 45); noiseBurst(0.18, 0.09, 700); break;
+    case 'death': blip(210, 0.30, 'sawtooth', 0.08, 50); break;
+    case 'heal': blip(660, 0.12, 'sine', 0.09); blip(880, 0.16, 'sine', 0.08, 0, 0.09); break;
+    case 'spell': blip(300, 0.32, 'sine', 0.10, 1000); noiseBurst(0.14, 0.05, 2600); break;
+    case 'freeze': blip(1500, 0.16, 'triangle', 0.07, 900); blip(2100, 0.12, 'sine', 0.05, 0, 0.06); break;
+    case 'grow': blip(420, 0.12, 'triangle', 0.07, 620); break;
+    case 'turn': blip(520, 0.09, 'sine', 0.07); blip(680, 0.10, 'sine', 0.06, 0, 0.09); break;
+    case 'win': [523,659,784,1047].forEach(function(f,i){ blip(f, 0.22, 'triangle', 0.11, 0, i*0.13); }); break;
+    case 'lose': [392,330,262,196].forEach(function(f,i){ blip(f, 0.26, 'sine', 0.10, 0, i*0.15); }); break;
+  }
+}
+
+function toggleMute(){
+  muted = !muted;
+  try{ localStorage.setItem('cw.mute', muted ? '1' : '0'); }catch(e){}
+  updateMuteBtn();
+  if(!muted) sfx('click');
+  return muted;
+}
+
+function updateMuteBtn(){
+  const b = document.getElementById('btnMute');
+  if(!b) return;
+  b.textContent = muted ? '🔇' : '🔊';
+  b.title = muted ? 'الصوت مقفول' : 'الصوت شغال';
+}
+/* =========================================================
+   حفظ التقدم
+   ========================================================= */
+const SAVE_KEY = 'cw.save.v3';
+
+function storeGet(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } }
+function storeSet(k,v){ try{ localStorage.setItem(k, v); }catch(e){} }
+
+function cardSave(c){
+  return { id:c.id, dmg:c.dmg, atkBuff:c.atkBuff, defBuff:c.defBuff,
+    tapped:!!c.tapped, playedTurn:c.playedTurn, frozen:!!c.frozen, noAttack:!!c.noAttack };
+}
+function cardLoad(o){
+  const c = mkCard(o.id);
+  c.dmg = o.dmg || 0; c.atkBuff = o.atkBuff || 0; c.defBuff = o.defBuff || 0;
+  c.tapped = !!o.tapped; c.playedTurn = o.playedTurn || 0;
+  c.frozen = !!o.frozen; c.noAttack = !!o.noAttack;
+  return c;
+}
+function sideSave(s){
+  return { hero:s.hero, ap:s.ap, turns:s.turns, deckKey:s.deckKey,
+    deck:s.deck.map(function(c){ return c.id; }),
+    hand:s.hand.map(cardSave),
+    lanes:s.lanes.map(function(l){
+      return { land:l.land, building:l.building ? l.building.id : null,
+        creature: l.creature ? cardSave(l.creature) : null };
+    }) };
+}
+function sideLoad(o){
+  return { hero:o.hero, ap:o.ap, turns:o.turns, deckKey:o.deckKey,
+    deck:o.deck.map(function(id){ return mkCard(id); }),
+    hand:o.hand.map(cardLoad),
+    lanes:o.lanes.map(function(l){
+      return { land:l.land, building: l.building ? { id:l.building } : null,
+        creature: l.creature ? cardLoad(l.creature) : null };
+    }) };
+}
+
+function saveGame(){
+  if(!st) return;
+  const o = { v:3, ts:Date.now(), turn:st.turn, active:st.active, winner:st.winner,
+    over:st.over, seed:st.seed, log:st.log.slice(-50),
+    sides:{ p:sideSave(st.sides.p), a:sideSave(st.sides.a) } };
+  storeSet(SAVE_KEY, JSON.stringify(o));
+}
+
+function loadSave(){
+  const raw = storeGet(SAVE_KEY);
+  if(!raw) return null;
+  try{
+    const o = JSON.parse(raw);
+    if(!o || o.v !== 3 || !o.sides) return null;
+    return o;
+  }catch(e){ return null; }
+}
+
+function clearSave(){ storeSet(SAVE_KEY, ''); }
+
+function resumeGame(o){
+  st = { seed:o.seed, r:rnd(o.seed || 1), turn:o.turn, active:o.active, winner:o.winner,
+    over:!!o.over, log:o.log || [], events:[],
+    sides:{ p:sideLoad(o.sides.p), a:sideLoad(o.sides.a) } };
+  seenUids = {}; sel = null; selLane = null; mode = null;
+  $('modal').style.display = 'none';
+  render();
+  showBanner(st.active === 'p' ? 'دورك' : 'دور الخصم');
+  if(st.active === 'a') scheduleAI(700);
+}
+
+function savedSummary(){
+  const o = loadSave();
+  if(!o || o.over) return null;
+  const p = o.sides.p, a = o.sides.a;
+  return { o:o, deck:DECKS[p.deckKey] ? DECKS[p.deckKey].name : '', enemy:DECKS[a.deckKey] ? DECKS[a.deckKey].name : '',
+    hero:p.hero, enemyHero:a.hero, turn:o.turn };
+}
+/* =========================================================
    الواجهة
    ========================================================= */
 const $ = function(id){ return document.getElementById(id); };
@@ -1462,6 +1615,7 @@ function renderHand(){
     (function(idx, cd){
       el.onclick = function(){
         if(st.active !== 'p' || st.over) return;
+        sfx('click');
         selLane = null;
         sel = { kind:'hand', idx:idx };
         if(cd.type === 'spell'){
@@ -1563,6 +1717,22 @@ function showBanner(t){
   bannerTimer = setTimeout(function(){ b.classList.remove('show'); }, 1400);
 }
 
+function playEventSounds(events){
+  for(let i=0;i<events.length;i++){
+    const t = events[i].t;
+    if(t === 'summon' || t === 'build') sfx('play');
+    else if(t === 'attack') sfx('attack');
+    else if(t === 'hit') sfx('hit');
+    else if(t === 'heroHit') sfx('hero');
+    else if(t === 'death') sfx('death');
+    else if(t === 'heal') sfx('heal');
+    else if(t === 'spell') sfx('spell');
+    else if(t === 'freeze') sfx('freeze');
+    else if(t === 'grow') sfx('grow');
+    else if(t === 'draw') sfx('click');
+  }
+}
+
 function doAction(a){
   if(!a || st.over) return;
   st.events = [];
@@ -1571,6 +1741,8 @@ function doAction(a){
   sel = null; selLane = null; mode = null;
   render();
   animate(ev);
+  playEventSounds(ev);
+  saveGame();
   if(!ok){ showTip('الحركة دي مش مسموحة.'); if(st.active === 'a') scheduleAI(500); return; }
   if(st.over){ finish(); return; }
   if(st.active === 'a'){ scheduleAI(620); }
@@ -1588,6 +1760,8 @@ function aiStep(){
 
 function finish(){
   clearTimeout(aiTimer);
+  clearSave();
+  sfx(st.winner === 'p' ? 'win' : 'lose');
   const win = st.winner === 'p', draw = st.winner === 'draw';
   $('modal').innerHTML = '<div class="box"><h2 class="' + (win ? 'win' : 'lose') + '">' + (draw ? 'تعادل' : win ? 'كسبت!' : 'خسرت') + '</h2>' +
     '<p>' + (draw ? 'الاثنين وقعوا في نفس الوقت.' : win ? 'بطلك صحيح والخصم وقع. لعبت كويس.' : 'بطلك وقع. جرّب تاني — غالباً محتاج تحمي اللين اللي فيه مخلوق كبير.') + '</p>' +
@@ -1605,13 +1779,18 @@ function showMenu(){
     return '<button class="deckbtn" data-deck="' + k + '"><b>' + d.name + ' <i>' + d.en + '</i></b><small>' + d.desc +
       ' · ' + d.cards.length + ' كارت</small></button>';
   }).join('');
+  const sv = savedSummary();
+  const resume = sv ? '<button class="deckbtn resume" id="btnResume"><b>كمّل اللعبة اللي وقفتها</b><small>' +
+    sv.deck + ' قصاد ' + sv.enemy + ' · الدور ' + sv.turn + ' · صحة ' + sv.hero + ' لـ ' + sv.enemyHero + '</small></button>' : '';
   $('modal').innerHTML = '<div class="box wide"><h2>حروب البطاقات</h2>' +
     '<p>4 لينز قصاد بعض. بطلك 25 صحة، ونقاط العمل بتزيد كل دور لحد 10. المخلوق ينزل في أرضه بس (أو في الحقول). ' +
     'اللين اللي قصاده فاضي؟ الضرر على البطل على طول.</p>' +
-    '<p class="sub">اختار كتيبة — الخصم بياخد واحدة من التانين.</p>' + decks +
+    '<p class="sub">اختار كتيبة — الخصم بياخد واحدة من التانين.</p>' + resume + decks +
     '<p class="tiny">فلووب = تضغط المخلوق وتدفع نقاط عشان يستخدم قدرته بدل الهجوم. الطائر يهجم على أي لين. التعاويذ اللي ليها هدف بتختار المخلوق بنفسك.</p></div>';
   const btns = $('modal').querySelectorAll('.deckbtn');
-  for(let i=0;i<btns.length;i++) btns[i].onclick = function(){ startGame(btns[i].dataset.deck); };
+  for(let i=0;i<btns.length;i++) btns[i].onclick = function(){ if(btns[i].dataset.deck) startGame(btns[i].dataset.deck); };
+  const rb = $('btnResume');
+  if(rb) rb.onclick = function(){ sfx('click'); resumeGame(sv.o); };
 }
 
 function startGame(deckKey){
@@ -1619,10 +1798,12 @@ function startGame(deckKey){
   st = newGame(seed, deckKey);
   st.events = [];
   seenUids = {};
+  clearSave();
   sel = null; selLane = null; mode = null;
   $('modal').style.display = 'none';
   render();
   showBanner('دورك');
+  saveGame();
 }
 
 /* ---------- أحداث الواجهة ---------- */
@@ -1672,6 +1853,8 @@ function showCardInfo(card, side, li){
   $('closeInfo').onclick = function(){ $('modal').style.display = 'none'; };
 }
 
+$('btnMute').onclick = function(){ toggleMute(); };
+updateMuteBtn();
 showMenu();
 </script>
 </body>

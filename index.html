@@ -6,157 +6,297 @@
 <title>حروب البطاقات — ميدان الرمال</title>
 <style>
 :root{
-  --bg:#0b0f16; --bg2:#121924; --panel:#182131; --panel2:#1e2a3d;
-  --gold:#d9a441; --gold2:#f0c268; --ink:#ece6d9; --dim:#9aa7ba;
-  --red:#d9534f; --green:#4fae6a; --blue:#4a90d9;
-  --desert:#c89a4b; --forest:#4f9d5d; --mountain:#8b8fa3; --sea:#3f7fa8; --field:#a7a05a;
-  --radius:12px;
+  --bg:#05070c; --bg2:#0b1119; --panel:#141d2a; --panel2:#1c2839; --line:#26344a;
+  --gold:#d9a441; --gold2:#ffd98a; --ink:#f0e9db; --dim:#93a3b8;
+  --red:#e0605c; --green:#5fbf7d; --blue:#5aa9d6;
+  --desert:#d3a05a; --forest:#57a865; --mountain:#9096ab; --sea:#4d8fbb; --field:#b3ab63;
+  --r:14px;
 }
-*{box-sizing:border-box; -webkit-tap-highlight-color:transparent}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;padding:0;height:100%}
 body{
-  background:radial-gradient(1200px 700px at 50% -10%, #1c2637 0%, var(--bg) 60%);
   color:var(--ink);
   font-family:"Segoe UI","Tahoma","Cairo",system-ui,sans-serif;
+  background:
+    radial-gradient(1200px 700px at 50% -15%, #1a2436 0%, transparent 60%),
+    radial-gradient(900px 500px at 50% 120%, #101a26 0%, transparent 65%),
+    repeating-linear-gradient(45deg, rgba(255,255,255,.012) 0 2px, transparent 2px 6px),
+    var(--bg);
   overflow:hidden;
 }
 button{font-family:inherit}
-#app{display:flex;flex-direction:column;height:100vh;height:100dvh;max-width:1180px;margin:0 auto;padding:6px 8px 8px;gap:6px;min-height:0;overflow:hidden}
+#app{display:flex;flex-direction:column;height:100vh;height:100dvh;max-width:1200px;margin:0 auto;
+  padding:6px 8px 8px;gap:6px;min-height:0;overflow:hidden}
+#app.shake{animation:shake .4s}
+@keyframes shake{0%,100%{transform:translate(0,0)}20%{transform:translate(-4px,2px)}40%{transform:translate(4px,-2px)}60%{transform:translate(-3px,-1px)}80%{transform:translate(2px,2px)}}
 
-/* ---------- hero bars ---------- */
-.herobar{display:flex;align-items:center;gap:10px;background:linear-gradient(180deg,var(--panel2),var(--panel));
-  border:1px solid #263449;border-radius:var(--radius);padding:6px 10px;flex:0 0 auto}
-.herobar.enemy{border-color:#4a2b2b}
-.herobar .who{font-size:13px;font-weight:700;letter-spacing:.3px;color:var(--gold2);white-space:nowrap}
-.herobar .who small{display:block;font-weight:400;color:var(--dim);font-size:10px}
-.hpwrap{display:flex;align-items:center;gap:6px;min-width:132px;flex:1}
-.hpbar{position:relative;flex:1;height:16px;background:#2a1a1d;border-radius:9px;overflow:hidden;border:1px solid #3a2a2d}
-.hpfill{position:absolute;inset:0;width:100%;background:linear-gradient(90deg,#e0605c,#a83a36);transition:width .35s ease}
-.hpfill.friendly{background:linear-gradient(90deg,#5fbf7d,#2f7f4c)}
-.hptext{font-size:12px;font-weight:700;min-width:44px;text-align:center;direction:ltr}
-.pips{display:flex;gap:4px;flex-wrap:wrap;align-items:center}
-.pip{width:11px;height:11px;border-radius:50%;background:#2b3a52;border:1px solid #3d5170}
-.pip.on{background:radial-gradient(circle at 35% 30%,#ffe9a8,#d9a441);border-color:#8a6a22;box-shadow:0 0 6px rgba(217,164,65,.6)}
-.apbadge{font-size:11px;color:var(--dim);white-space:nowrap}
-.counters{display:flex;gap:8px;font-size:11px;color:var(--dim);white-space:nowrap}
-.counters b{color:var(--ink);font-size:12px}
+/* ---------- شريط البطل ---------- */
+.herobar{display:flex;align-items:center;gap:9px;padding:6px 11px;flex:0 0 auto;border-radius:var(--r);
+  background:linear-gradient(180deg,rgba(30,42,60,.95),rgba(15,22,32,.95));
+  border:1px solid var(--line);box-shadow:0 2px 0 rgba(0,0,0,.5), inset 0 1px 0 rgba(255,255,255,.05)}
+.herobar.enemy{border-color:#4a2b2b;background:linear-gradient(180deg,rgba(48,28,30,.95),rgba(22,14,16,.95))}
+.herobar .who{font-size:13px;font-weight:800;color:var(--gold2);white-space:nowrap;letter-spacing:.2px}
+.herobar .who small{display:block;font-weight:400;color:var(--dim);font-size:10px;margin-top:1px}
+.hpwrap{display:flex;align-items:center;gap:7px;flex:1;min-width:120px}
+.hpbar{position:relative;flex:1;height:17px;border-radius:10px;overflow:hidden;background:#241417;
+  border:1px solid #3a2226;box-shadow:inset 0 2px 6px rgba(0,0,0,.7)}
+.hpbar.low{animation:lowhp 1.1s infinite}
+@keyframes lowhp{0%,100%{box-shadow:inset 0 2px 6px #000, 0 0 0 rgba(224,96,92,0)}50%{box-shadow:inset 0 2px 6px #000, 0 0 12px rgba(224,96,92,.7)}}
+.hpfill{position:absolute;top:0;bottom:0;right:0;width:100%;border-radius:10px;
+  background:linear-gradient(180deg,#f07a72,#b83b34 55%,#8e2a26);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.35);transition:width .4s ease}
+.hpfill.friendly{background:linear-gradient(180deg,#7fe0a0,#3f9a63 55%,#2c7a4c)}
+.hpfill:after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,rgba(0,0,0,.16) 0 1px,transparent 1px 14px)}
+.hptext{font-size:12px;font-weight:800;min-width:46px;text-align:center;direction:ltr;color:#fff;text-shadow:0 1px 2px #000}
+.pips{display:flex;gap:3px;flex-wrap:wrap;align-items:center}
+.pip{width:10px;height:10px;border-radius:50%;background:#22303f;border:1px solid #33465e;box-shadow:inset 0 1px 2px #000}
+.pip.on{background:radial-gradient(circle at 35% 30%,#fff3c4,#e0a83a 60%,#8a5f16);border-color:#c79a3c;
+  box-shadow:0 0 7px rgba(255,200,90,.75), inset 0 1px 0 rgba(255,255,255,.6)}
+.apbadge{font-size:11px;color:#e6c98a;white-space:nowrap;font-weight:700}
+.counters{display:flex;gap:9px;font-size:11px;color:var(--dim);white-space:nowrap}
+.counters b{color:#fff;font-size:12px}
 
-/* ---------- board ---------- */
-.board{flex:1 1 auto;display:grid;grid-template-columns:repeat(4,1fr);gap:6px;min-height:0}
-.lane{position:relative;display:flex;flex-direction:column;gap:4px;border-radius:14px;padding:5px;
-  border:1px solid #24303f;background:#0e141d;min-height:0;overflow:hidden}
-.lane .sky{position:absolute;inset:0;opacity:.16;pointer-events:none}
-.lane .landstrip{position:relative;display:flex;align-items:center;justify-content:center;gap:4px;
-  font-size:10px;color:#cfd8e6;background:rgba(8,12,18,.65);border:1px solid #2b3a4d;border-radius:8px;padding:1px 4px;flex:0 0 auto}
-.lane .landstrip .ic{font-size:12px}
-.slot{position:relative;flex:1 1 0;min-height:0;display:flex;align-items:center;justify-content:center;border-radius:10px}
-.slot.drop{border:2px dashed var(--gold);background:rgba(217,164,65,.09)}
-.slot.target{border:2px solid #e0605c;background:rgba(224,96,92,.12)}
-.slot .empty{font-size:10px;color:#41506a;border:1px dashed #26313f;border-radius:10px;width:100%;height:100%;display:flex;align-items:center;justify-content:center}
-.lane.land-desert .sky{background:linear-gradient(180deg,#e3b667,#8a5c22)}
-.lane.land-forest .sky{background:linear-gradient(180deg,#5fbb6e,#1d4a2a)}
-.lane.land-mountain .sky{background:linear-gradient(180deg,#b9bed1,#3a3f52)}
-.lane.land-sea .sky{background:linear-gradient(180deg,#59a9d6,#123449)}
-.lane.land-field .sky{background:linear-gradient(180deg,#c8c169,#4a4520)}
-.lane.land-desert{border-color:#5a4526}
-.lane.land-forest{border-color:#2c5235}
-.lane.land-mountain{border-color:#3f4457}
-.lane.land-sea{border-color:#234a61}
-.lane.land-field{border-color:#4e4a26}
-.buildtag{position:absolute;bottom:2px;left:4px;right:4px;font-size:9px;text-align:center;color:#ffe6b0;
-  background:rgba(10,14,20,.82);border:1px solid #6b5527;border-radius:6px;padding:1px 3px;z-index:3;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+/* ---------- اللوحة ---------- */
+.board{flex:1 1 auto;display:grid;grid-template-columns:repeat(4,1fr);gap:7px;min-height:0;
+  padding:6px;border-radius:18px;
+  background:
+    radial-gradient(700px 300px at 50% 50%, rgba(90,110,150,.10), transparent 70%),
+    linear-gradient(180deg,#0d1420,#070b12);
+  border:1px solid #1b2532;box-shadow:inset 0 0 40px rgba(0,0,0,.75)}
+.lane{position:relative;display:flex;flex-direction:column;gap:5px;border-radius:13px;padding:5px;overflow:hidden;
+  border:1px solid #22303f;background:#0a0f16;box-shadow:inset 0 0 20px rgba(0,0,0,.6)}
+.lane .sky{position:absolute;inset:0;opacity:.42;filter:saturate(.95) contrast(1.05)}
+.lane .vign{position:absolute;inset:0;background:radial-gradient(circle at 50% 42%, rgba(4,8,14,.15) 0%, rgba(3,6,10,.72) 62%, rgba(2,4,7,.94) 100%)}
+.lane .sky.desert{background:
+  radial-gradient(circle at 50% 18%, rgba(255,225,150,.55), transparent 42%),
+  radial-gradient(120% 55% at 50% 100%, #a97338 0 40%, transparent 41%),
+  radial-gradient(140% 50% at 20% 88%, #c08b45 0 38%, transparent 39%),
+  linear-gradient(180deg,#e9c17c 0%,#c68f4a 55%,#7a5326 100%)}
+.lane .sky.forest{background:
+  radial-gradient(circle at 50% 12%, rgba(190,255,190,.35), transparent 45%),
+  radial-gradient(90% 45% at 15% 92%, #1f4a2b 0 45%, transparent 46%),
+  radial-gradient(90% 45% at 85% 92%, #24552f 0 45%, transparent 46%),
+  linear-gradient(180deg,#7fc98a 0%,#3d7f4d 55%,#173021 100%)}
+.lane .sky.mountain{background:
+  radial-gradient(circle at 50% 15%, rgba(220,235,255,.4), transparent 45%),
+  conic-gradient(from 200deg at 30% 100%, #5a6178 0 18deg, transparent 18deg),
+  conic-gradient(from 160deg at 72% 100%, #6b7288 0 20deg, transparent 20deg),
+  linear-gradient(180deg,#c6cee0 0%,#78809a 55%,#2b3040 100%)}
+.lane .sky.sea{background:
+  radial-gradient(circle at 50% 14%, rgba(200,240,255,.45), transparent 45%),
+  repeating-linear-gradient(180deg, rgba(255,255,255,.07) 0 3px, transparent 3px 16px),
+  linear-gradient(180deg,#8fd0ea 0%,#3f86ad 55%,#123449 100%)}
+.lane .sky.field{background:
+  radial-gradient(circle at 50% 14%, rgba(255,250,190,.45), transparent 45%),
+  repeating-linear-gradient(100deg, rgba(0,0,0,.08) 0 6px, transparent 6px 16px),
+  linear-gradient(180deg,#d8d184 0%,#9a9346 55%,#3c3a17 100%)}
+.lane .landbar{position:relative;z-index:2;display:flex;align-items:center;justify-content:center;gap:4px;
+  font-size:9px;color:#d7e2f0;background:rgba(6,10,16,.78);border:1px solid rgba(120,150,190,.28);
+  border-radius:8px;padding:1px 5px;flex:0 0 auto;backdrop-filter:blur(2px)}
+.lane .landbar .lv{opacity:.8}
+.lane .landbar .sep{width:1px;height:9px;background:rgba(255,255,255,.18)}
+.lane .landbar .lt{font-size:11px}
+.lane .mid{position:relative;z-index:2;text-align:center;font-size:7px;color:rgba(255,255,255,.18);flex:0 0 auto}
+.slot{position:relative;z-index:2;flex:1 1 0;min-height:0;display:flex;align-items:center;justify-content:center;
+  border-radius:10px;transition:background .15s, box-shadow .15s}
+.slot.hasbuild{padding-bottom:16px}
+.slot.drop{background:rgba(217,164,65,.10);box-shadow:inset 0 0 0 2px rgba(255,217,138,.75)}
+.slot.target{background:rgba(224,96,92,.14);box-shadow:inset 0 0 0 2px rgba(255,120,110,.9);animation:pulseT 1s infinite}
+@keyframes pulseT{0%,100%{box-shadow:inset 0 0 0 2px rgba(255,120,110,.9)}50%{box-shadow:inset 0 0 0 3px rgba(255,170,160,1)}}
+.slot .empty{width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-size:10px;
+  color:rgba(180,200,225,.18);border:1px dashed rgba(140,170,205,.09);border-radius:10px}
+.buildtag{position:absolute;bottom:3px;left:4px;right:4px;z-index:4;font-size:8.5px;text-align:center;color:#ffe9bd;
+  background:linear-gradient(180deg,rgba(60,44,14,.95),rgba(24,17,5,.95));border:1px solid #7d6127;border-radius:7px;
+  padding:1px 3px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;box-shadow:0 1px 4px rgba(0,0,0,.6)}
+.buildtag b{font-size:9px}
+.chips{position:absolute;bottom:5px;left:5px;right:5px;z-index:9;display:flex;gap:4px;justify-content:center;flex-wrap:wrap}
+.chip{border:1px solid #6b5527;background:linear-gradient(180deg,#3d3118,#241d0f);color:#ffe6b0;border-radius:8px;
+  padding:4px 7px;font-size:10.5px;font-weight:700;cursor:pointer;box-shadow:0 2px 6px rgba(0,0,0,.55)}
+.chip:hover{background:linear-gradient(180deg,#54431f,#2f2612);border-color:var(--gold)}
+.chip.ghost{background:#121a25;border-color:#33415a;color:#b9c7d8}
 
-/* ---------- cards ---------- */
-.card{position:relative;width:100%;height:auto;max-width:132px;max-height:100%;aspect-ratio:5/7;margin:auto;border-radius:10px;
-  background:linear-gradient(180deg,#202b3d,#141c28);border:2px solid #3a4a60;display:flex;flex-direction:column;
-  overflow:hidden;cursor:pointer;transition:transform .16s ease, box-shadow .16s ease;user-select:none}
-.card.mini{max-width:120px}
-.card .frame{position:absolute;inset:0;border-radius:8px;pointer-events:none;border:2px solid transparent}
-.card.l-desert{border-color:var(--desert)} .card.l-forest{border-color:var(--forest)}
-.card.l-mountain{border-color:var(--mountain)} .card.l-sea{border-color:var(--sea)}
-.card.l-field{border-color:var(--field)} .card.l-none{border-color:#6b7a91}
-.card.t-building{border-color:#b48a3a;background:linear-gradient(180deg,#2a2418,#171208)}
-.card.t-spell{border-color:#7a6bb8;background:linear-gradient(180deg,#241f38,#131022)}
-.card .cost{position:absolute;top:3px;right:3px;width:20px;height:20px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffe9a8,#c08f2e);
-  color:#1a1206;font-weight:800;font-size:12px;display:flex;align-items:center;justify-content:center;z-index:4;border:1px solid #7d5c17}
-.card .art{height:30%;display:flex;align-items:center;justify-content:center;font-size:26px;background:radial-gradient(circle at 50% 38%,rgba(255,255,255,.14),rgba(0,0,0,.38) 72%);
-  border-bottom:1px solid rgba(255,255,255,.07)}
-.card .nm{font-size:10.5px;font-weight:800;line-height:1.15;padding:2px 3px 0;text-align:center;color:#fff3d6;direction:rtl}
-.card .en{font-size:7.5px;color:#8fa0b8;text-align:center;direction:ltr;letter-spacing:.2px;line-height:1}
-.card .txt{font-size:8.2px;line-height:1.25;color:#cdd7e6;padding:2px 4px;flex:1;overflow:hidden}
-.card .stats{display:flex;justify-content:space-between;padding:1px 4px 3px;font-size:11px;font-weight:800;direction:ltr}
-.card .stats .a{color:#ffb27a} .card .stats .d{color:#8fd0ff}
-.card .kw{position:absolute;top:3px;left:3px;font-size:7px;background:#0d1420cc;border:1px solid #4b5c74;border-radius:4px;padding:0 3px;color:#ffd98a}
-.card.ready{box-shadow:0 0 0 2px rgba(125,255,176,.55),0 0 14px rgba(125,255,176,.28)}
-.card.tapped{filter:saturate(.5) brightness(.75)}
-.card.tapped:after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(45deg,rgba(0,0,0,.22) 0 5px,transparent 5px 10px)}
-.card.hand:hover{transform:translateY(-8px) scale(1.04);box-shadow:0 10px 22px rgba(0,0,0,.55);z-index:20}
-.card.sel{transform:translateY(-12px) scale(1.06);box-shadow:0 0 0 3px var(--gold2),0 12px 26px rgba(0,0,0,.6);z-index:25}
-.card.dead{animation:dieOut .5s forwards}
-.card.buffed .stats .d,.card.buffed .stats .a{text-shadow:0 0 6px #8dffb0}
-@keyframes dieOut{to{transform:scale(.6) rotate(8deg);opacity:0}}
-.card.attack{animation:lunge .32s ease}
-@keyframes lunge{0%{transform:translateY(0)}45%{transform:translateY(-16px) scale(1.05)}100%{transform:translateY(0)}}
-.card.hit{animation:shake .3s}
-@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
-.float{position:absolute;font-weight:900;font-size:16px;color:#ff8a80;text-shadow:0 2px 6px #000;pointer-events:none;animation:floatUp 1s forwards;z-index:30}
-.float.heal{color:#8dffb0}
-@keyframes floatUp{0%{opacity:0;transform:translateY(6px) scale(.8)}25%{opacity:1}100%{opacity:0;transform:translateY(-28px) scale(1.1)}}
+/* ---------- الكروت ---------- */
+.card{position:relative;width:100%;height:auto;max-width:168px;max-height:100%;aspect-ratio:5/7;margin:auto;
+  display:flex;flex-direction:column;overflow:hidden;border-radius:11px;cursor:pointer;user-select:none;
+  background:linear-gradient(180deg,#26334a 0%,#18222f 55%,#0d131c 100%);
+  border:2px solid #3d4f68;
+  box-shadow:0 5px 16px rgba(0,0,0,.62), inset 0 0 0 1px rgba(255,255,255,.05);
+  transition:transform .18s cubic-bezier(.2,.8,.3,1.2), box-shadow .18s, filter .18s}
+.card .glow{position:absolute;inset:0;border-radius:9px;pointer-events:none;
+  background:linear-gradient(155deg,rgba(255,255,255,.14),transparent 40%)}
+.card .cost{position:absolute;top:3px;right:3px;z-index:5;width:21px;height:21px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;font-weight:900;font-size:12px;color:#241704;
+  background:radial-gradient(circle at 35% 28%,#fff2c0,#e0ab3c 60%,#96681a);
+  border:1px solid #7a5715;box-shadow:0 1px 4px rgba(0,0,0,.6), inset 0 1px 0 rgba(255,255,255,.6)}
+.card .kw{position:absolute;top:4px;left:4px;z-index:5;font-size:7px;padding:0 4px;border-radius:5px;
+  background:rgba(6,10,16,.8);border:1px solid #55688a;color:#ffe0a3;letter-spacing:.2px}
+.card .art{position:relative;height:33%;flex:0 0 auto;display:flex;align-items:center;justify-content:center;
+  font-size:30px;line-height:1;
+  background:radial-gradient(circle at 50% 34%, rgba(255,255,255,.22), rgba(0,0,0,.52) 78%);
+  border-bottom:1px solid rgba(255,255,255,.08);
+  text-shadow:0 4px 10px rgba(0,0,0,.85)}
+.card .art span{filter:drop-shadow(0 3px 6px rgba(0,0,0,.7))}
+.card .nm{font-size:10.5px;font-weight:800;line-height:1.15;text-align:center;padding:2px 4px 0;color:#fff6e2;
+  text-shadow:0 1px 2px #000;direction:rtl}
+.card .en{font-size:7px;text-align:center;color:#8ea3bf;direction:ltr;letter-spacing:.3px;line-height:1.1;padding-top:1px}
+.card .txt{font-size:8.3px;line-height:1.28;color:#cdd9e8;padding:2px 5px;flex:1;overflow:hidden}
+.card .stats{display:flex;justify-content:space-between;align-items:center;gap:4px;padding:0 5px 4px;flex:0 0 auto}
+.card .stats .a{min-width:22px;text-align:center;font-size:11.5px;font-weight:900;color:#2b1204;
+  background:linear-gradient(180deg,#ffc08a,#c4601f);border:1px solid #8a3d10;border-radius:6px;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.6)}
+.card .stats .d{min-width:30px;text-align:center;font-size:11.5px;font-weight:900;color:#06131c;
+  background:linear-gradient(180deg,#a9e2ff,#3a7ea6);border:1px solid #1f577a;border-radius:6px;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.6);direction:ltr}
+.card .stats .d i{font-style:normal;font-size:8.5px;opacity:.75}
+.card .stats .sp,.card .stats .bd{font-size:8.5px;letter-spacing:.5px;color:#d8c9ff;background:rgba(90,70,150,.35);
+  border:1px solid #6b58a8;border-radius:6px;padding:0 6px}
+.card .stats .bd{color:#ffe3a8;background:rgba(120,90,20,.35);border-color:#8a6a2a}
 
-/* ---------- hand + controls ---------- */
-.handzone{flex:0 0 auto;display:flex;gap:6px;align-items:flex-end;min-height:152px}
-.hand{display:flex;gap:6px;overflow-x:auto;overflow-y:visible;padding:8px 2px 4px;flex:1;scrollbar-width:thin}
-.hand .card{width:100px;height:152px;flex:0 0 auto}
-.controls{display:flex;flex-direction:column;gap:5px;flex:0 0 auto;align-items:stretch;justify-content:flex-end}
-.btn{border:1px solid #6b5527;background:linear-gradient(180deg,#3a2f18,#241d0f);color:#ffe6b0;border-radius:10px;
-  padding:7px 12px;font-size:12px;font-weight:800;cursor:pointer;transition:.15s;white-space:nowrap}
-.btn:hover{background:linear-gradient(180deg,#4b3d20,#2e2513);border-color:var(--gold)}
-.btn:disabled{opacity:.4;cursor:not-allowed}
-.btn.primary{background:linear-gradient(180deg,#8a6a22,#5a4414);border-color:var(--gold2);color:#fff8e2}
-.btn.small{padding:4px 8px;font-size:11px}
-.btn.ghost{background:#141b26;border-color:#33415a;color:#c8d4e4}
-.tip{font-size:11px;color:#c3cfdf;text-align:center;min-height:14px;line-height:1.35}
-.log{position:fixed;inset:auto 8px 8px 8px;max-height:38vh;background:#0c111acc;border:1px solid #2b3a4d;border-radius:12px;
-  padding:8px 10px;overflow-y:auto;font-size:11px;line-height:1.5;display:none;z-index:60;backdrop-filter:blur(3px)}
+.card.l-desert{border-color:var(--desert);background:linear-gradient(180deg,#3a2c1a,#221a10 60%,#0f0b06)}
+.card.l-forest{border-color:var(--forest);background:linear-gradient(180deg,#1e3a28,#15261b 60%,#080f0b)}
+.card.l-mountain{border-color:var(--mountain);background:linear-gradient(180deg,#2f3547,#1d2230 60%,#0b0d13)}
+.card.l-sea{border-color:var(--sea);background:linear-gradient(180deg,#1b3a4d,#122632 60%,#060d12)}
+.card.l-field{border-color:var(--field);background:linear-gradient(180deg,#37351c,#242311 60%,#0d0c05)}
+.card.l-none{border-color:#5d6d85}
+.card.t-spell{border-color:#8a76d6;background:linear-gradient(180deg,#2a2246,#191331 60%,#0a0714)}
+.card.t-building{border-color:#c39a45;background:linear-gradient(180deg,#3a2f18,#241d0e 60%,#0d0a04)}
+
+.card.tapped{filter:saturate(.45) brightness(.72)}
+.card.tapped:after{content:"";position:absolute;inset:0;border-radius:9px;
+  background:repeating-linear-gradient(45deg,rgba(0,0,0,.30) 0 6px,transparent 6px 12px)}
+.card.ready{box-shadow:0 0 0 2px rgba(125,255,176,.55), 0 0 16px rgba(125,255,176,.32), 0 5px 16px rgba(0,0,0,.6);
+  animation:ready 1.8s ease-in-out infinite}
+@keyframes ready{0%,100%{box-shadow:0 0 0 2px rgba(125,255,176,.45), 0 0 10px rgba(125,255,176,.25), 0 5px 16px rgba(0,0,0,.6)}
+  50%{box-shadow:0 0 0 2px rgba(150,255,190,.85), 0 0 22px rgba(125,255,176,.45), 0 5px 16px rgba(0,0,0,.6)}}
+.card.buffed .stats .a,.card.buffed .stats .d{text-shadow:0 0 7px #b6ffd0}
+.card.frozen:before{content:"❄";position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);
+  font-size:26px;color:#bfeaff;text-shadow:0 0 12px #6fd0ff;z-index:6;opacity:.9}
+.card.hand:hover{transform:translateY(-10px) scale(1.05);z-index:25;
+  box-shadow:0 14px 28px rgba(0,0,0,.65), 0 0 0 2px rgba(255,217,138,.5)}
+.card.sel{transform:translateY(-12px) scale(1.06);z-index:26;
+  box-shadow:0 0 0 3px var(--gold2), 0 14px 30px rgba(0,0,0,.7)}
+.card.attack{animation:lunge .36s ease}
+@keyframes lunge{0%{transform:translateY(0) scale(1)}45%{transform:translateY(-22px) scale(1.07)}100%{transform:translateY(0) scale(1)}}
+.card.hit{animation:hitShake .34s}
+@keyframes hitShake{0%,100%{transform:translate(0,0);filter:none}25%{transform:translate(-6px,2px);filter:brightness(1.9)}
+  60%{transform:translate(5px,-2px);filter:brightness(1.4)}}
+.card.cast{animation:castGlow .5s}
+@keyframes castGlow{0%{box-shadow:0 0 0 0 rgba(180,140,255,.9)}100%{box-shadow:0 0 0 26px rgba(180,140,255,0)}}
+.card.big{max-width:220px;width:220px;aspect-ratio:5/7;margin:0 auto;cursor:default;
+  box-shadow:0 18px 44px rgba(0,0,0,.8), 0 0 0 2px rgba(255,217,138,.35)}
+.card.big .art{font-size:52px}
+.card.big .nm{font-size:15px;padding:4px 6px 0}
+.card.big .en{font-size:9px}
+.card.big .txt{font-size:10.5px;line-height:1.45;padding:4px 8px}
+.card.big .cost{width:28px;height:28px;font-size:15px}
+.card.big .stats .a,.card.big .stats .d{font-size:14px;min-width:34px}
+
+/* ---------- الإيد والتحكم ---------- */
+.handzone{flex:0 0 auto;display:flex;gap:7px;align-items:flex-end;min-height:176px}
+.hand{display:flex;gap:7px;overflow-x:auto;overflow-y:visible;padding:10px 2px 4px;flex:1;scrollbar-width:thin;
+  scrollbar-color:#2a3a50 transparent}
+.hand::-webkit-scrollbar{height:6px}
+.hand::-webkit-scrollbar-thumb{background:#2a3a50;border-radius:3px}
+.hand .card{width:108px;height:156px;flex:0 0 auto}
+.hand .card.new{animation:dealIn .34s both}
+@keyframes dealIn{from{opacity:0;transform:translateY(26px) scale(.9)}to{opacity:1;transform:none}}
+.hand .emptyhand{color:#7c8aa0;font-size:12px;padding:18px}
+.controls{display:flex;flex-direction:column;gap:5px;flex:0 0 auto;align-items:stretch;justify-content:flex-end;width:120px}
+.btn{border:1px solid #6b5527;border-radius:10px;padding:8px 10px;font-size:12px;font-weight:800;cursor:pointer;
+  background:linear-gradient(180deg,#3f3319,#241d0f);color:#ffe6b0;transition:.15s;white-space:nowrap;
+  box-shadow:0 2px 0 rgba(0,0,0,.5), inset 0 1px 0 rgba(255,255,255,.08)}
+.btn:hover{background:linear-gradient(180deg,#54431f,#2f2612);border-color:var(--gold)}
+.btn:disabled{opacity:.38;cursor:not-allowed}
+.btn.primary{background:linear-gradient(180deg,#b98a2c,#6d5015);border-color:var(--gold2);color:#fff8e2;
+  box-shadow:0 3px 0 rgba(0,0,0,.5), inset 0 1px 0 rgba(255,255,255,.25)}
+.btn.primary:hover{background:linear-gradient(180deg,#d6a337,#8a6620)}
+.btn.ghost{background:#121a25;border-color:#33415a;color:#c8d4e4}
+.btn.small{padding:5px 8px;font-size:11px}
+.tip{font-size:10.5px;color:#c3cfdf;text-align:center;min-height:30px;line-height:1.35}
+
+/* ---------- المعاينة ---------- */
+#preview{position:fixed;left:12px;bottom:12px;z-index:45;pointer-events:none;opacity:0;transform:translateY(10px);
+  transition:opacity .16s, transform .16s}
+#preview.show{opacity:1;transform:none}
+@media (max-width:900px){#preview{display:none}}
+
+/* ---------- السجل ---------- */
+.log{position:fixed;inset:auto 8px 8px 8px;max-height:40vh;background:rgba(8,12,18,.94);border:1px solid #2b3a4d;
+  border-radius:12px;padding:9px 12px;overflow-y:auto;font-size:11.5px;line-height:1.55;display:none;z-index:60;
+  backdrop-filter:blur(4px);box-shadow:0 12px 40px rgba(0,0,0,.7)}
 .log.open{display:block}
-.log div{border-bottom:1px solid #1b2432;padding:1px 0}
-.log div:last-child{border:0}
-.modal{position:fixed;inset:0;background:#050810dd;display:flex;align-items:center;justify-content:center;z-index:80;padding:16px}
-.modal .box{background:linear-gradient(180deg,#1b2434,#0e141e);border:1px solid #3a4a60;border-radius:16px;padding:18px 20px;
-  max-width:520px;width:100%;text-align:center;box-shadow:0 20px 60px #000}
-.modal h2{margin:0 0 6px;font-size:19px;color:var(--gold2)}
-.modal p{margin:6px 0 14px;font-size:13px;color:#c6d2e2;line-height:1.6}
-.deckbtn{display:block;width:100%;margin:8px 0;padding:10px 12px;border-radius:12px;border:1px solid #4a5b74;
-  background:linear-gradient(180deg,#22303f,#131a24);color:#e8eef7;cursor:pointer;text-align:right;font-size:13px}
-.deckbtn:hover{border-color:var(--gold);background:linear-gradient(180deg,#2b3a4d,#182130)}
-.deckbtn b{color:var(--gold2);display:block;font-size:14px}
-.deckbtn small{color:var(--dim);font-size:11px}
-.banner{position:fixed;top:0;left:0;right:0;text-align:center;font-weight:900;font-size:15px;color:#fff;padding:8px;
-  background:linear-gradient(180deg,#8a2a24cc,#4a1210cc);z-index:70;transform:translateY(-100%);transition:transform .3s}
+.log div{border-bottom:1px solid #16202c;padding:1px 0;color:#c9d6e6}
+.log div:last-child{border:0;color:#fff}
+
+/* ---------- المودال ---------- */
+.modal{position:fixed;inset:0;background:rgba(3,6,10,.86);display:flex;align-items:center;justify-content:center;
+  z-index:80;padding:16px;backdrop-filter:blur(3px)}
+.modal .box{width:100%;max-width:520px;max-height:92vh;overflow-y:auto;text-align:center;padding:22px 22px 18px;
+  border-radius:20px;border:1px solid #3d4f68;
+  background:radial-gradient(600px 300px at 50% -10%, #26364c, transparent 70%), linear-gradient(180deg,#141d2a,#080c12);
+  box-shadow:0 30px 80px rgba(0,0,0,.85), inset 0 1px 0 rgba(255,255,255,.06)}
+.modal .box.wide{max-width:560px}
+.modal h2{margin:0 0 8px;font-size:22px;color:var(--gold2);letter-spacing:.3px;text-shadow:0 2px 8px rgba(217,164,65,.35)}
+.modal h2.win{color:#8dffb0}
+.modal h2.lose{color:#ff9a92}
+.modal p{margin:8px 0 14px;font-size:13px;color:#c6d2e2;line-height:1.7}
+.modal p.sub{font-size:11.5px;color:#8fa1b8}
+.modal p.tiny{font-size:11px;color:#7f90a8;line-height:1.6;margin-top:14px}
+.deckbtn{display:block;width:100%;margin:8px 0;padding:11px 14px;border-radius:13px;cursor:pointer;text-align:right;
+  border:1px solid #45587a;color:#eaf1fa;font-size:13px;
+  background:linear-gradient(180deg,#22303f,#111823);transition:.15s}
+.deckbtn:hover{border-color:var(--gold);transform:translateY(-1px);
+  background:linear-gradient(180deg,#2b3a4d,#182130);box-shadow:0 8px 20px rgba(0,0,0,.5)}
+.deckbtn b{display:block;font-size:14.5px;color:var(--gold2);margin-bottom:3px}
+.deckbtn b i{font-style:normal;font-size:10px;color:#8fa1b8;font-weight:400}
+.deckbtn small{color:#a8b8cc;font-size:11px;line-height:1.5}
+
+/* ---------- الحركات العائمة ---------- */
+.float{position:absolute;left:50%;top:38%;transform:translateX(-50%);font-weight:900;font-size:19px;color:#ff9c92;
+  text-shadow:0 2px 8px #000, 0 0 12px rgba(255,80,70,.6);pointer-events:none;z-index:30;animation:floatUp 1.05s forwards}
+.float.heal{color:#9dffc0;text-shadow:0 2px 8px #000, 0 0 12px rgba(90,255,150,.5)}
+.float.freeze{color:#bfeaff;font-size:22px}
+.float.grow{color:#ffe08a}
+@keyframes floatUp{0%{opacity:0;transform:translate(-50%,8px) scale(.7)}22%{opacity:1;transform:translate(-50%,0) scale(1.1)}
+  100%{opacity:0;transform:translate(-50%,-34px) scale(1)}}
+.banner{position:fixed;top:0;left:0;right:0;z-index:70;text-align:center;font-weight:900;font-size:15px;color:#fff;
+  padding:9px;transform:translateY(-110%);transition:transform .32s cubic-bezier(.2,.8,.3,1.2);
+  background:linear-gradient(90deg,rgba(120,30,26,0),rgba(140,40,32,.95),rgba(120,30,26,0));
+  text-shadow:0 2px 6px #000;letter-spacing:.5px}
 .banner.show{transform:translateY(0)}
 
-/* ---------- responsive ---------- */
-@media (max-width:820px){
+/* ---------- موبايل ---------- */
+@media (max-width:860px){
   #app{padding:4px 5px 6px;gap:4px}
-  .herobar{padding:4px 7px;gap:6px}
+  .herobar{padding:4px 7px;gap:6px;border-radius:11px}
   .herobar .who{font-size:11px}
-  .handzone{min-height:96px}
-  .hand .card{width:74px;height:104px}
-  .slot .card .txt{display:none}
-  .slot .card .en{display:none}
-  .slot .card .nm{font-size:9px;line-height:1.1}
-  .card .nm{font-size:9px}
-  .card .txt{font-size:7.4px}
-  .card .art{font-size:21px}
-  .card .cost{width:17px;height:17px;font-size:10px}
-  .lane{padding:3px}
-  .lane .landstrip{font-size:8px}
-  .btn{padding:6px 9px;font-size:11px}
-}
-@media (max-height:640px){
-  .handzone{min-height:92px}
-  .hand .card{width:72px;height:100px}
+  .herobar .who small{font-size:9px}
+  .hpbar{height:14px}
+  .pips{gap:2px}
+  .pip{width:8px;height:8px}
+  .handzone{min-height:112px}
+  .hand .card{width:76px;height:114px}
+  .card .art{font-size:21px;height:30%}
+  .card .nm{font-size:8.6px}
   .card .txt{display:none}
+  .card .en{display:none}
+  .slot .card .txt{display:none}
+  .card .cost{width:17px;height:17px;font-size:10px}
+  .card .kw{font-size:6px;padding:0 2px}
+  .card .stats .a,.card .stats .d{font-size:9.5px;min-width:18px}
+  .lane{padding:3px;gap:3px}
+  .lane .landbar{font-size:8px;padding:0 3px}
+  .controls{width:96px}
+  .btn{padding:7px 8px;font-size:11px}
+  .tip{font-size:9.5px;min-height:24px}
+  .chip{font-size:9.5px;padding:3px 6px}
+  .modal h2{font-size:19px}
+}
+@media (max-height:660px){
+  .handzone{min-height:96px}
+  .hand .card{width:68px;height:102px}
+  .card .txt{display:none}
+  .card .en{display:none}
 }
 </style>
 </head>
@@ -174,34 +314,36 @@ button{font-family:inherit}
   </div>
   <div class="herobar friendly" id="playerBar"></div>
 </div>
+<div id="preview"></div>
 <div class="log" id="log"></div>
 <div class="modal" id="modal"></div>
 <div class="banner" id="banner"></div>
 <script>
 /* =========================================================
-   حروب البطاقات — بيانات الكروت والأراضي
+   حروب البطاقات — بيانات الكروت (النسخة الكبيرة)
    ========================================================= */
 const LAND = {
-  desert:   { ar:'صحراء', icon:'🏜️', cls:'land-desert' },
-  forest:   { ar:'غابة',  icon:'🌲', cls:'land-forest' },
-  mountain: { ar:'جبل',   icon:'⛰️', cls:'land-mountain' },
-  sea:      { ar:'بحر',   icon:'🌊', cls:'land-sea' },
-  field:    { ar:'حقول',  icon:'🌾', cls:'land-field' }
+  desert:   { ar:'صحراء', icon:'🏜️', cls:'land-desert', sky:'desert' },
+  forest:   { ar:'غابة',  icon:'🌲', cls:'land-forest', sky:'forest' },
+  mountain: { ar:'جبل',   icon:'⛰️', cls:'land-mountain', sky:'mountain' },
+  sea:      { ar:'بحر',   icon:'🌊', cls:'land-sea', sky:'sea' },
+  field:    { ar:'حقول',  icon:'🌾', cls:'land-field', sky:'field' }
 };
 
 const KW = {
-  haste:     { ar:'سرعة',   long:'سرعة' },
-  ranged:    { ar:'بعيد',   long:'بعيد' },
-  venom:     { ar:'سام',    long:'سام' },
-  vengeance: { ar:'انتقام', long:'انتقام' },
-  armor:     { ar:'درع',    long:'درع' }
+  haste:     { ar:'سرعة',   tip:'يهجم أول دور ينزل فيه.' },
+  ranged:    { ar:'بعيد',   tip:'يضرب من غير ما ياخد رد.' },
+  venom:     { ar:'سام',    tip:'أي مخلوق يضربه يفقد 1 هجوم نهائي.' },
+  vengeance: { ar:'انتقام', tip:'لما يموت بيضرب اللي قتله.' },
+  flying:    { ar:'طائر',   tip:'يهجم على أي لين، مش اللي قصاده بس.' },
+  growth:    { ar:'نمو',    tip:'+1 هجوم في أول كل دور ليك.' },
+  armor:     { ar:'درع',    tip:'كل ضربة عليه تقل.' }
 };
 
-const C = {}; /* خريطة الكروت */
-
+const C = {};
 function def(o){ C[o.id] = o; }
 
-/* ---------- مخلوقات كتيبة الرمال ---------- */
+/* ================= كتيبة الرمال ================= */
 def({ id:'scorpion', name:'عقرب الرمل', en:'Sand Scorpion', type:'creature', cost:1, atk:1, hp:1, land:'desert', icon:'🦂',
   kw:['venom'], text:'سام: أي مخلوق يضربه يفقد 1 هجوم نهائي.' });
 def({ id:'raider', name:'لصّ الكثبان', en:'Dune Raider', type:'creature', cost:2, atk:2, hp:2, land:'desert', icon:'🗡️',
@@ -228,8 +370,20 @@ def({ id:'spear', name:'رمّاح الحقول', en:'Field Spearman', type:'cre
   text:'بيتنزل في أي أرض.' });
 def({ id:'trader', name:'تاجر الواحة', en:'Oasis Trader', type:'creature', cost:2, atk:1, hp:3, land:'desert', icon:'🧺',
   floop:{ cost:1, kind:'draw', n:1 }, text:'فلووب (1): اسحب كارت.' });
+def({ id:'scarab', name:'جعران الصحراء', en:'Dune Scarab', type:'creature', cost:2, atk:1, hp:2, land:'desert', icon:'🪲',
+  onDeath:{ kind:'summon', card:'grub' }, text:'لما يموت بينزل يرقة 1/1 في مكانه.' });
+def({ id:'vulture', name:'نسر الكثبان', en:'Dune Vulture', type:'creature', cost:4, atk:3, hp:3, land:'desert', icon:'🦤',
+  kw:['flying'], text:'طائر: يهجم على أي لين انت تختاره.' });
+def({ id:'sphinx', name:'أبو الهول الرملي', en:'Sand Sphinx', type:'creature', cost:6, atk:6, hp:6, land:'desert', icon:'🦁',
+  floop:{ cost:3, kind:'damageAllEnemy', n:1 }, text:'فلووب (3): 1 ضرر لكل مخلوقات الخصم.' });
+def({ id:'nomad', name:'بدويّ الكثبان', en:'Dune Nomad', type:'creature', cost:2, atk:2, hp:2, land:'field', icon:'🐪',
+  floop:{ cost:1, kind:'move' }, text:'فلووب (1): اتحرك لأي لين فاضي عندك.' });
+def({ id:'ember', name:'جمرة الصحراء', en:'Desert Ember', type:'creature', cost:3, atk:3, hp:1, land:'desert', icon:'🔥',
+  kw:['haste'], text:'سرعة: يهجم أول دور ينزل فيه.' });
+def({ id:'grub', name:'يرقة رملية', en:'Sand Grub', type:'creature', cost:1, atk:1, hp:1, land:'desert', icon:'🐛',
+  token:true, text:'بتطلع من الجعران بس.' });
 
-/* ---------- مخلوقات عهد الغابة ---------- */
+/* ================= عهد الغابة ================= */
 def({ id:'wolf', name:'ذئب الغابة', en:'Grove Wolf', type:'creature', cost:2, atk:2, hp:2, land:'forest', icon:'🐺',
   kw:['haste'], text:'سرعة: يهجم أول دور ينزل فيه.' });
 def({ id:'crow', name:'غراب الظلال', en:'Shadow Crow', type:'creature', cost:1, atk:1, hp:1, land:'forest', icon:'🐦',
@@ -238,7 +392,7 @@ def({ id:'viper', name:'أفعى المستنقع', en:'Marsh Viper', type:'crea
   kw:['venom'], text:'سام: أي مخلوق يضربه يفقد 1 هجوم نهائي.' });
 def({ id:'croc', name:'تمساح النهر', en:'River Croc', type:'creature', cost:4, atk:4, hp:4, land:'sea', icon:'🐊',
   text:'ضربة تقيلة ببلاش، بس لازم بحر.' });
-def({ id:'treant', name:'حارس الأشجار', en:'Treant Warden', type:'creature', cost:4, atk:3, hp:5, land:'forest', icon:'🌳',
+def({ id:'treant', name:'حارس الأشجار', en:'Treant Warden', type:'creature', cost:4, atk:3, hp:6, land:'forest', icon:'🌳',
   armor:1, text:'درع 1: كل ضربة عليه تقل 1.' });
 def({ id:'spider', name:'عنكبوت الأوراق', en:'Leaf Spider', type:'creature', cost:3, atk:2, hp:4, land:'forest', icon:'🕷️',
   floop:{ cost:1, kind:'buffSelf', atk:1, def:1 }, text:'فلووب (1): +1/+1 لنفسه نهائي.' });
@@ -252,10 +406,49 @@ def({ id:'vine', name:'نبات لاحم', en:'Strangler Vine', type:'creature',
   kw:['venom'], text:'سام: أي مخلوق يضربه يفقد 1 هجوم نهائي.' });
 def({ id:'frog', name:'ضفدع القصب', en:'Reed Frog', type:'creature', cost:1, atk:1, hp:2, land:'sea', icon:'🐸',
   floop:{ cost:1, kind:'buffSelf', atk:1, def:0 }, text:'فلووب (1): +1 هجوم لنفسه نهائي.' });
+def({ id:'bear', name:'دبّ الغابة', en:'Grove Bear', type:'creature', cost:4, atk:4, hp:4, land:'forest', icon:'🐻',
+  kw:['growth'], text:'نمو: +1 هجوم في أول كل دور ليك.' });
+def({ id:'owl', name:'بومة الحكمة', en:'Owl of Insight', type:'creature', cost:3, atk:2, hp:3, land:'forest', icon:'🦉',
+  kw:['flying'], floop:{ cost:1, kind:'draw', n:1 }, text:'طائر. فلووب (1): اسحب كارت.' });
+def({ id:'kelp', name:'عشب البحر', en:'Kelp Wall', type:'creature', cost:2, atk:1, hp:4, land:'sea', icon:'🪸',
+  armor:1, text:'درع 1: كل ضربة عليه تقل 1.' });
+def({ id:'dryad', name:'حورية الأشجار', en:'Grove Dryad', type:'creature', cost:3, atk:2, hp:2, land:'forest', icon:'🧝',
+  onDeath:{ kind:'healHero', n:4 }, text:'لما تموت بتشفي بطلك 4.' });
+def({ id:'crab', name:'سلطعون الشاطئ', en:'Shore Crab', type:'creature', cost:2, atk:2, hp:3, land:'sea', icon:'🦀',
+  armor:1, text:'درع 1: كل ضربة عليه تقل 1.' });
+def({ id:'serpent', name:'أفعى الأعماق', en:'Abyss Serpent', type:'creature', cost:5, atk:5, hp:4, land:'sea', icon:'🐉',
+  kw:['venom','growth'], text:'سام ونمو: +1 هجوم كل دور، وكل ضربة بتقلل هجوم الخصم.' });
 def({ id:'sapling', name:'شتلة ماشية', en:'Walking Sapling', type:'creature', cost:1, atk:1, hp:1, land:'forest', icon:'🌱',
   token:true, text:'بتطلع بس من نداء الغابة.' });
+/* ================= حرس الجبال ================= */
+def({ id:'ram', name:'كبش الجبل', en:'Mountain Ram', type:'creature', cost:2, atk:2, hp:2, land:'mountain', icon:'🐏',
+  kw:['haste'], text:'سرعة: يهجم أول دور ينزل فيه.' });
+def({ id:'eagle', name:'نسر القمم', en:'Peak Eagle', type:'creature', cost:2, atk:1, hp:2, land:'mountain', icon:'🪽',
+  kw:['flying'], text:'طائر: يهجم على أي لين انت تختاره.' });
+def({ id:'sentinel', name:'حارس الممر', en:'Pass Sentinel', type:'creature', cost:3, atk:2, hp:4, land:'mountain', icon:'🧗',
+  armor:1, text:'درع 1: كل ضربة عليه تقل 1.' });
+def({ id:'golem', name:'جولم الصخر', en:'Stone Golem', type:'creature', cost:4, atk:3, hp:5, land:'mountain', icon:'🗿',
+  armor:1, text:'درع 1: كل ضربة عليه تقل 1.' });
+def({ id:'tide', name:'مدّ البحر', en:'Rising Tide', type:'creature', cost:2, atk:2, hp:2, land:'sea', icon:'🌊',
+  kw:['growth'], text:'نمو: +1 هجوم في أول كل دور ليك.' });
+def({ id:'kraken', name:'كراكن', en:'Kraken', type:'creature', cost:6, atk:5, hp:7, land:'sea', icon:'🐙',
+  kw:['vengeance'], text:'انتقام: لما يموت، بيضرب اللي قتله بقوة هجومه.' });
+def({ id:'avalanche', name:'منهار الثلج', en:'Avalanche', type:'creature', cost:5, atk:5, hp:5, land:'mountain', icon:'❄️',
+  onDeath:{ kind:'damageHero', n:2 }, text:'لما يموت بينزل 2 ضرر على بطل الخصم.' });
+def({ id:'rune', name:'حجر الرونية', en:'Rune Stone', type:'creature', cost:3, atk:1, hp:5, land:'mountain', icon:'🔮',
+  floop:{ cost:2, kind:'damageAllEnemy', n:1 }, text:'فلووب (2): 1 ضرر لكل مخلوقات الخصم.' });
+def({ id:'wind', name:'ريح الشمال', en:'North Wind', type:'creature', cost:3, atk:2, hp:2, land:'mountain', icon:'🌪️',
+  kw:['flying'], text:'طائر: يهجم على أي لين انت تختاره.' });
+def({ id:'pearl', name:'لؤلؤة الأعماق', en:'Deep Pearl', type:'creature', cost:1, atk:1, hp:1, land:'sea', icon:'🦪',
+  onDeath:{ kind:'draw', n:1 }, text:'لما تموت بتسحب كارت.' });
+def({ id:'captain', name:'قائد الأسطول', en:'Fleet Captain', type:'creature', cost:4, atk:3, hp:4, land:'sea', icon:'🧭',
+  floop:{ cost:2, kind:'buffAllFriendly', atk:1, def:0 }, text:'فلووب (2): كل مخلوقاتك +1 هجوم نهائي.' });
+def({ id:'bull', name:'ثور الجبل', en:'Mountain Bull', type:'creature', cost:5, atk:4, hp:5, land:'mountain', icon:'🐂',
+  kw:['growth'], text:'نمو: +1 هجوم في أول كل دور ليك.' });
+def({ id:'wave', name:'موجة', en:'Wave', type:'creature', cost:1, atk:1, hp:1, land:'sea', icon:'🌊',
+  token:true, text:'بتطلع من نداء المدّ.' });
 
-/* ---------- تعاويذ ---------- */
+/* ================= تعاويذ ================= */
 def({ id:'sandstorm', name:'عاصفة رملية', en:'Sandstorm', type:'spell', cost:3, land:'desert', icon:'🌪️',
   effect:{ kind:'damageAllEnemy', n:2 }, text:'2 ضرر لكل مخلوقات الخصم.' });
 def({ id:'stoneRain', name:'مطر الحجارة', en:'Stone Rain', type:'spell', cost:4, land:'mountain', icon:'☄️',
@@ -264,6 +457,10 @@ def({ id:'oasisSpring', name:'نبع الواحة', en:'Oasis Spring', type:'spe
   effect:{ kind:'healHero', n:5 }, text:'اشفي بطلك 5.' });
 def({ id:'creepingSands', name:'زحف الرمال', en:'Creeping Sands', type:'spell', cost:1, land:'desert', icon:'⏳',
   effect:{ kind:'buffLand', land:'desert', atk:1, def:0 }, text:'كل مخلوقاتك في الصحراء +1 هجوم نهائي.' });
+def({ id:'desertBolt', name:'سهم الصحراء', en:'Desert Bolt', type:'spell', cost:2, land:'desert', icon:'🏹',
+  effect:{ kind:'damageTarget', n:3 }, target:'enemyCreature', text:'3 ضرر لمخلوق تختاره عند الخصم.' });
+def({ id:'quicksand', name:'رمال متحركة', en:'Quicksand', type:'spell', cost:3, land:'desert', icon:'🕸️',
+  effect:{ kind:'freezeTarget' }, target:'enemyCreature', text:'مخلوق تختاره عند الخصم ما يهجمش الدور الجاي.' });
 def({ id:'renewal', name:'تجديد', en:'Renewal', type:'spell', cost:2, land:'forest', icon:'🍃',
   effect:{ kind:'draw', n:2 }, text:'اسحب كارتين.' });
 def({ id:'naturesWrath', name:'غضب الطبيعة', en:"Nature's Wrath", type:'spell', cost:4, land:'forest', icon:'🌩️',
@@ -274,40 +471,67 @@ def({ id:'seaBreath', name:'نفَس البحر', en:'Sea Breath', type:'spell',
   effect:{ kind:'bounceStrongest' }, text:'أرجع أقوى مخلوق معادي لإيد صاحبه.' });
 def({ id:'groveCall', name:'نداء الغابة', en:'Grove Call', type:'spell', cost:3, land:'forest', icon:'🌱',
   effect:{ kind:'summonTokens', card:'sapling', count:2 }, text:'نزّل شتلتين 1/1 في أول لينين فاضيين عندك.' });
+def({ id:'bloom', name:'إزهار', en:'Bloom', type:'spell', cost:3, land:'forest', icon:'🌸',
+  effect:{ kind:'buffTarget', atk:2, def:2 }, target:'friendlyCreature', text:'مخلوق تختاره عندك +2/+2 نهائي.' });
+def({ id:'frostbolt', name:'صاعقة الصقيع', en:'Frostbolt', type:'spell', cost:2, land:'sea', icon:'❄️',
+  effect:{ kind:'damageFreezeTarget', n:2 }, target:'enemyCreature', text:'2 ضرر لمخلوق تختاره، وما يهجمش الدور الجاي.' });
+def({ id:'rockslide', name:'انهيار صخري', en:'Rockslide', type:'spell', cost:3, land:'mountain', icon:'🪨',
+  effect:{ kind:'damageStrongest', n:3 }, text:'3 ضرر لأقوى مخلوق عند الخصم.' });
+def({ id:'tideCall', name:'نداء المدّ', en:'Tide Call', type:'spell', cost:3, land:'sea', icon:'🐚',
+  effect:{ kind:'summonTokens', card:'wave', count:2 }, text:'نزّل موجتين 1/1 في أول لينين فاضيين عندك.' });
+def({ id:'ironWill', name:'إرادة حديدية', en:'Iron Will', type:'spell', cost:3, land:'mountain', icon:'🛡️',
+  effect:{ kind:'buffAllFriendly', atk:0, def:2 }, text:'كل مخلوقاتك +0/+2 نهائي.' });
+def({ id:'whirlwind', name:'إعصار', en:'Whirlwind', type:'spell', cost:4, land:'mountain', icon:'🌪️',
+  effect:{ kind:'damageAllEnemy', n:2 }, text:'2 ضرر لكل مخلوقات الخصم.' });
+def({ id:'deepFreeze', name:'تجميد', en:'Deep Freeze', type:'spell', cost:3, land:'sea', icon:'🧊',
+  effect:{ kind:'freezeStrongest' }, text:'أقوى مخلوق عند الخصم ما يهجمش الدور الجاي.' });
 
-/* ---------- مباني ---------- */
+/* ================= مباني ================= */
 def({ id:'sandCamp', name:'خيمة الرمال', en:'Sand Camp', type:'building', cost:2, land:'desert', icon:'⛺',
   buff:{ atk:0, def:2 }, text:'اللين يبقى صحراء. مخلوقك هنا +0/+2.' });
 def({ id:'watchtower', name:'برج المراقبة', en:'Watchtower', type:'building', cost:2, land:'mountain', icon:'🗼',
   buff:{ atk:1, def:0 }, text:'اللين يبقى جبل. مخلوقك هنا +1 هجوم.' });
 def({ id:'palmGrove', name:'بستان النخيل', en:'Palm Grove', type:'building', cost:2, land:'field', icon:'🌴',
   buff:{ atk:0, def:0 }, upkeep:{ healHero:1 }, text:'اللين يبقى حقول (أي مخلوق ينزل فيها). في أول دورك: +1 لبطلك.' });
+def({ id:'forge', name:'مصهر النار', en:'Forge', type:'building', cost:3, land:'mountain', icon:'⚒️',
+  buff:{ atk:1, def:1 }, text:'اللين يبقى جبل. مخلوقك هنا +1/+1.' });
 def({ id:'groveTemple', name:'معبد الغابة', en:'Grove Temple', type:'building', cost:3, land:'forest', icon:'🏛️',
   buff:{ atk:1, def:1 }, text:'اللين يبقى غابة. مخلوقك هنا +1/+1.' });
 def({ id:'riverMouth', name:'مصبّ النهر', en:'River Mouth', type:'building', cost:2, land:'sea', icon:'⛲',
   buff:{ atk:1, def:0 }, text:'اللين يبقى بحر. مخلوقك هنا +1 هجوم.' });
 def({ id:'thornHedge', name:'سور الأشواك', en:'Thorn Hedge', type:'building', cost:2, land:'field', icon:'🌵',
   buff:{ atk:0, def:2 }, text:'اللين يبقى حقول. مخلوقك هنا +0/+2.' });
+def({ id:'moonwell', name:'بئر القمر', en:'Moonwell', type:'building', cost:3, land:'sea', icon:'🌙',
+  buff:{ atk:0, def:1 }, upkeep:{ healHero:1 }, text:'اللين يبقى بحر. مخلوقك هنا +0/+1، وفي أول دورك: +1 لبطلك.' });
+def({ id:'fortress', name:'حصن الجبل', en:'Mountain Fortress', type:'building', cost:3, land:'mountain', icon:'🏰',
+  buff:{ atk:1, def:1 }, text:'اللين يبقى جبل. مخلوقك هنا +1/+2.' });
+def({ id:'lighthouse', name:'فنار', en:'Lighthouse', type:'building', cost:2, land:'sea', icon:'🔦',
+  buff:{ atk:0, def:0 }, upkeep:{ draw:1 }, text:'اللين يبقى بحر. في أول دورك: اسحب كارت.' });
+def({ id:'quarry', name:'محجر', en:'Quarry', type:'building', cost:2, land:'mountain', icon:'⛏️',
+  buff:{ atk:2, def:0 }, text:'اللين يبقى جبل. مخلوقك هنا +2 هجوم.' });
+def({ id:'dock', name:'رصيف', en:'Dock', type:'building', cost:2, land:'field', icon:'⚓',
+  buff:{ atk:0, def:1 }, upkeep:{ healHero:1 }, text:'اللين يبقى حقول. مخلوقك هنا +0/+1، وفي أول دورك: +1 لبطلك.' });
 
-/* ---------- الديكين ---------- */
+/* ================= الديكين ================= */
 const DECKS = {
-  sand: {
-    key:'sand', name:'كتيبة الرمال', en:'Sand Legion',
-    desc:'صحراء وجبل. سرعة، سمّ، وضربات بعيدة.',
+  sand: { key:'sand', name:'كتيبة الرمال', en:'Sand Legion', desc:'صحراء وجبل: سرعة، سمّ، وحرق مباشر.',
     lanes:['desert','desert','mountain','field'],
-    cards:['scorpion','scorpion','scorpion','raider','raider','raider','guard','guard','falcon','falcon',
-      'slinger','slinger','giant','giant','wyrm','sage','sage','djinn','reaper','idol','spear','spear',
-      'trader','trader','sandstorm','sandstorm','stoneRain','oasisSpring','creepingSands','sandCamp',
-      'watchtower','palmGrove']
-  },
-  grove: {
-    key:'grove', name:'عهد الغابة', en:'Grove Pact',
-    desc:'غابة وبحر. مخلوقات ضخمة، سحب كروت، وحوش بتكبر.',
+    cards:['scorpion','scorpion','scorpion','raider','raider','guard','guard','falcon','falcon','falcon',
+      'slinger','slinger','giant','giant','giant','wyrm','sage','djinn','reaper','idol','spear','spear',
+      'trader','scarab','vulture','sphinx','nomad','ember','sandstorm','sandstorm','stoneRain','oasisSpring',
+      'oasisSpring','creepingSands','desertBolt','quicksand','sandCamp','watchtower','palmGrove','forge'] },
+  grove: { key:'grove', name:'عهد الغابة', en:'Grove Pact', desc:'غابة وبحر: مخلوقات ضخمة، نمو، وسحب كروت.',
     lanes:['forest','forest','sea','field'],
-    cards:['wolf','wolf','wolf','crow','crow','viper','viper','croc','croc','treant','treant','spider',
-      'spider','witch','witch','leviathan','monarch','vine','vine','frog','frog','renewal','renewal',
-      'naturesWrath','barkShield','seaBreath','groveCall','groveTemple','riverMouth','thornHedge']
-  }
+    cards:['wolf','wolf','wolf','crow','crow','crow','crow','viper','viper','croc','croc','treant','treant',
+      'spider','spider','witch','leviathan','monarch','vine','vine','frog','frog','bear','owl','kelp',
+      'dryad','crab','crab','serpent','renewal','renewal','naturesWrath','barkShield','seaBreath','groveCall',
+      'bloom','groveTemple','riverMouth','thornHedge','moonwell'] },
+  peaks: { key:'peaks', name:'حرس الجبال', en:'Peak Wardens', desc:'جبل وبحر: دروع، طيران، وتجميد.',
+    lanes:['mountain','mountain','sea','field'],
+    cards:['ram','ram','ram','eagle','eagle','eagle','sentinel','sentinel','sentinel','golem','golem',
+      'golem','tide','tide','tide','kraken','avalanche','rune','wind','wind','wind','pearl','pearl',
+      'captain','captain','bull','bull','frostbolt','frostbolt','rockslide','rockslide','tideCall','ironWill',
+      'ironWill','whirlwind','deepFreeze','fortress','lighthouse','quarry','dock'] }
 };
 
 const MAX_AP = 10, START_HP = 25, HAND_LIMIT = 7, LANES = 4;
@@ -315,13 +539,12 @@ const MAX_AP = 10, START_HP = 25, HAND_LIMIT = 7, LANES = 4;
    المحرك — قواعد اللعبة
    ========================================================= */
 let UID = 0;
-
 function rnd(seed){ let s = (seed>>>0) || 1; return function(){ s = (s*1664525 + 1013904223)>>>0; return s/4294967296; }; }
 function shuffle(a, r){ for(let i=a.length-1;i>0;i--){ const j=Math.floor(r()*(i+1)); const t=a[i]; a[i]=a[j]; a[j]=t; } return a; }
-function mkCard(id){ return { uid:++UID, id:id, dmg:0, atkBuff:0, defBuff:0, tapped:false, playedTurn:0 }; }
+function mkCard(id){ return { uid:++UID, id:id, dmg:0, atkBuff:0, defBuff:0, tapped:false, playedTurn:0, frozen:false, noAttack:false }; }
 function other(s){ return s==='p' ? 'a' : 'p'; }
 function sideName(s){ return s==='p' ? 'إنت' : 'الخصم'; }
-function log(st, msg){ st.log.push(msg); if(st.log.length>140) st.log.shift(); }
+function log(st, msg){ st.log.push(msg); if(st.log.length>200) st.log.shift(); }
 
 function newSide(deckKey, r){
   const d = DECKS[deckKey];
@@ -334,8 +557,12 @@ function newSide(deckKey, r){
 
 function newGame(seed, playerDeck, aiDeck){
   const r = rnd(seed);
-  const pd = playerDeck || 'sand';
-  const ad = aiDeck || (pd === 'sand' ? 'grove' : 'sand');
+  const pd = DECKS[playerDeck] ? playerDeck : 'sand';
+  let ad = aiDeck;
+  if(!ad || !DECKS[ad] || ad === pd){
+    const pool = Object.keys(DECKS).filter(function(k){ return k !== pd; });
+    ad = pool[Math.floor(r()*pool.length)] || 'grove';
+  }
   const st = { seed:seed, r:r, turn:1, active:'p', winner:null, over:false, log:[], events:[],
     sides:{ p:newSide(pd, r), a:newSide(ad, r) } };
   st.sides.p.turns = 1;
@@ -366,12 +593,11 @@ function maxHpOf(st, side, li){
   return Math.max(1, cd.hp + lane.creature.defBuff + b.def);
 }
 function hpOf(st, side, li){
-  return Math.max(0, maxHpOf(st, side, li) - st.sides[side].lanes[li].creature.dmg);
+  const lane = st.sides[side].lanes[li];
+  if(!lane.creature) return 0;
+  return Math.max(0, maxHpOf(st, side, li) - lane.creature.dmg);
 }
-function hasKw(card, k){
-  const cd = C[card.id];
-  return !!(cd.kw && cd.kw.indexOf(k) >= 0);
-}
+function hasKw(card, k){ const cd = C[card.id]; return !!(cd.kw && cd.kw.indexOf(k) >= 0); }
 
 /* ---------- ضرر وموت ---------- */
 function destroy(st, side, li, killer){
@@ -383,6 +609,25 @@ function destroy(st, side, li, killer){
   lane.creature = null;
   st.events.push({ t:'death', side:side, li:li, uid:card.uid });
   log(st, cd.name + ' مات.');
+  if(cd.onDeath){
+    const od = cd.onDeath;
+    if(od.kind === 'summon'){
+      const tok = mkCard(od.card);
+      tok.playedTurn = st.turn;
+      lane.creature = tok;
+      st.events.push({ t:'summon', side:side, li:li, uid:tok.uid });
+      log(st, 'طلع ' + C[od.card].name + ' من ' + cd.name + '.');
+    } else if(od.kind === 'damageHero'){
+      const foeSide = other(side);
+      st.sides[foeSide].hero = Math.max(0, st.sides[foeSide].hero - od.n);
+      st.events.push({ t:'heroHit', side:foeSide, n:od.n });
+      log(st, cd.name + ' فرقع: ' + od.n + ' ضرر على بطل الخصم.');
+    } else if(od.kind === 'healHero'){
+      healHero(st, side, od.n);
+    } else if(od.kind === 'draw'){
+      drawCards(st, side, od.n);
+    }
+  }
   if(cd.kw && cd.kw.indexOf('vengeance') >= 0 && killer && killer.side != null){
     const kl = st.sides[killer.side].lanes[killer.li];
     if(kl && kl.creature){
@@ -390,6 +635,7 @@ function destroy(st, side, li, killer){
       damageCreature(st, killer.side, killer.li, power, { venom:false, killer:null });
     }
   }
+  checkWin(st);
 }
 
 function damageCreature(st, side, li, amt, opts){
@@ -413,8 +659,10 @@ function healHero(st, side, n){
   const s = st.sides[side];
   const before = s.hero;
   s.hero = Math.min(START_HP, s.hero + n);
-  if(s.hero > before) st.events.push({ t:'heal', side:side, n:s.hero-before });
-  if(s.hero > before) log(st, sideName(side) + ' شفي ' + (s.hero-before) + ' صحة (بقى ' + s.hero + ').');
+  if(s.hero > before){
+    st.events.push({ t:'heal', side:side, n:s.hero-before });
+    log(st, sideName(side) + ' شفي ' + (s.hero-before) + ' صحة (بقى ' + s.hero + ').');
+  }
 }
 
 function drawCards(st, side, n){
@@ -441,7 +689,7 @@ function checkWin(st){
   if(st.over) return;
   if(st.sides.p.hero <= 0 && st.sides.a.hero <= 0){ st.over = true; st.winner = 'draw'; return; }
   if(st.sides.p.hero <= 0){ st.over = true; st.winner = 'a'; log(st, 'بطلك وقع. الخصم كسب.'); return; }
-  if(st.sides.a.hero <= 0){ st.over = true; st.winner = 'p'; log(st, 'بطلك صحيح — إنت كسبت! 🎉'); return; }
+  if(st.sides.a.hero <= 0){ st.over = true; st.winner = 'p'; log(st, 'بطلك صحيح — إنت كسبت!'); return; }
 }
 
 /* ---------- الأدوار ---------- */
@@ -451,9 +699,17 @@ function startTurn(st, side){
   s.ap = Math.min(MAX_AP, s.turns);
   for(let i=0;i<LANES;i++){
     const l = s.lanes[i];
-    if(l.creature) l.creature.tapped = false;
-    if(l.building && C[l.building.id].upkeep && C[l.building.id].upkeep.healHero){
-      healHero(st, side, C[l.building.id].upkeep.healHero);
+    if(l.creature){
+      const c = l.creature;
+      c.tapped = false;
+      c.noAttack = false;
+      if(c.frozen){ c.frozen = false; c.noAttack = true; st.events.push({ t:'frozen', side:side, li:i }); }
+      if(hasKw(c, 'growth')){ c.atkBuff += 1; st.events.push({ t:'grow', side:side, li:i }); }
+    }
+    if(l.building){
+      const u = C[l.building.id].upkeep;
+      if(u && u.healHero) healHero(st, side, u.healHero);
+      if(u && u.draw) drawCards(st, side, u.draw);
     }
   }
   drawCards(st, side, 1);
@@ -469,6 +725,11 @@ function endTurn(st){
 }
 
 /* ---------- اللعب ---------- */
+function laneAllows(st, side, cd, li){
+  const lane = st.sides[side].lanes[li];
+  return lane.land === 'field' || cd.land === 'field' || lane.land === cd.land;
+}
+
 function canPlay(st, side, handIdx, li){
   const s = st.sides[side];
   const card = s.hand[handIdx];
@@ -480,7 +741,7 @@ function canPlay(st, side, handIdx, li){
   const lane = s.lanes[li];
   if(cd.type === 'creature'){
     if(lane.creature) return false;
-    return lane.land === 'field' || cd.land === 'field' || lane.land === cd.land;
+    return laneAllows(st, side, cd, li);
   }
   if(cd.type === 'building') return !lane.building;
   return false;
@@ -501,7 +762,8 @@ function playCard(st, side, handIdx, li){
   s.ap -= cd.cost;
   s.hand.splice(handIdx, 1);
   if(cd.type === 'creature'){
-    card.dmg = 0; card.atkBuff = 0; card.defBuff = 0; card.tapped = false; card.playedTurn = st.turn;
+    card.dmg = 0; card.atkBuff = 0; card.defBuff = 0; card.tapped = false; card.frozen = false; card.noAttack = false;
+    card.playedTurn = st.turn;
     s.lanes[li].creature = card;
     st.events.push({ t:'summon', side:side, li:li, uid:card.uid });
     log(st, sideName(side) + ' نزّل ' + cd.name + '.');
@@ -514,12 +776,33 @@ function playCard(st, side, handIdx, li){
   return true;
 }
 
-function castSpell(st, side, handIdx){
+function spellTargets(st, side, handIdx){
+  const card = st.sides[side].hand[handIdx];
+  if(!card) return [];
+  const cd = C[card.id];
+  if(!cd.target) return [];
+  const foe = other(side);
+  const out = [];
+  for(let i=0;i<LANES;i++){
+    if(cd.target === 'enemyCreature' && st.sides[foe].lanes[i].creature) out.push({ side:foe, li:i });
+    if(cd.target === 'friendlyCreature' && st.sides[side].lanes[i].creature) out.push({ side:side, li:i });
+  }
+  return out;
+}
+
+function castSpell(st, side, handIdx, target){
   const s = st.sides[side];
   const card = s.hand[handIdx];
   if(!card) return false;
   const cd = C[card.id];
   if(cd.type !== 'spell' || s.ap < cd.cost || st.over) return false;
+  if(cd.target){
+    if(!target) return false;
+    const lane = st.sides[target.side].lanes[target.li];
+    if(!lane || !lane.creature) return false;
+    if(cd.target === 'enemyCreature' && target.side !== other(side)) return false;
+    if(cd.target === 'friendlyCreature' && target.side !== side) return false;
+  }
   s.ap -= cd.cost;
   s.hand.splice(handIdx, 1);
   const e = cd.effect || {};
@@ -538,6 +821,8 @@ function castSpell(st, side, handIdx){
       if(a > bestAtk){ bestAtk = a; best = i; }
     }
     if(best >= 0) damageCreature(st, foeSide, best, e.n, {});
+  } else if(e.kind === 'damageTarget'){
+    damageCreature(st, target.side, target.li, e.n, {});
   } else if(e.kind === 'healHero'){
     healHero(st, side, e.n);
   } else if(e.kind === 'draw'){
@@ -547,11 +832,30 @@ function castSpell(st, side, handIdx){
       const c = s.lanes[i].creature;
       if(c){ c.atkBuff += (e.atk||0); c.defBuff += (e.def||0); }
     }
+  } else if(e.kind === 'buffTarget'){
+    const c = st.sides[target.side].lanes[target.li].creature;
+    if(c){ c.atkBuff += (e.atk||0); c.defBuff += (e.def||0); st.events.push({ t:'buff', side:target.side, li:target.li }); }
   } else if(e.kind === 'buffLand'){
     for(let i=0;i<LANES;i++){
       const lane = s.lanes[i];
       if(lane.creature && lane.land === e.land){ lane.creature.atkBuff += (e.atk||0); lane.creature.defBuff += (e.def||0); }
     }
+  } else if(e.kind === 'freezeTarget'){
+    const c = st.sides[target.side].lanes[target.li].creature;
+    if(c){ c.frozen = true; st.events.push({ t:'freeze', side:target.side, li:target.li }); }
+  } else if(e.kind === 'damageFreezeTarget'){
+    const c = st.sides[target.side].lanes[target.li].creature;
+    damageCreature(st, target.side, target.li, e.n, {});
+    const after = st.sides[target.side].lanes[target.li].creature;
+    if(after){ after.frozen = true; st.events.push({ t:'freeze', side:target.side, li:target.li }); }
+  } else if(e.kind === 'freezeStrongest'){
+    let best = -1, bestAtk = -1;
+    for(let i=0;i<LANES;i++){
+      if(!foe.lanes[i].creature) continue;
+      const a = atkOf(st, foeSide, i) * 100 + maxHpOf(st, foeSide, i);
+      if(a > bestAtk){ bestAtk = a; best = i; }
+    }
+    if(best >= 0){ foe.lanes[best].creature.frozen = true; st.events.push({ t:'freeze', side:foeSide, li:best }); }
   } else if(e.kind === 'bounceStrongest'){
     let best = -1, bestAtk = -1;
     for(let i=0;i<LANES;i++){
@@ -562,7 +866,7 @@ function castSpell(st, side, handIdx){
     if(best >= 0){
       const c = foe.lanes[best].creature;
       foe.lanes[best].creature = null;
-      c.dmg = 0; c.atkBuff = 0; c.defBuff = 0; c.tapped = false; c.playedTurn = -1;
+      c.dmg = 0; c.atkBuff = 0; c.defBuff = 0; c.tapped = false; c.frozen = false; c.noAttack = false; c.playedTurn = -1;
       if(foe.hand.length < HAND_LIMIT) foe.hand.push(c);
       st.events.push({ t:'bounce', side:foeSide, li:best });
       log(st, C[c.id].name + ' رجع لإيد الخصم.');
@@ -577,7 +881,7 @@ function castSpell(st, side, handIdx){
       st.events.push({ t:'summon', side:side, li:i, uid:tok.uid });
       placed++;
     }
-    if(placed) log(st, 'نزل ' + placed + ' شتلة.');
+    if(placed) log(st, 'نزل ' + placed + ' توكن.');
   }
   checkWin(st);
   return true;
@@ -588,31 +892,39 @@ function canAttack(st, side, li){
   const s = st.sides[side];
   const lane = s.lanes[li];
   const c = lane.creature;
-  if(!c || c.tapped || st.over) return false;
+  if(!c || c.tapped || c.noAttack || st.over) return false;
   if(!hasKw(c, 'haste') && c.playedTurn === st.turn) return false;
   return true;
 }
 
-function attack(st, side, li){
+function canReach(st, side, li, targetLi){
+  if(targetLi === li) return true;
+  const c = st.sides[side].lanes[li].creature;
+  return !!c && hasKw(c, 'flying');
+}
+
+function attack(st, side, li, targetLi){
+  if(targetLi == null) targetLi = li;
   if(!canAttack(st, side, li)) return false;
+  if(!canReach(st, side, li, targetLi)) return false;
   const s = st.sides[side];
   const foeSide = other(side);
   const foe = st.sides[foeSide];
   const c = s.lanes[li].creature;
   c.tapped = true;
   const myAtk = atkOf(st, side, li);
-  st.events.push({ t:'attack', side:side, li:li });
-  const target = foe.lanes[li].creature;
+  st.events.push({ t:'attack', side:side, li:li, targetLi:targetLi });
+  const target = foe.lanes[targetLi].creature;
   if(!target){
     foe.hero = Math.max(0, foe.hero - myAtk);
     st.events.push({ t:'heroHit', side:foeSide, n:myAtk });
     log(st, C[c.id].name + ' ضرب البطل ' + myAtk + '.');
   } else {
-    const defAtk = atkOf(st, foeSide, li);
+    const defAtk = atkOf(st, foeSide, targetLi);
     const defVenom = hasKw(target, 'venom');
     log(st, C[c.id].name + ' هجم على ' + C[target.id].name + '.');
-    damageCreature(st, foeSide, li, myAtk, { venom:hasKw(c,'venom'), killer:{ side:side, li:li } });
-    if(!hasKw(c, 'ranged')) damageCreature(st, side, li, defAtk, { venom:defVenom, killer:{ side:foeSide, li:li } });
+    damageCreature(st, foeSide, targetLi, myAtk, { venom:hasKw(c,'venom'), killer:{ side:side, li:li } });
+    if(!hasKw(c, 'ranged')) damageCreature(st, side, li, defAtk, { venom:defVenom, killer:{ side:foeSide, li:targetLi } });
     else st.events.push({ t:'ranged', side:side, li:li });
   }
   checkWin(st);
@@ -628,19 +940,42 @@ function canFloop(st, side, li){
   return s.ap >= cd.floop.cost;
 }
 
-function floop(st, side, li){
+function floopDests(st, side, li){
+  const out = [];
+  for(let i=0;i<LANES;i++) if(i !== li && !st.sides[side].lanes[i].creature) out.push(i);
+  return out;
+}
+
+function floop(st, side, li, destLi){
   if(!canFloop(st, side, li)) return false;
   const s = st.sides[side];
   const c = s.lanes[li].creature;
   const cd = C[c.id];
   const f = cd.floop;
+  if(f.kind === 'move'){
+    if(destLi == null || s.lanes[destLi].creature) return false;
+    s.ap -= f.cost;
+    c.tapped = true;
+    s.lanes[li].creature = null;
+    s.lanes[destLi].creature = c;
+    st.events.push({ t:'move', side:side, from:li, to:destLi });
+    log(st, C[c.id].name + ' اتحرك للين ' + (destLi+1) + '.');
+    return true;
+  }
   s.ap -= f.cost;
   c.tapped = true;
   st.events.push({ t:'floop', side:side, li:li });
   log(st, C[c.id].name + ' عمل فلووب.');
   if(f.kind === 'healHero') healHero(st, side, f.n);
   else if(f.kind === 'damageFacing') damageCreature(st, other(side), li, f.n, { killer:{ side:side, li:li } });
-  else if(f.kind === 'draw') drawCards(st, side, f.n);
+  else if(f.kind === 'damageAllEnemy'){
+    for(let i=0;i<LANES;i++) damageCreature(st, other(side), i, f.n, {});
+  } else if(f.kind === 'buffAllFriendly'){
+    for(let i=0;i<LANES;i++){
+      const cc = s.lanes[i].creature;
+      if(cc){ cc.atkBuff += (f.atk||0); cc.defBuff += (f.def||0); }
+    }
+  } else if(f.kind === 'draw') drawCards(st, side, f.n);
   else if(f.kind === 'buffSelf'){ c.atkBuff += (f.atk||0); c.defBuff += (f.def||0); st.events.push({ t:'buff', side:side, li:li }); }
   checkWin(st);
   return true;
@@ -651,52 +986,71 @@ function applyAction(st, a){
   if(a.type === 'play'){
     const card = st.sides[a.side].hand[a.handIdx];
     if(!card) return false;
-    if(C[card.id].type === 'spell') return castSpell(st, a.side, a.handIdx);
+    if(C[card.id].type === 'spell') return castSpell(st, a.side, a.handIdx, a.target || null);
     return playCard(st, a.side, a.handIdx, a.li);
   }
-  if(a.type === 'attack') return attack(st, a.side, a.li);
-  if(a.type === 'floop') return floop(st, a.side, a.li);
+  if(a.type === 'attack') return attack(st, a.side, a.li, a.targetLi);
+  if(a.type === 'floop') return floop(st, a.side, a.li, a.destLi);
   if(a.type === 'end') return endTurn(st);
   return false;
 }
 /* =========================================================
-   الذكاء الاصطناعي — بيختار حركة واحدة كل مرة
+   الذكاء الاصطناعي
    ========================================================= */
 function strongestEnemyLane(st, side){
-  const foe = st.sides[other(side)];
+  const foeSide = other(side), foe = st.sides[foeSide];
   let best = -1, bestVal = -1;
   for(let i=0;i<LANES;i++){
     if(!foe.lanes[i].creature) continue;
-    const v = atkOf(st, other(side), i) * 100 + maxHpOf(st, other(side), i);
+    const v = atkOf(st, foeSide, i) * 100 + maxHpOf(st, foeSide, i);
     if(v > bestVal){ bestVal = v; best = i; }
   }
   return best;
 }
 
-function spellScore(st, side, card){
+function spellScore(st, side, card, target){
   const e = C[card.id].effect || {};
-  const me = st.sides[side], foe = st.sides[other(side)];
+  const me = st.sides[side], foeSide = other(side), foe = st.sides[foeSide];
   let s = 0, n = 0;
   if(e.kind === 'damageAllEnemy'){
     for(let i=0;i<LANES;i++){
       if(!foe.lanes[i].creature) continue;
-      n += hpOf(st, other(side), i) <= e.n ? 2.4 : 1.1;
+      n += hpOf(st, foeSide, i) <= e.n ? 2.6 : 1.2;
     }
     s = n === 0 ? -6 : n * 2;
   } else if(e.kind === 'damageStrongest'){
     const li = strongestEnemyLane(st, side);
     if(li < 0) s = -6;
-    else s = (hpOf(st, other(side), li) <= e.n ? 6 : 2) + (atkOf(st, other(side), li) >= 4 ? 2 : 0);
+    else s = (hpOf(st, foeSide, li) <= e.n ? 6.5 : 2.5) + (atkOf(st, foeSide, li) >= 4 ? 2 : 0);
+  } else if(e.kind === 'damageTarget'){
+    if(!target) return -99;
+    const hp = hpOf(st, target.side, target.li), a = atkOf(st, target.side, target.li);
+    s = hp <= e.n ? 7 : 2.2 + a * 0.35;
+  } else if(e.kind === 'freezeTarget'){
+    if(!target) return -99;
+    const a = atkOf(st, target.side, target.li);
+    s = 1.4 + a * 0.9;
+    if(target.side === foeSide) s += 1;
+  } else if(e.kind === 'damageFreezeTarget'){
+    if(!target) return -99;
+    const hp = hpOf(st, target.side, target.li), a = atkOf(st, target.side, target.li);
+    s = (hp <= e.n ? 6 : 2.4) + a * 0.7;
+  } else if(e.kind === 'freezeStrongest'){
+    const li = strongestEnemyLane(st, side);
+    if(li < 0) s = -6; else s = 1.5 + atkOf(st, foeSide, li) * 0.9;
   } else if(e.kind === 'healHero'){
     const missing = START_HP - me.hero;
-    s = Math.min(missing, e.n) * 0.9;
+    s = Math.min(missing, e.n) * 0.95;
     if(me.hero <= 10) s += 2;
     if(missing <= 0) s = -6;
   } else if(e.kind === 'draw'){
-    s = me.hand.length <= 4 ? 3.2 : 0.4;
+    s = me.hand.length <= 4 ? 3.4 : 0.4;
   } else if(e.kind === 'buffAllFriendly'){
     for(let i=0;i<LANES;i++) if(me.lanes[i].creature) n++;
-    s = n === 0 ? -6 : n * 1.6;
+    s = n === 0 ? -6 : n * 1.7;
+  } else if(e.kind === 'buffTarget'){
+    if(!target) return -99;
+    s = target.side === side ? 3.2 : -6;
   } else if(e.kind === 'buffLand'){
     for(let i=0;i<LANES;i++) if(me.lanes[i].creature && me.lanes[i].land === e.land) n++;
     s = n === 0 ? -6 : n * 1.8;
@@ -704,7 +1058,7 @@ function spellScore(st, side, card){
     const li = strongestEnemyLane(st, side);
     if(li < 0) s = -6;
     else {
-      const a = atkOf(st, other(side), li);
+      const a = atkOf(st, foeSide, li);
       s = a >= 4 ? 4 + a * 0.4 : 0.6;
       if(a >= 6) s += 3;
     }
@@ -722,7 +1076,6 @@ function playScore(st, side, handIdx, li){
   const cd = C[card.id];
   if(!canPlay(st, side, handIdx, li)) return -1e9;
   let s = 0;
-
   if(cd.type === 'creature'){
     const enemy = (li != null && li >= 0) ? foe.lanes[li].creature : null;
     if(enemy){
@@ -735,12 +1088,14 @@ function playScore(st, side, handIdx, li){
     } else {
       s += 4;
       if(foe.hero <= 8) s += 3;
-      if(me.hero <= 8) s -= 1;
     }
     s += cd.atk * 0.6 + cd.hp * 0.5 - cd.cost * 0.8;
     if(cd.kw && cd.kw.indexOf('haste') >= 0) s += cd.atk * 0.5;
     if(cd.kw && cd.kw.indexOf('ranged') >= 0) s += 0.6;
-    if(cd.floop) s += 0.8;
+    if(cd.kw && cd.kw.indexOf('flying') >= 0) s += 0.9;
+    if(cd.kw && cd.kw.indexOf('growth') >= 0) s += 1;
+    if(cd.floop) s += 0.7;
+    if(cd.onDeath) s += 0.4;
   } else if(cd.type === 'building'){
     const lane = me.lanes[li];
     const b = cd.buff || {};
@@ -750,22 +1105,20 @@ function playScore(st, side, handIdx, li){
       if(c2.type === 'creature' && (c2.land === cd.land || cd.land === 'field') && !lane.creature){ s += 2.5; break; }
     }
     if(lane.creature) s += (b.atk || 0) * 0.8 + (b.def || 0) * 0.6;
-    if(cd.upkeep) s += 1.5;
-  } else if(cd.type === 'spell'){
-    s = spellScore(st, side, card) - cd.cost * 0.4;
+    if(cd.upkeep) s += 1.6;
   }
   return s;
 }
 
-function attackScore(st, side, li){
+function attackScore(st, side, li, targetLi){
   const foeSide = other(side);
   const foe = st.sides[foeSide];
   const my = st.sides[side].lanes[li].creature;
   if(!my) return -99;
   const myAtk = atkOf(st, side, li), myHp = hpOf(st, side, li);
-  const target = foe.lanes[li].creature;
+  const target = foe.lanes[targetLi].creature;
   if(!target) return 6 + myAtk * 0.35;
-  const eAtk = atkOf(st, foeSide, li), eHp = hpOf(st, foeSide, li);
+  const eAtk = atkOf(st, foeSide, targetLi), eHp = hpOf(st, foeSide, targetLi);
   const iKill = myAtk >= eHp;
   const iDie = !hasKw(my, 'ranged') && eAtk >= myHp;
   if(iKill && !iDie) return 8 + eAtk * 0.4;
@@ -774,11 +1127,11 @@ function attackScore(st, side, li){
   return -2;
 }
 
-function floopScore(st, side, li){
+function floopScore(st, side, li, destLi){
   const me = st.sides[side];
   const c = me.lanes[li].creature;
   if(!c || !canFloop(st, side, li)) return -99;
-  const cd = C[c.id], f = cd.floop;
+  const f = C[c.id].floop;
   if(f.kind === 'healHero') return me.hero <= 13 ? 6 : 0.2;
   if(f.kind === 'damageFacing'){
     const foeSide = other(side);
@@ -789,95 +1142,160 @@ function floopScore(st, side, li){
     if(hp <= f.n + 2) return 3;
     return 0.4;
   }
+  if(f.kind === 'damageAllEnemy'){
+    let n = 0;
+    for(let i=0;i<LANES;i++){
+      if(!st.sides[other(side)].lanes[i].creature) continue;
+      n += hpOf(st, other(side), i) <= f.n ? 2 : 1;
+    }
+    return n === 0 ? -1 : n * 1.6;
+  }
+  if(f.kind === 'buffAllFriendly'){
+    let n = 0;
+    for(let i=0;i<LANES;i++) if(me.lanes[i].creature) n++;
+    return n * 1.4;
+  }
   if(f.kind === 'draw') return me.hand.length <= 4 ? 3.4 : 0.2;
   if(f.kind === 'buffSelf') return 1.6;
+  if(f.kind === 'move'){
+    if(destLi == null) return -1;
+    const foeSide = other(side);
+    const facing = st.sides[foeSide].lanes[li].creature;
+    const destFace = st.sides[foeSide].lanes[destLi].creature;
+    let s = 0.6;
+    if(facing && !destFace) s += 1.4;
+    if(facing && atkOf(st, foeSide, li) >= hpOf(st, side, li) && (!destFace || atkOf(st, foeSide, destLi) < atkOf(st, foeSide, li))) s += 2;
+    return s;
+  }
   return 0;
+}
+
+function heroDamagePotential(st, side){
+  const foeSide = other(side), foe = st.sides[foeSide];
+  let d = 0;
+  for(let i=0;i<LANES;i++){
+    if(!canAttack(st, side, i)) continue;
+    const flying = hasKw(st.sides[side].lanes[i].creature, 'flying');
+    let reach = false;
+    for(let t=0;t<LANES;t++){
+      if(foe.lanes[t].creature) continue;
+      if(t === i || flying){ reach = true; break; }
+    }
+    if(reach) d += atkOf(st, side, i);
+  }
+  return d;
 }
 
 function aiChoose(st, sideArg){
   if(st.over) return null;
-  const side = sideArg || "a";
+  const side = sideArg || 'a';
   const me = st.sides[side], foe = st.sides[other(side)];
 
-  /* 1) ضربة قاتلة؟ */
-  let openDmg = 0;
-  for(let i=0;i<LANES;i++) if(canAttack(st, side, i) && !foe.lanes[i].creature) openDmg += atkOf(st, side, i);
-  if(openDmg > 0 && openDmg >= foe.hero){
-    for(let i=0;i<LANES;i++) if(canAttack(st, side, i) && !foe.lanes[i].creature) return { type:'attack', side:side, li:i };
+  /* ضربة قاتلة */
+  if(heroDamagePotential(st, side) >= foe.hero && heroDamagePotential(st, side) > 0){
+    for(let i=0;i<LANES;i++){
+      if(!canAttack(st, side, i)) continue;
+      const flying = hasKw(me.lanes[i].creature, 'flying');
+      for(let t=0;t<LANES;t++){
+        if(foe.lanes[t].creature) continue;
+        if(t === i || flying) return { type:'attack', side:side, li:i, targetLi:t };
+      }
+    }
   }
 
-  /* 2) شفاء حرج */
+  /* شفاء حرج */
   if(me.hero <= 12){
-    let best = -1, bs = 0;
     for(let i=0;i<LANES;i++){
       const c = me.lanes[i].creature;
       if(!c || !canFloop(st, side, i) || C[c.id].floop.kind !== 'healHero') continue;
-      const v = floopScore(st, side, i);
-      if(v > bs){ bs = v; best = i; }
+      if(floopScore(st, side, i) >= 5) return { type:'floop', side:side, li:i };
     }
-    if(best >= 0) return { type:'floop', side:side, li:best };
   }
 
-  /* 3) أفضل كارت يتلعب */
-  let bestPlay = null, bestScore = 1.6;
+  /* أفضل كارت */
+  let best = null, bestScore = 1.6;
   for(let h=0; h<me.hand.length; h++){
     const cd = C[me.hand[h].id];
     if(cd.type === 'spell'){
-      const sc = playScore(st, side, h, null);
-      if(sc > bestScore){ bestScore = sc; bestPlay = { type:'play', side:side, handIdx:h, li:null }; }
+      if(me.ap < cd.cost) continue;
+      if(cd.target){
+        const targets = spellTargets(st, side, h);
+        for(let k=0;k<targets.length;k++){
+          const sc = spellScore(st, side, me.hand[h], targets[k]) - cd.cost * 0.4;
+          if(sc > bestScore){ bestScore = sc; best = { type:'play', side:side, handIdx:h, target:targets[k] }; }
+        }
+      } else {
+        const sc = spellScore(st, side, me.hand[h], null) - cd.cost * 0.4;
+        if(sc > bestScore){ bestScore = sc; best = { type:'play', side:side, handIdx:h }; }
+      }
     } else {
       for(let i=0;i<LANES;i++){
         if(!canPlay(st, side, h, i)) continue;
         const sc = playScore(st, side, h, i);
-        if(sc > bestScore){ bestScore = sc; bestPlay = { type:'play', side:side, handIdx:h, li:i }; }
+        if(sc > bestScore){ bestScore = sc; best = { type:'play', side:side, handIdx:h, li:i }; }
       }
     }
   }
-  if(bestPlay) return bestPlay;
+  if(best) return best;
 
-  /* 4) أفضل هجوم */
+  /* أفضل هجوم */
   let bestAtk = null, bestAtkScore = 2.6;
   for(let i=0;i<LANES;i++){
     if(!canAttack(st, side, i)) continue;
-    const sc = attackScore(st, side, i);
-    if(sc > bestAtkScore){ bestAtkScore = sc; bestAtk = { type:'attack', side:side, li:i }; }
+    const flying = hasKw(me.lanes[i].creature, 'flying');
+    for(let t=0;t<LANES;t++){
+      if(t !== i && !flying) continue;
+      const sc = attackScore(st, side, i, t);
+      if(sc > bestAtkScore){ bestAtkScore = sc; bestAtk = { type:'attack', side:side, li:i, targetLi:t }; }
+    }
   }
   if(bestAtk) return bestAtk;
 
-  /* 5) فلووب مفيد */
+  /* فلووب مفيد */
   let bestFloop = null, bestFloopScore = 2.6;
   for(let i=0;i<LANES;i++){
     if(!canFloop(st, side, i)) continue;
-    const sc = floopScore(st, side, i);
-    if(sc > bestFloopScore){ bestFloopScore = sc; bestFloop = { type:'floop', side:side, li:i }; }
+    const c = me.lanes[i].creature;
+    const isMove = C[c.id].floop.kind === 'move';
+    const dests = isMove ? floopDests(st, side, i) : [null];
+    for(let d=0; d<dests.length; d++){
+      const sc = floopScore(st, side, i, dests[d]);
+      if(sc > bestFloopScore){ bestFloopScore = sc; bestFloop = { type:'floop', side:side, li:i, destLi:dests[d] }; }
+    }
   }
   if(bestFloop) return bestFloop;
 
-  /* 6) هجمات متبقية ضعيفة الفايدة */
-  for(let i=0;i<LANES;i++) if(canAttack(st, side, i) && attackScore(st, side, i) > 0) return { type:'attack', side:side, li:i };
-
+  /* هجمات متبقية */
+  for(let i=0;i<LANES;i++){
+    if(!canAttack(st, side, i)) continue;
+    const flying = hasKw(me.lanes[i].creature, 'flying');
+    for(let t=0;t<LANES;t++){
+      if(t !== i && !flying) continue;
+      if(attackScore(st, side, i, t) > 0) return { type:'attack', side:side, li:i, targetLi:t };
+    }
+  }
   return { type:'end', side:side };
 }
 /* =========================================================
    الواجهة
    ========================================================= */
 const $ = function(id){ return document.getElementById(id); };
-let st = null, sel = null, selLane = null, aiTimer = null, bannerTimer = null, logOpen = false;
-
-function landOf(side, li){ return LAND[st.sides[side].lanes[li].land]; }
+let st = null, sel = null, selLane = null, mode = null, aiTimer = null, bannerTimer = null, logOpen = false;
+let seenUids = {};
 
 function barHtml(side){
   const s = st.sides[side];
   const pct = Math.max(0, s.hero) / START_HP * 100;
   let pips = '';
   for(let i=0;i<MAX_AP;i++) pips += '<span class="pip' + (i < s.ap ? ' on' : '') + '"></span>';
+  const low = s.hero <= 8 ? ' low' : '';
   return '<div class="who">' + (side === 'p' ? 'إنت' : 'الخصم') +
     '<small>' + DECKS[s.deckKey].name + '</small></div>' +
-    '<div class="hpwrap"><div class="hpbar"><div class="hpfill' + (side === 'p' ? ' friendly' : '') +
+    '<div class="hpwrap"><div class="hpbar' + low + '"><div class="hpfill' + (side === 'p' ? ' friendly' : '') +
     '" style="width:' + pct + '%"></div></div><div class="hptext">' + s.hero + '/25</div></div>' +
     '<div class="pips">' + pips + '</div>' +
     '<div class="apbadge">' + s.ap + ' نقطة</div>' +
-    '<div class="counters"><span>🃏 <b>' + s.deck.length + '</b></span><span>✋ <b>' + s.hand.length + '</b></span></div>';
+    '<div class="counters"><span title="الديك">🃏 <b>' + s.deck.length + '</b></span><span title="الإيد">✋ <b>' + s.hand.length + '</b></span></div>';
 }
 
 function kwBadge(cd){
@@ -887,35 +1305,53 @@ function kwBadge(cd){
   return out.length ? '<div class="kw">' + out.join(' · ') + '</div>' : '';
 }
 
-function cardEl(card, o){
+function cardHtml(card, o){
   o = o || {};
   const cd = C[card.id];
-  const el = document.createElement('div');
-  el.className = 'card l-' + (cd.land || 'none') +
-    (cd.type === 'spell' ? ' t-spell' : cd.type === 'building' ? ' t-building' : '') +
-    (o.hand ? ' hand' : '') + (o.sel ? ' sel' : '') + (o.board && card.tapped ? ' tapped' : '');
-  if(o.board) el.classList.add('mini');
-  if(o.board && o.side === 'p' && st.active === 'p' && !st.over && canAttack(st, 'p', o.li)) el.classList.add('ready');
   const atk = o.board ? atkOf(st, o.side, o.li) : cd.atk;
   const hp = o.board ? hpOf(st, o.side, o.li) : cd.hp;
-  const buffed = o.board && (card.atkBuff > 0 || card.defBuff > 0);
-  if(buffed) el.classList.add('buffed');
+  const maxHp = o.board ? maxHpOf(st, o.side, o.li) : cd.hp;
   let stats = '';
   if(cd.type === 'creature'){
-    stats = '<div class="stats"><span class="a">⚔' + atk + '</span><span class="d">🛡' + hp + (o.board ? '/' + maxHpOf(st, o.side, o.li) : '') + '</span></div>';
-  } else if(cd.type === 'spell'){
-    stats = '<div class="stats"><span class="a">تعويذة</span></div>';
-  } else {
-    stats = '<div class="stats"><span class="a">مبنى</span></div>';
-  }
-  el.innerHTML = '<div class="cost">' + cd.cost + '</div>' + kwBadge(cd) +
-    '<div class="art">' + (cd.icon || '✦') + '</div>' +
+    stats = '<div class="stats"><span class="a">' + atk + '</span><span class="d">' + hp + '<i>/' + maxHp + '</i></span></div>';
+  } else if(cd.type === 'spell') stats = '<div class="stats"><span class="sp">تعويذة</span></div>';
+  else stats = '<div class="stats"><span class="bd">مبنى</span></div>';
+  const cls = 'card l-' + (cd.land || 'none') +
+    (cd.type === 'spell' ? ' t-spell' : cd.type === 'building' ? ' t-building' : '') +
+    (o.hand ? ' hand' : '') + (o.sel ? ' sel' : '') + (o.big ? ' big' : '') +
+    (o.board && card.tapped ? ' tapped' : '') +
+    (o.board && o.side === 'p' && st.active === 'p' && !st.over && canAttack(st, 'p', o.li) ? ' ready' : '') +
+    (card.frozen ? ' frozen' : '') +
+    (o.board && (card.atkBuff > 0 || card.defBuff > 0) ? ' buffed' : '');
+  let inner = '<div class="glow"></div><div class="cost">' + cd.cost + '</div>' + kwBadge(cd) +
+    '<div class="art"><span>' + (cd.icon || '✦') + '</span></div>' +
     '<div class="nm">' + cd.name + '</div>' +
     (o.board ? '' : '<div class="en">' + (cd.en || '') + '</div>') +
     '<div class="txt">' + (cd.text || '') + '</div>' + stats;
+  return { cls: cls, html: inner };
+}
+
+function cardEl(card, o){
+  o = o || {};
+  const built = cardHtml(card, o);
+  const el = document.createElement('div');
+  el.className = built.cls;
+  el.innerHTML = built.html;
   if(o.board){ el.dataset.side = o.side; el.dataset.li = o.li; }
+  el.dataset.uid = card.uid;
+  el.addEventListener('mouseenter', function(){ showPreview(card, o); });
+  el.addEventListener('mouseleave', hidePreview);
   return el;
 }
+
+function showPreview(card, o){
+  const p = $('preview');
+  if(!p) return;
+  const built = cardHtml(card, { big:true, board:o.board, side:o.side, li:o.li });
+  p.innerHTML = '<div class="' + built.cls + '">' + built.html + '</div>';
+  p.classList.add('show');
+}
+function hidePreview(){ const p = $('preview'); if(p) p.classList.remove('show'); }
 
 function render(){
   $('playerBar').innerHTML = barHtml('p');
@@ -926,6 +1362,20 @@ function render(){
   renderLog();
 }
 
+function highlightFor(side, li){
+  if(!mode) return '';
+  if(mode.kind === 'place'){
+    if(side === 'p' && li === mode.li) return ' drop';
+    if(side === 'p' && canPlay(st, 'p', mode.handIdx, li)) return ' drop';
+  }
+  if(mode.kind === 'target'){
+    for(let i=0;i<mode.targets.length;i++) if(mode.targets[i].side === side && mode.targets[i].li === li) return ' target';
+  }
+  if(mode.kind === 'attackTarget' && side === 'a') return ' target';
+  if(mode.kind === 'moveDest' && side === 'p' && mode.dests.indexOf(li) >= 0) return ' target';
+  return '';
+}
+
 function renderBoard(){
   const board = $('board');
   board.innerHTML = '';
@@ -934,60 +1384,71 @@ function renderBoard(){
     const lane = document.createElement('div');
     lane.className = 'lane ' + LAND[pl.land].cls;
     lane.dataset.li = i;
-    lane.innerHTML = '<div class="sky"></div>' +
-      '<div class="landstrip"><span class="ic">' + LAND[al.land].icon + '</span> أرضه ' +
-      '<span style="opacity:.45">|</span> أرضك <span class="ic">' + LAND[pl.land].icon + '</span></div>';
+    lane.innerHTML = '<div class="sky ' + LAND[pl.land].sky + '"></div><div class="vign"></div>' +
+      '<div class="landbar"><span class="lt">' + LAND[al.land].icon + '</span>' +
+      '<span class="lv">أرضه</span><span class="sep"></span><span class="lv">أرضك</span>' +
+      '<span class="lt">' + LAND[pl.land].icon + '</span></div>';
 
     const slotA = document.createElement('div');
-    slotA.className = 'slot';
+    slotA.className = 'slot' + (al.building ? ' hasbuild' : '') + highlightFor('a', i);
     slotA.dataset.side = 'a'; slotA.dataset.li = i;
     if(al.creature) slotA.appendChild(cardEl(al.creature, { board:true, side:'a', li:i }));
     else slotA.innerHTML = '<div class="empty">فاضي</div>';
     if(al.building){
       const t = document.createElement('div');
       t.className = 'buildtag';
-      t.textContent = '🏛 ' + C[al.building.id].name;
+      t.innerHTML = '<b>' + C[al.building.id].icon + '</b> ' + C[al.building.id].name;
       slotA.appendChild(t);
     }
     lane.appendChild(slotA);
 
+    const mid = document.createElement('div');
+    mid.className = 'mid';
+    mid.textContent = '◆';
+    lane.appendChild(mid);
+
     const slotP = document.createElement('div');
-    slotP.className = 'slot';
+    slotP.className = 'slot' + (pl.building ? ' hasbuild' : '') + highlightFor('p', i);
     slotP.dataset.side = 'p'; slotP.dataset.li = i;
-    if(sel && sel.kind === 'hand' && C[st.sides.p.hand[sel.idx].id].type !== 'spell' && canPlay(st, 'p', sel.idx, i)) slotP.classList.add('drop');
     if(pl.creature) slotP.appendChild(cardEl(pl.creature, { board:true, side:'p', li:i, sel: selLane === i }));
-    else slotP.innerHTML = '<div class="empty">' + (sel ? 'حطّ الكارت هنا' : 'فاضي') + '</div>';
+    else slotP.innerHTML = '<div class="empty">' + (mode && mode.kind === 'place' ? 'هنا' : 'فاضي') + '</div>';
     if(pl.building){
       const t = document.createElement('div');
       t.className = 'buildtag';
-      t.textContent = '🏛 ' + C[pl.building.id].name;
+      t.innerHTML = '<b>' + C[pl.building.id].icon + '</b> ' + C[pl.building.id].name;
       slotP.appendChild(t);
     }
     lane.appendChild(slotP);
 
-    if(selLane === i && pl.creature){
-      const chips = document.createElement('div');
-      chips.style.cssText = 'position:absolute;bottom:6px;right:6px;left:6px;display:flex;gap:4px;justify-content:center;z-index:9';
-      if(canAttack(st, 'p', i)){
-        const b = document.createElement('button');
-        b.className = 'btn small'; b.textContent = '⚔ هجوم';
-        b.onclick = function(ev){ ev.stopPropagation(); doAction({ type:'attack', side:'p', li:i }); };
-        chips.appendChild(b);
-      }
-      if(canFloop(st, 'p', i)){
-        const b2 = document.createElement('button');
-        b2.className = 'btn small'; b2.textContent = '✨ فلووب (' + C[pl.creature.id].floop.cost + ')';
-        b2.onclick = function(ev){ ev.stopPropagation(); doAction({ type:'floop', side:'p', li:i }); };
-        chips.appendChild(b2);
-      }
-      const b3 = document.createElement('button');
-      b3.className = 'btn small ghost'; b3.textContent = '✖';
-      b3.onclick = function(ev){ ev.stopPropagation(); selLane = null; render(); };
-      chips.appendChild(b3);
-      lane.appendChild(chips);
-    }
+    if(selLane === i && pl.creature) lane.appendChild(actionChips(i, pl.creature));
     board.appendChild(lane);
   }
+}
+
+function actionChips(li, creature){
+  const chips = document.createElement('div');
+  chips.className = 'chips';
+  const mk = function(label, cls, fn){
+    const b = document.createElement('button');
+    b.className = 'chip ' + (cls || '');
+    b.textContent = label;
+    b.onclick = function(ev){ ev.stopPropagation(); fn(); };
+    chips.appendChild(b);
+  };
+  if(canAttack(st, 'p', li)){
+    if(hasKw(creature, 'flying')) mk('⚔ هجوم على لين', '', function(){ mode = { kind:'attackTarget', li:li }; render(); });
+    else mk('⚔ هجوم', '', function(){ doAction({ type:'attack', side:'p', li:li, targetLi:li }); });
+  }
+  if(canFloop(st, 'p', li)){
+    const f = C[creature.id].floop;
+    if(f.kind === 'move'){
+      mk('➜ تحرّك (' + f.cost + ')', '', function(){ mode = { kind:'moveDest', li:li, dests:floopDests(st, 'p', li) }; render(); });
+    } else {
+      mk('✨ فلووب (' + f.cost + ')', '', function(){ doAction({ type:'floop', side:'p', li:li }); });
+    }
+  }
+  mk('✖', 'ghost', function(){ selLane = null; mode = null; render(); });
+  return chips;
 }
 
 function renderHand(){
@@ -997,23 +1458,32 @@ function renderHand(){
   for(let i=0;i<s.hand.length;i++){
     const card = s.hand[i];
     const el = cardEl(card, { hand:true, sel: sel && sel.kind === 'hand' && sel.idx === i });
-    (function(idx, cd, el2){
-      el2.onclick = function(){
+    if(!seenUids[card.uid]){ el.classList.add('new'); seenUids[card.uid] = 1; }
+    (function(idx, cd){
+      el.onclick = function(){
         if(st.active !== 'p' || st.over) return;
-        sel = { kind:'hand', idx:idx };
         selLane = null;
-        render();
-        if(cd.type === 'spell') showTip('تعويذة — ' + cd.text + ' اضغط "العب".');
-        else {
+        sel = { kind:'hand', idx:idx };
+        if(cd.type === 'spell'){
+          if(cd.target){
+            const targets = spellTargets(st, 'p', idx);
+            if(!targets.length){ mode = null; showTip('مفيش هدف مناسب للتعويذة دي دلوقتي.'); }
+            else { mode = { kind:'target', handIdx:idx, targets:targets }; showTip('اختار المخلوق اللي عايز التعويذة تصيبه.'); }
+          } else {
+            mode = { kind:'place', handIdx:idx, li:-1 };
+            showTip('اضغط "العب" عشان تلعب التعويذة.');
+          }
+        } else {
           const lanes = playableLanes(st, 'p', idx);
-          if(!lanes.length) showTip('مفيش لين ينفع للكارت ده دلوقتي.');
-          else showTip(cd.name + ' — ' + cd.text + ' اختار لين من اللوحة.');
+          mode = { kind:'place', handIdx:idx, li:-1 };
+          showTip(lanes.length ? (cd.name + ' — ' + cd.text + ' اختار لين.') : 'مفيش لين ينفع للكارت ده دلوقتي.');
         }
+        render();
       };
-    })(i, C[card.id], el);
+    })(i, C[card.id]);
     hand.appendChild(el);
   }
-  if(!s.hand.length) hand.innerHTML = '<div style="color:#7c8aa0;font-size:12px;padding:12px">إيدك فاضية.</div>';
+  if(!s.hand.length) hand.innerHTML = '<div class="emptyhand">إيدك فاضية.</div>';
 }
 
 function showTip(t){ $('tip').textContent = t; }
@@ -1025,10 +1495,10 @@ function renderControls(){
   if(old) old.remove();
   if(sel && sel.kind === 'hand' && myTurn){
     const card = st.sides.p.hand[sel.idx];
-    if(card && C[card.id].type === 'spell' && st.sides.p.ap >= C[card.id].cost){
+    if(card && C[card.id].type === 'spell' && !C[card.id].target && st.sides.p.ap >= C[card.id].cost){
       const b = document.createElement('button');
       b.className = 'btn primary'; b.id = 'btnPlay'; b.textContent = 'العب ▶';
-      b.onclick = function(){ doAction({ type:'play', side:'p', handIdx: sel.idx, li:null }); };
+      b.onclick = function(){ doAction({ type:'play', side:'p', handIdx: sel.idx }); };
       $('btnEnd').parentNode.insertBefore(b, $('btnEnd'));
     }
   }
@@ -1036,19 +1506,27 @@ function renderControls(){
 
 function renderLog(){
   const l = $('log');
-  l.innerHTML = st.log.slice(-40).map(function(m){ return '<div>' + m + '</div>'; }).join('');
+  l.innerHTML = st.log.slice(-60).map(function(m){ return '<div>' + m + '</div>'; }).join('');
   l.scrollTop = l.scrollHeight;
   l.classList.toggle('open', logOpen);
 }
 
-function floatAt(side, li, text, cls){
-  const slot = document.querySelector('.slot[data-side="' + side + '"][data-li="' + li + '"]');
+function floatAt(selector, text, cls){
+  const slot = document.querySelector(selector);
   if(!slot) return;
   const f = document.createElement('div');
   f.className = 'float ' + (cls || '');
   f.textContent = text;
   slot.appendChild(f);
-  setTimeout(function(){ f.remove(); }, 1000);
+  setTimeout(function(){ f.remove(); }, 1100);
+}
+
+function shake(){
+  const app = $('app');
+  app.classList.remove('shake');
+  void app.offsetWidth;
+  app.classList.add('shake');
+  setTimeout(function(){ app.classList.remove('shake'); }, 400);
 }
 
 function animate(events){
@@ -1056,15 +1534,23 @@ function animate(events){
     const e = events[i];
     if(e.t === 'attack'){
       const c = document.querySelector('.card[data-side="' + e.side + '"][data-li="' + e.li + '"]');
-      if(c){ c.classList.add('attack'); setTimeout(function(){ c.classList.remove('attack'); }, 340); }
+      if(c){ c.classList.add('attack'); setTimeout(function(){ c.classList.remove('attack'); }, 360); }
     } else if(e.t === 'hit'){
-      floatAt(e.side, e.li, '-' + e.n);
+      floatAt('.slot[data-side="' + e.side + '"][data-li="' + e.li + '"]', '-' + e.n);
       const c = document.querySelector('.card[data-side="' + e.side + '"][data-li="' + e.li + '"]');
-      if(c){ c.classList.add('hit'); setTimeout(function(){ c.classList.remove('hit'); }, 320); }
+      if(c){ c.classList.add('hit'); setTimeout(function(){ c.classList.remove('hit'); }, 340); }
     } else if(e.t === 'heroHit'){
-      floatAt(e.side, 0, '-' + e.n);
+      floatAt('.slot[data-side="' + e.side + '"][data-li="0"]', '-' + e.n);
+      if(e.side === 'p') shake();
     } else if(e.t === 'heal'){
-      floatAt(e.side, 0, '+' + e.n, 'heal');
+      floatAt('.slot[data-side="' + e.side + '"][data-li="0"]', '+' + e.n, 'heal');
+    } else if(e.t === 'freeze'){
+      floatAt('.slot[data-side="' + e.side + '"][data-li="' + e.li + '"]', '❄', 'freeze');
+    } else if(e.t === 'grow'){
+      floatAt('.slot[data-side="' + e.side + '"][data-li="' + e.li + '"]', '▲', 'grow');
+    } else if(e.t === 'spell'){
+      const c = document.querySelector('.card[data-side="' + e.side + '"]');
+      if(c) c.classList.add('cast');
     }
   }
 }
@@ -1074,7 +1560,7 @@ function showBanner(t){
   b.textContent = t;
   b.classList.add('show');
   clearTimeout(bannerTimer);
-  bannerTimer = setTimeout(function(){ b.classList.remove('show'); }, 1500);
+  bannerTimer = setTimeout(function(){ b.classList.remove('show'); }, 1400);
 }
 
 function doAction(a){
@@ -1082,19 +1568,16 @@ function doAction(a){
   st.events = [];
   const ok = applyAction(st, a);
   const ev = st.events; st.events = [];
-  sel = null; selLane = null;
+  sel = null; selLane = null; mode = null;
   render();
   animate(ev);
   if(!ok){ showTip('الحركة دي مش مسموحة.'); if(st.active === 'a') scheduleAI(500); return; }
   if(st.over){ finish(); return; }
-  if(st.active === 'a'){ scheduleAI(650); }
+  if(st.active === 'a'){ scheduleAI(620); }
   else if(a.type === 'end'){ showBanner('دورك'); }
 }
 
-function scheduleAI(delay){
-  clearTimeout(aiTimer);
-  aiTimer = setTimeout(aiStep, delay);
-}
+function scheduleAI(delay){ clearTimeout(aiTimer); aiTimer = setTimeout(aiStep, delay); }
 
 function aiStep(){
   if(!st || st.over || st.active !== 'a') return;
@@ -1105,10 +1588,10 @@ function aiStep(){
 
 function finish(){
   clearTimeout(aiTimer);
-  const win = st.winner === 'p';
-  const draw = st.winner === 'draw';
-  $('modal').innerHTML = '<div class="box"><h2>' + (draw ? 'تعادل' : win ? 'كسبت! 🎉' : 'خسرت 😅') + '</h2>' +
+  const win = st.winner === 'p', draw = st.winner === 'draw';
+  $('modal').innerHTML = '<div class="box"><h2 class="' + (win ? 'win' : 'lose') + '">' + (draw ? 'تعادل' : win ? 'كسبت!' : 'خسرت') + '</h2>' +
     '<p>' + (draw ? 'الاثنين وقعوا في نفس الوقت.' : win ? 'بطلك صحيح والخصم وقع. لعبت كويس.' : 'بطلك وقع. جرّب تاني — غالباً محتاج تحمي اللين اللي فيه مخلوق كبير.') + '</p>' +
+    '<p class="sub">عدد الأدوار: ' + st.turn + '</p>' +
     '<button class="btn primary" id="again">العب تاني</button></div>';
   $('modal').style.display = 'flex';
   $('again').onclick = showMenu;
@@ -1117,12 +1600,16 @@ function finish(){
 function showMenu(){
   clearTimeout(aiTimer);
   $('modal').style.display = 'flex';
-  $('modal').innerHTML = '<div class="box"><h2>حروب البطاقات</h2>' +
-    '<p>4 لينز قصاد بعض. بطلك 25 صحة. كل دور بتاخد نقاط عمل أكتر. المخلوق لازم ينزل في أرضه (صحراء/غابة/جبل/بحر) أو في الحقول. اللي قصاده فاضي؟ الضرر على البطل.</p>' +
-    '<p style="font-size:12px;color:#9aa7ba">اختار ديك تلاعب بيه — الخصم بياخد التاني.</p>' +
-    '<button class="deckbtn" data-deck="sand"><b>' + DECKS.sand.name + ' — ' + DECKS.sand.en + '</b><small>' + DECKS.sand.desc + '</small></button>' +
-    '<button class="deckbtn" data-deck="grove"><b>' + DECKS.grove.name + ' — ' + DECKS.grove.en + '</b><small>' + DECKS.grove.desc + '</small></button>' +
-    '<p style="font-size:11px;color:#7c8aa0;margin-top:12px">فلووب = تضغط المخلوق عشان يستخدم قدرته بدل ما يهجم. الهجوم والفلووب بيقفلوا المخلوق لباقي الدور.</p></div>';
+  const decks = Object.keys(DECKS).map(function(k){
+    const d = DECKS[k];
+    return '<button class="deckbtn" data-deck="' + k + '"><b>' + d.name + ' <i>' + d.en + '</i></b><small>' + d.desc +
+      ' · ' + d.cards.length + ' كارت</small></button>';
+  }).join('');
+  $('modal').innerHTML = '<div class="box wide"><h2>حروب البطاقات</h2>' +
+    '<p>4 لينز قصاد بعض. بطلك 25 صحة، ونقاط العمل بتزيد كل دور لحد 10. المخلوق ينزل في أرضه بس (أو في الحقول). ' +
+    'اللين اللي قصاده فاضي؟ الضرر على البطل على طول.</p>' +
+    '<p class="sub">اختار كتيبة — الخصم بياخد واحدة من التانين.</p>' + decks +
+    '<p class="tiny">فلووب = تضغط المخلوق وتدفع نقاط عشان يستخدم قدرته بدل الهجوم. الطائر يهجم على أي لين. التعاويذ اللي ليها هدف بتختار المخلوق بنفسك.</p></div>';
   const btns = $('modal').querySelectorAll('.deckbtn');
   for(let i=0;i<btns.length;i++) btns[i].onclick = function(){ startGame(btns[i].dataset.deck); };
 }
@@ -1131,26 +1618,44 @@ function startGame(deckKey){
   const seed = ((Date.now() % 99991) + 7) | 0;
   st = newGame(seed, deckKey);
   st.events = [];
-  sel = null; selLane = null;
+  seenUids = {};
+  sel = null; selLane = null; mode = null;
   $('modal').style.display = 'none';
   render();
-  showBanner('دورك — نزّل مخلوق أو العب تعويذة');
+  showBanner('دورك');
 }
 
-/* الأحداث */
+/* ---------- أحداث الواجهة ---------- */
 $('btnEnd').onclick = function(){ if(st && st.active === 'p' && !st.over) doAction({ type:'end', side:'p' }); };
 $('btnLog').onclick = function(){ logOpen = !logOpen; renderLog(); };
 $('board').addEventListener('click', function(ev){
   const slot = ev.target.closest ? ev.target.closest('.slot') : null;
   if(!slot || !st || st.over) return;
   const side = slot.dataset.side, li = parseInt(slot.dataset.li, 10);
-  if(side === 'p'){
-    if(sel && sel.kind === 'hand' && C[st.sides.p.hand[sel.idx].id].type !== 'spell' && canPlay(st, 'p', sel.idx, li)){
-      doAction({ type:'play', side:'p', handIdx: sel.idx, li:li });
-      return;
+
+  if(mode && mode.kind === 'place' && side === 'p' && canPlay(st, 'p', mode.handIdx, li)){
+    doAction({ type:'play', side:'p', handIdx: mode.handIdx, li:li });
+    return;
+  }
+  if(mode && mode.kind === 'target'){
+    for(let i=0;i<mode.targets.length;i++){
+      if(mode.targets[i].side === side && mode.targets[i].li === li){
+        doAction({ type:'play', side:'p', handIdx: mode.handIdx, target: mode.targets[i] });
+        return;
+      }
     }
+  }
+  if(mode && mode.kind === 'attackTarget' && side === 'a'){
+    doAction({ type:'attack', side:'p', li: mode.li, targetLi: li });
+    return;
+  }
+  if(mode && mode.kind === 'moveDest' && side === 'p' && mode.dests.indexOf(li) >= 0){
+    doAction({ type:'floop', side:'p', li: mode.li, destLi: li });
+    return;
+  }
+  if(side === 'p'){
     const c = st.sides.p.lanes[li].creature;
-    if(c){ selLane = (selLane === li ? null : li); sel = null; render(); }
+    if(c){ selLane = (selLane === li ? null : li); sel = null; mode = null; render(); }
   } else {
     const c = st.sides.a.lanes[li].creature;
     if(c) showCardInfo(c, 'a', li);
@@ -1159,13 +1664,10 @@ $('board').addEventListener('click', function(ev){
 
 function showCardInfo(card, side, li){
   const cd = C[card.id];
-  const lines = [];
-  lines.push('<h2>' + cd.name + '</h2>');
-  lines.push('<p style="color:#8fa0b8;direction:ltr;font-size:12px">' + (cd.en || '') + '</p>');
-  lines.push('<p>' + (cd.text || '') + '</p>');
-  lines.push('<p style="font-size:12px;color:#c6d2e2">هجوم ' + atkOf(st, side, li) + ' · صحة ' + hpOf(st, side, li) + '/' + maxHpOf(st, side, li) +
-    ' · أرض ' + LAND[cd.land].ar + ' · تكلفة ' + cd.cost + '</p>');
-  $('modal').innerHTML = '<div class="box">' + lines.join('') + '<button class="btn" id="closeInfo">تمام</button></div>';
+  const built = cardHtml(card, { big:true, board:true, side:side, li:li });
+  $('modal').innerHTML = '<div class="box"><div class="' + built.cls + '">' + built.html + '</div>' +
+    '<p class="sub">هجوم ' + atkOf(st, side, li) + ' · صحة ' + hpOf(st, side, li) + '/' + maxHpOf(st, side, li) +
+    ' · أرض ' + LAND[cd.land].ar + '</p><button class="btn" id="closeInfo">تمام</button></div>';
   $('modal').style.display = 'flex';
   $('closeInfo').onclick = function(){ $('modal').style.display = 'none'; };
 }

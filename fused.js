@@ -41,6 +41,7 @@
     wrap.innerHTML =
       '<div class="c3bg"></div>' +
       '<div class="c3shards">' + shards + '</div>' +
+      '<div class="c3flash"></div>' +
       '<div class="c3core"></div>' +
       '<div class="c3ring r1"></div><div class="c3ring r2"></div><div class="c3ring r3"></div>' +
       '<div class="c3sparks">' + sparks + '</div>' +

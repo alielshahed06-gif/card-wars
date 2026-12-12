@@ -674,6 +674,47 @@ button{font-family:inherit}
   background:rgba(10,14,20,.72);color:#eaf2ff;font-size:13px;font-weight:700;cursor:pointer}
 .cineskip:hover{background:rgba(30,40,55,.9)}
 @media(max-width:860px){.cinetitle{font-size:17px;bottom:9vh}.cineskip{padding:8px 13px;font-size:12px}}
+/* ---------- ساحة التجارب ---------- */
+.arbox{position:fixed;inset:0;z-index:250;display:flex;flex-direction:column;gap:8px;
+  background:linear-gradient(180deg,#080c13,#05070c);padding:10px 12px}
+.arhead{flex:0 0 auto;text-align:center}
+.arhead h2{margin:0 0 2px;font-size:18px}
+.arhead .sub{margin:0 0 6px;font-size:11px;color:#93a3b8;line-height:1.5}
+.archips{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
+.archip{padding:5px 11px;border-radius:999px;border:1px solid #2b3a50;background:#111a26;color:#cdd9e8;
+  font-size:11.5px;cursor:pointer;font-family:inherit}
+.archip.on{background:#24374f;border-color:#4d6b8f;color:#fff}
+.arboard{flex:0 0 auto;display:flex;flex-direction:column;gap:6px}
+.arow{display:flex;gap:6px;align-items:flex-start}
+.arlabel{width:52px;flex:0 0 auto;font-size:10px;color:#8ea0b8;align-self:center;text-align:center}
+.arslot{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:3px;
+  border:1px dashed #223046;border-radius:10px;padding:4px;min-height:132px}
+.arland{font-size:9.5px;padding:2px 7px;border-radius:999px;border:1px solid #2b3a50;background:#0f1722;
+  color:#b9c8db;cursor:pointer;font-family:inherit}
+.arland.conv{background:#3a2a08;border-color:#a07b22;color:#ffdf9a}
+.arcard{position:relative;cursor:pointer}
+.arcard .card{max-width:96px;width:96px}
+.arstats{font-size:9.5px;color:#cdd9e8;margin-top:2px;text-align:center}
+.arstats b{color:#fff}
+.arstats i{color:#7dff9b;font-style:normal}
+.arempty{flex:1;display:flex;align-items:center;justify-content:center;color:#40536b;font-size:10.5px;cursor:pointer;width:100%}
+.arres{font-size:10.5px;color:#b9c8db;line-height:1.7;padding:4px 8px;border-radius:8px;background:#0b1119;border:1px solid #1c2836}
+.arres b{color:#ffd98a}
+.arres i{color:#7dff9b;font-style:normal}
+.arres .dim{color:#5c6b80}
+.arpick{flex:1;overflow-y:auto;display:flex;flex-wrap:wrap;gap:6px;align-content:flex-start;padding:4px 2px}
+.arpcell{cursor:pointer;border-radius:10px;padding:2px;border:2px solid transparent}
+.arpcell.on{border-color:#ffd98a;background:rgba(255,217,138,.08)}
+.arpcell .card{max-width:92px;width:92px}
+@media(max-width:860px){
+  .arbox{padding:6px}
+  .arlabel{width:34px;font-size:9px}
+  .arcard .card{max-width:74px;width:74px}
+  .arpcell .card{max-width:74px;width:74px}
+  .arslot{min-height:104px}
+  .arhead h2{font-size:15px}
+  .arhead .sub{display:none}
+}
 </style>
 </head>
 <body>
@@ -1150,11 +1191,7 @@ function atkOf(st, side, li){
   if(lane.building && cd.land === lane.land){
     const fs = other(side);
     const fl = st.sides[fs].lanes[li];
-    if(fl.creature){
-      const fcd = C[fl.creature.id];
-      const fb = bdef(st, fs, li);
-      base += Math.max(0, fcd.atk + fl.creature.atkBuff + fb.atk);
-    }
+    if(fl.creature && C[fl.creature.id].land !== cd.land) base += 3;
   }
   return Math.max(0, base);
 }
@@ -2665,11 +2702,14 @@ function showMenu(){
     '<p>4 لينز قصاد بعض. بطلك 25 صحة، ونقاط العمل بتزيد كل دور لحد 10. المخلوق ينزل في أرضه بس (أو في الحقول). ' +
     'اللين اللي قصاده فاضي؟ الضرر على البطل على طول. ولو هجومك أكبر من صحة اللي قصادك، الزيادة بتروح على بطله. الأسطوريين في كتيبتك انت بس.</p>' +
     '<p class="sub">اختار كتيبة — الخصم بياخد واحدة من التانين.</p>' + resume + decks +
+    '<button class="deckbtn arena" id="btnArena"><b>ساحة التجارب 🧪</b><small>حط وحش قصاد وحش (أو كذا وحش) وشوف تأثير الهجوم — من غير ماتش</small></button>' +
     '<p class="tiny">فلووب = تضغط المخلوق وتدفع نقاط عشان يستخدم قدرته بدل الهجوم. الطائر يهجم على أي لين. التعاويذ اللي ليها هدف بتختار المخلوق بنفسك.</p></div>';
   const btns = $('modal').querySelectorAll('.deckbtn');
   for(let i=0;i<btns.length;i++) btns[i].onclick = function(){ if(btns[i].dataset.deck) startGame(btns[i].dataset.deck); };
   const rb = $('btnResume');
   if(rb) rb.onclick = function(){ sfx('click'); resumeGame(sv.o); };
+  const ab = $('btnArena');
+  if(ab) ab.onclick = function(){ sfx('click'); arOpen(); };
 }
 
 function startGame(deckKey){
@@ -2789,6 +2829,153 @@ function playCine(id, name){
   setTimeout(done, 6000);
   sfx('legendary');
 }
+/* =========================================================
+   ساحة التجارب — حط وحش قصاد وحش وشوف تأثير الهجوم
+   ========================================================= */
+const AR_LANDS = ['desert','forest','mountain','sea'];
+const AR = { a:[null,null,null,null], p:[null,null,null,null], land:['desert','forest','mountain','sea'], built:[0,0,0,0], sel:null, filter:'all' };
+
+function arAtk(c, li, foe){
+  if(!c) return 0;
+  const cd = C[c.id];
+  let v = cd.atk;
+  if(AR.built[li] && cd.land === AR.land[li] && foe && C[foe.id].land !== cd.land) v += 3;
+  return v;
+}
+function arHp(c){ return c ? C[c.id].hp : 0; }
+
+function arOpen(){
+  AR.a = [null,null,null,null]; AR.p = [null,null,null,null]; AR.built = [0,0,0,0]; AR.sel = null;
+  const m = $('modal');
+  m.style.display = 'flex';
+  m.innerHTML = '<div class="arbox"><div class="arhead">' +
+      '<h2>ساحة التجارب</h2>' +
+      '<p class="sub">دوس على كارت تحت وبعدين دوس على لين تحطه فيه. دوس على الوحش اللي على الطاولة تشيله. دوس على أرض اللين تغيّرها (الأرض المتغيّرة بتحط +3 للمخلوق اللي أرضه هي أرض اللين).</p>' +
+      '<div class="archips">' +
+        '<button class="archip on" data-f="all">كل الكروت</button>' +
+        '<button class="archip" data-f="creature">مخلوقات</button>' +
+        '<button class="archip" data-f="spell">تعاويذ</button>' +
+        '<button class="archip" data-f="building">مباني</button>' +
+        '<button class="archip" data-f="legendary">أسطوري</button>' +
+        '<button class="archip" id="arClear">امسح الكل</button>' +
+        '<button class="archip" id="arClose">اقفل</button>' +
+      '</div></div>' +
+      '<div class="arboard" id="arBoard"></div>' +
+      '<div class="arpick" id="arPick"></div></div>';
+  m.querySelectorAll('.archip[data-f]').forEach(function(b){
+    b.onclick = function(){
+      AR.filter = b.dataset.f;
+      m.querySelectorAll('.archip[data-f]').forEach(function(x){ x.classList.remove('on'); });
+      b.classList.add('on'); arRender();
+    };
+  });
+  $('arClear').onclick = function(){ AR.a=[null,null,null,null]; AR.p=[null,null,null,null]; AR.built=[0,0,0,0]; arRender(); };
+  $('arClose').onclick = function(){ m.style.display = 'none'; showMenu(); };
+  arRender();
+}
+
+function arSlotCard(c, li, side){
+  const wrap = document.createElement('div');
+  wrap.className = 'arslot';
+  const lane = document.createElement('button');
+  lane.className = 'arland' + (AR.built[li] ? ' conv' : '');
+  lane.textContent = (LAND[AR.land[li]] ? LAND[AR.land[li]].icon + ' ' + LAND[AR.land[li]].ar : AR.land[li]) + (AR.built[li] ? ' ⚡' : '');
+  lane.onclick = function(){
+    const i = AR_LANDS.indexOf(AR.land[li]);
+    const next = AR_LANDS[(i + 1) % AR_LANDS.length];
+    if(AR.built[li] && next === 'desert' && AR.land[li] !== 'desert'){ AR.built[li] = 1; }
+    AR.land[li] = next;
+    AR.built[li] = 1;
+    arRender();
+  };
+  wrap.appendChild(lane);
+  if(c){
+    const el = document.createElement('div');
+    el.className = 'arcard';
+    const built = cardHtml(c, {});
+    const inner = document.createElement('div');
+    inner.className = built.cls;
+    inner.innerHTML = built.html;
+    el.appendChild(inner);
+    const badge = document.createElement('div');
+    badge.className = 'arstats';
+    const foe = side === 'a' ? AR.p[li] : AR.a[li];
+    const a = arAtk(c, li, foe), hp = arHp(c);
+    badge.innerHTML = 'هجوم <b>' + a + '</b>' + (AR.built[li] && C[c.id].land === AR.land[li] ? ' <i>(+' + (a - C[c.id].atk) + ')</i>' : '') + ' · صحة <b>' + hp + '</b>';
+    el.appendChild(badge);
+    el.onclick = function(ev){ ev.stopPropagation(); if(side === 'a') AR.a[li] = null; else AR.p[li] = null; arRender(); };
+    wrap.appendChild(el);
+  } else {
+    const ph = document.createElement('div');
+    ph.className = 'arempty';
+    ph.textContent = 'فاضي';
+    ph.onclick = function(){ if(AR.sel){ if(side === 'a') AR.a[li] = AR.sel; else AR.p[li] = AR.sel; AR.sel = null; arRender(); } };
+    wrap.appendChild(ph);
+  }
+  return wrap;
+}
+
+function arRender(){
+  const b = $('arBoard');
+  if(!b) return;
+  b.innerHTML = '';
+  const mkRow = function(side, label){
+    const row = document.createElement('div');
+    row.className = 'arow ' + side;
+    const lb = document.createElement('div');
+    lb.className = 'arlabel';
+    lb.textContent = label;
+    row.appendChild(lb);
+    for(let i=0;i<4;i++){
+      const c = side === 'a' ? AR.a[i] : AR.p[i];
+      row.appendChild(arSlotCard(c, i, side));
+    }
+    b.appendChild(row);
+  };
+  mkRow('a', 'الخصم');
+  mkRow('p', 'إنت');
+  // نتيجة الضرب لكل لين
+  const res = document.createElement('div');
+  res.className = 'arres';
+  let html = '';
+  for(let i=0;i<4;i++){
+    const pc = AR.p[i], ac = AR.a[i];
+    if(!pc && !ac) continue;
+    let line = 'لين ' + (i + 1) + ': ';
+    if(pc && ac){
+      const pa = arAtk(pc, i, ac), aa = arAtk(ac, i, pc);
+      const pd = aa <= 0 ? 0 : (pa > aa ? 0 : aa);
+      const ad = pa > aa ? 0 : pa;
+      line += C[pc.id].name + ' (' + pa + ') ضد ' + C[ac.id].name + ' (' + aa + ') → ' +
+        'وحشك ياخد <b>' + pd + '</b>، وحش الخصم ياخد <b>' + ad + '</b>' +
+        (pa > aa ? ' <i>(مفيش ضرر راجع)</i>' : '');
+    } else if(pc) line += C[pc.id].name + ' (' + arAtk(pc, i, null) + ') — قصاده فاضي، الضرر على البطل.';
+    else line += C[ac.id].name + ' (' + arAtk(ac, i, null) + ') — قصادك فاضي.';
+    html += '<div>' + line + '</div>';
+  }
+  res.innerHTML = html || '<div class="dim">حط مخلوقات على الطاولة عشان تشوف نتيجة الضرب.</div>';
+  b.appendChild(res);
+  // الكروت
+  const pick = $('arPick');
+  pick.innerHTML = '';
+  Object.keys(C).forEach(function(id){
+    const cd = C[id];
+    if(AR.filter === 'creature' && cd.type !== 'creature') return;
+    if(AR.filter === 'spell' && cd.type !== 'spell') return;
+    if(AR.filter === 'building' && cd.type !== 'building') return;
+    if(AR.filter === 'legendary' && !cd.legendary) return;
+    if(cd.token) return;
+    const cell = document.createElement('div');
+    cell.className = 'arpcell' + (AR.sel && AR.sel.id === id ? ' on' : '');
+    const built = cardHtml({ id:id, uid:-1, dmg:0, atkBuff:0, defBuff:0, tapped:false, frozen:false }, {});
+    const el = document.createElement('div');
+    el.className = built.cls;
+    el.innerHTML = built.html;
+    cell.appendChild(el);
+    cell.onclick = function(){ AR.sel = mkCard(id); arRender(); };
+    pick.appendChild(cell);
+  });
+}
 </script>
 </body>
-    </html>
+  </html>

@@ -102,7 +102,8 @@ button{font-family:inherit}
 .buildtag{position:absolute;bottom:3px;left:4px;right:4px;z-index:4;font-size:8.5px;text-align:center;color:#ffe9bd;
   background:linear-gradient(180deg,rgba(60,44,14,.95),rgba(24,17,5,.95));border:1px solid #7d6127;border-radius:7px;
   padding:1px 3px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;box-shadow:0 1px 4px rgba(0,0,0,.6)}
-.buildtag b{font-size:9px}
+.buildtag b{font-size:9px;display:inline-block;vertical-align:middle}
+.buildtag b img{width:14px;height:11px;object-fit:cover;border-radius:3px;display:inline-block;vertical-align:-1px}
 .chips{position:absolute;bottom:5px;left:5px;right:5px;z-index:9;display:flex;gap:4px;justify-content:center;flex-wrap:wrap}
 .chip{border:1px solid #6b5527;background:linear-gradient(180deg,#3d3118,#241d0f);color:#ffe6b0;border-radius:8px;
   padding:4px 7px;font-size:10.5px;font-weight:700;cursor:pointer;box-shadow:0 2px 6px rgba(0,0,0,.55)}
@@ -610,6 +611,10 @@ button{font-family:inherit}
 .holo .hfigimg{width:124%;height:auto;max-width:none;display:block;margin:0 auto;
   filter:drop-shadow(0 0 10px rgba(120,255,255,.7)) brightness(1.12) saturate(1.05)}
 .holo .hreflect img{width:124%;height:auto;max-width:none;display:block;margin:0 auto}
+.holo .hfigart{width:112%;aspect-ratio:4/3;object-fit:cover;display:block;margin:0 auto;border-radius:10px;
+  filter:drop-shadow(0 0 12px rgba(120,255,255,.75)) saturate(1.08) brightness(1.06)}
+.holo .hreflect .hfigart,.holo .ghost .hfigart{opacity:.55}
+.holo-leg .hfigart{filter:drop-shadow(0 0 18px rgba(255,205,90,.9)) saturate(1.15) brightness(1.1)}
 .holo.persist{opacity:1}
 .holo.persist .hfig{filter:drop-shadow(0 0 8px var(--h1)) drop-shadow(0 0 20px var(--h2))}
 .holo.persist .hbeam.b1{opacity:.6}

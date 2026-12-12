@@ -298,6 +298,100 @@ button{font-family:inherit}
   .card .txt{display:none}
   .card .en{display:none}
 }
+/* ---------- الهولوجرام ---------- */
+.card .holo{position:absolute;left:50%;top:2%;width:90%;height:60%;transform:translateX(-50%);
+  pointer-events:none;z-index:7;transform-style:preserve-3d;overflow:visible}
+.holo .hbeam{position:absolute;left:50%;bottom:-2%;width:88%;height:80%;transform:translateX(-50%);
+  clip-path:polygon(50% 100%, 3% 0, 97% 0);
+  background:linear-gradient(180deg, rgba(130,235,255,.04) 0%, rgba(130,235,255,.30) 100%);
+  filter:blur(1.5px);animation:beamPulse 2.6s ease-in-out infinite}
+.holo .hcol{position:absolute;left:50%;bottom:0%;width:30%;height:72%;transform:translateX(-50%);
+  border-radius:50% 50% 12% 12%;filter:blur(5px);
+  background:linear-gradient(180deg, rgba(150,240,255,0) 0%, rgba(150,240,255,.18) 45%, rgba(160,245,255,.55) 100%);
+  animation:colPulse 2.4s ease-in-out infinite}
+.holo .hbase{position:absolute;left:50%;bottom:-8%;width:72%;height:16%;transform:translateX(-50%);
+  border-radius:50%;background:radial-gradient(ellipse at 50% 50%, rgba(150,240,255,.55), rgba(120,220,255,0) 70%);
+  filter:blur(3px);animation:colPulse 2.4s ease-in-out infinite}
+@keyframes colPulse{0%,100%{opacity:.55}50%{opacity:1}}
+.holo .hring{position:absolute;left:50%;bottom:-5%;width:76%;height:20%;transform:translateX(-50%) rotateX(74deg);
+  border-radius:50%;border:1.5px solid rgba(150,240,255,.85);
+  box-shadow:0 0 14px rgba(120,220,255,.85), inset 0 0 10px rgba(120,220,255,.55);
+  animation:ringSpin 3.6s linear infinite}
+.holo .hfig{position:absolute;left:50%;bottom:4%;transform:translateX(-50%);font-size:40px;line-height:1;
+  filter:drop-shadow(0 0 10px rgba(150,235,255,.95)) drop-shadow(0 0 22px rgba(90,200,255,.55));
+  animation:holoBob 3.2s ease-in-out infinite, holoFlicker 4.5s ease-in-out infinite}
+.holo .hscan{position:absolute;inset:-4% -4% 2% -4%;border-radius:8px;mix-blend-mode:screen;opacity:.5;
+  background:repeating-linear-gradient(180deg, rgba(150,240,255,.18) 0 2px, transparent 2px 5px);
+  animation:scanMove 3.4s linear infinite}
+.holo .hspark{position:absolute;inset:0}
+.holo .hspark i{position:absolute;bottom:0;width:3px;height:3px;border-radius:50%;background:#c9f6ff;
+  box-shadow:0 0 8px #7fe4ff;opacity:0;animation:sparkUp 3s linear infinite}
+.holo .hspark i:nth-child(1){left:18%;animation-delay:.1s}
+.holo .hspark i:nth-child(2){left:40%;animation-delay:.9s}
+.holo .hspark i:nth-child(3){left:62%;animation-delay:1.6s}
+.holo .hspark i:nth-child(4){left:84%;animation-delay:2.2s}
+@keyframes beamPulse{0%,100%{opacity:.55}50%{opacity:.95}}
+@keyframes ringSpin{0%{transform:translateX(-50%) rotateX(74deg) rotate(0)}100%{transform:translateX(-50%) rotateX(74deg) rotate(360deg)}}
+@keyframes holoBob{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(-7px)}}
+@keyframes holoFlicker{0%,100%{opacity:1}47%{opacity:1}48%{opacity:.55}49%{opacity:1}72%{opacity:.8}73%{opacity:1}}
+@keyframes scanMove{0%{background-position:0 0}100%{background-position:0 40px}}
+@keyframes sparkUp{0%{opacity:0;transform:translateY(0) scale(.6)}20%{opacity:1}100%{opacity:0;transform:translateY(-42px) scale(1.1)}}
+
+.holo.rise .hfig{animation:riseFig 1.75s cubic-bezier(.2,.8,.3,1) forwards}
+.holo.rise .hbeam{animation:beamOpen 1.75s ease-out forwards}
+.holo.rise .hring{animation:ringOpen 1.75s ease-out forwards}
+.holo.rise .hscan{animation:scanMove 3.4s linear infinite, fadeOut 1.75s forwards}
+@keyframes riseFig{0%{opacity:0;transform:translateX(-50%) scale(.25) translateY(26px)}
+  22%{opacity:1;transform:translateX(-50%) scale(1.12) translateY(-6px)}
+  60%{opacity:1;transform:translateX(-50%) scale(1) translateY(-2px)}
+  100%{opacity:0;transform:translateX(-50%) scale(.9) translateY(-14px)}}
+@keyframes beamOpen{0%{opacity:0;transform:translateX(-50%) scaleY(.2)}30%{opacity:1;transform:translateX(-50%) scaleY(1)}
+  75%{opacity:.8}100%{opacity:0;transform:translateX(-50%) scaleY(1)}}
+@keyframes ringOpen{0%{opacity:0;transform:translateX(-50%) rotateX(74deg) scale(.4)}
+  30%{opacity:1;transform:translateX(-50%) rotateX(74deg) scale(1)}100%{opacity:0;transform:translateX(-50%) rotateX(74deg) scale(1.2)}}
+@keyframes fadeOut{0%,60%{opacity:.5}100%{opacity:0}}
+
+.holo-leg .hcol{background:linear-gradient(180deg, rgba(255,225,140,0) 0%, rgba(255,215,120,.22) 45%, rgba(255,235,170,.65) 100%)}
+.holo-leg .hbase{background:radial-gradient(ellipse at 50% 50%, rgba(255,220,130,.6), rgba(255,190,70,0) 70%)}
+.holo-leg .hbeam{background:linear-gradient(180deg, rgba(255,220,120,.05) 0%, rgba(255,200,80,.40) 100%)}
+.holo-leg .hring{border-color:rgba(255,225,140,.95);box-shadow:0 0 18px rgba(255,200,80,.95), inset 0 0 12px rgba(255,210,90,.65)}
+.holo-leg .hfig{font-size:47px;
+  filter:drop-shadow(0 0 12px rgba(255,232,150,1)) drop-shadow(0 0 26px rgba(255,180,40,.75))}
+.holo-leg .hscan{background:repeating-linear-gradient(180deg, rgba(255,232,150,.17) 0 2px, transparent 2px 5px)}
+.holo-leg.rise .hfig{animation:riseFigLeg 2.6s cubic-bezier(.2,.8,.3,1) forwards}
+.holo-leg.rise .hbeam{animation:beamOpen 2.6s ease-out forwards}
+.holo-leg.rise .hring{animation:ringOpen 2.6s ease-out forwards}
+.holo-leg.rise .hscan{animation:scanMove 3.4s linear infinite, fadeOut 2.6s forwards}
+@keyframes riseFigLeg{0%{opacity:0;transform:translateX(-50%) scale(.15) translateY(30px)}
+  18%{opacity:1;transform:translateX(-50%) scale(1.25) translateY(-10px)}
+  28%{transform:translateX(-50%) scale(1.05) translateY(-4px)}
+  80%{opacity:1;transform:translateX(-50%) scale(1.1) translateY(-8px)}
+  100%{opacity:0;transform:translateX(-50%) scale(1.15) translateY(-18px)}}
+
+.card.legendary{border-color:#ffd98a;
+  background:linear-gradient(180deg,#3b2c12,#241a08 55%,#120c04);
+  box-shadow:0 0 0 1px rgba(255,217,138,.55), 0 0 20px rgba(255,190,70,.35), 0 5px 16px rgba(0,0,0,.62)}
+.card.legendary .art{background:radial-gradient(circle at 50% 34%, rgba(255,225,140,.38), rgba(0,0,0,.55) 78%)}
+.card.legendary .glow{background:linear-gradient(115deg, transparent 30%, rgba(255,235,170,.30) 46%, transparent 62%);
+  background-size:250% 250%;animation:shine 3.4s linear infinite}
+.card.legendary .nm{color:#ffe9a8;text-shadow:0 0 10px rgba(255,190,70,.6), 0 1px 2px #000}
+@keyframes shine{0%{background-position:120% 0}100%{background-position:-20% 0}}
+
+.legflash{position:fixed;inset:0;z-index:95;pointer-events:none;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;animation:legFade 2.3s forwards}
+.legflash .lburst{position:absolute;width:130vmax;height:130vmax;border-radius:50%;
+  background:radial-gradient(circle, rgba(255,220,120,.38) 0%, rgba(255,180,40,.14) 35%, transparent 66%);
+  animation:legBurst 2.3s ease-out forwards}
+.legflash .lname{position:relative;font-size:34px;font-weight:900;color:#fff6d8;letter-spacing:1px;
+  text-shadow:0 0 26px rgba(255,190,60,.95), 0 4px 14px #000}
+.legflash .lsub{position:relative;font-size:13px;color:#ffd98a;letter-spacing:2px;margin-top:5px;text-shadow:0 2px 8px #000}
+@keyframes legFade{0%{opacity:0}12%{opacity:1}74%{opacity:1}100%{opacity:0}}
+@keyframes legBurst{0%{transform:scale(.2);opacity:0}18%{opacity:1}100%{transform:scale(1.15);opacity:0}}
+@media (max-width:860px){
+  .holo .hfig{font-size:30px}
+  .holo-leg .hfig{font-size:34px}
+  .legflash .lname{font-size:24px}
+}
 </style>
 </head>
 <body>
@@ -421,6 +515,17 @@ def({ id:'serpent', name:'أفعى الأعماق', en:'Abyss Serpent', type:'cr
   kw:['venom','growth'], text:'سام ونمو: +1 هجوم كل دور، وكل ضربة بتقلل هجوم الخصم.' });
 def({ id:'sapling', name:'شتلة ماشية', en:'Walking Sapling', type:'creature', cost:1, atk:1, hp:1, land:'forest', icon:'🌱',
   token:true, text:'بتطلع بس من نداء الغابة.' });
+
+/* ================= الأسطورية ================= */
+def({ id:'pharaoh', name:'فرعون الرمال', en:'Sand Pharaoh', type:'creature', cost:8, atk:7, hp:7, land:'desert', icon:'🏺',
+  legendary:true, onPlay:{ kind:'damageAllEnemy', n:2 }, floop:{ cost:2, kind:'buffSelf', atk:2, def:2 },
+  text:'أسطوري. لما ينزل: 2 ضرر لكل مخلوقات الخصم. فلووب (2): +2/+2 لنفسه.' });
+def({ id:'treeOfLife', name:'شجرة الحياة', en:'Tree of Life', type:'creature', cost:7, atk:5, hp:9, land:'forest', icon:'🌳',
+  legendary:true, armor:1, onPlay:{ kind:'healHero', n:5 }, floop:{ cost:2, kind:'healHero', n:3 },
+  text:'أسطوري. درع 1. لما تنزل: اشفي بطلك 5. فلووب (2): اشفي 3.' });
+def({ id:'dragon', name:'تنين القمم', en:'Peak Dragon', type:'creature', cost:8, atk:7, hp:7, land:'mountain', icon:'🐉',
+  legendary:true, kw:['flying','haste'], onPlay:{ kind:'damageStrongest', n:3 },
+  text:'أسطوري. طائر وسرعة. لما ينزل: 3 ضرر لأقوى مخلوق عند الخصم.' });
 /* ================= حرس الجبال ================= */
 def({ id:'ram', name:'كبش الجبل', en:'Mountain Ram', type:'creature', cost:2, atk:2, hp:2, land:'mountain', icon:'🐏',
   kw:['haste'], text:'سرعة: يهجم أول دور ينزل فيه.' });
@@ -518,20 +623,20 @@ const DECKS = {
   sand: { key:'sand', name:'كتيبة الرمال', en:'Sand Legion', desc:'صحراء وجبل: سرعة، سمّ، وحرق مباشر.',
     lanes:['desert','desert','mountain','field'],
     cards:['scorpion','scorpion','scorpion','raider','raider','guard','guard','falcon','falcon','falcon',
-      'slinger','slinger','giant','giant','giant','wyrm','sage','djinn','reaper','idol','spear','spear',
-      'trader','scarab','vulture','sphinx','nomad','ember','sandstorm','sandstorm','stoneRain','oasisSpring',
+      'slinger','slinger','giant','giant','giant','wyrm','sage','djinn','reaper','idol','spear',
+      'trader','scarab','vulture','sphinx','nomad','ember','pharaoh','sandstorm','sandstorm','stoneRain','oasisSpring',
       'oasisSpring','creepingSands','desertBolt','quicksand','sandCamp','watchtower','palmGrove','forge'] },
   grove: { key:'grove', name:'عهد الغابة', en:'Grove Pact', desc:'غابة وبحر: مخلوقات ضخمة، نمو، وسحب كروت.',
     lanes:['forest','forest','sea','field'],
-    cards:['wolf','wolf','wolf','crow','crow','crow','crow','viper','viper','croc','croc','treant','treant',
+    cards:['wolf','wolf','wolf','crow','crow','crow','treeOfLife','viper','viper','croc','croc','treant','treant',
       'spider','spider','witch','leviathan','monarch','vine','vine','frog','frog','bear','owl','kelp',
       'dryad','crab','crab','serpent','renewal','renewal','naturesWrath','barkShield','seaBreath','groveCall',
       'bloom','groveTemple','riverMouth','thornHedge','moonwell'] },
   peaks: { key:'peaks', name:'حرس الجبال', en:'Peak Wardens', desc:'جبل وبحر: دروع، طيران، وتجميد.',
     lanes:['mountain','mountain','sea','field'],
     cards:['ram','ram','ram','eagle','eagle','eagle','sentinel','sentinel','sentinel','golem','golem',
-      'golem','tide','tide','tide','kraken','avalanche','rune','wind','wind','wind','pearl','pearl',
-      'captain','captain','bull','bull','frostbolt','frostbolt','rockslide','rockslide','tideCall','ironWill',
+      'golem','tide','tide','tide','kraken','avalanche','rune','wind','wind','wind','pearl',
+      'captain','captain','bull','bull','dragon','frostbolt','frostbolt','rockslide','rockslide','tideCall','ironWill',
       'ironWill','whirlwind','deepFreeze','fortress','lighthouse','quarry','dock'] }
 };
 
@@ -754,6 +859,29 @@ function playableLanes(st, side, handIdx){
   return out;
 }
 
+function applyOnPlay(st, side, li, e){
+  const foeSide = other(side);
+  if(e.kind === 'damageAllEnemy'){
+    for(let i=0;i<LANES;i++) damageCreature(st, foeSide, i, e.n, {});
+  } else if(e.kind === 'damageStrongest'){
+    let best = -1, bestAtk = -1;
+    for(let i=0;i<LANES;i++){
+      if(!st.sides[foeSide].lanes[i].creature) continue;
+      const a = atkOf(st, foeSide, i) * 100 + maxHpOf(st, foeSide, i);
+      if(a > bestAtk){ bestAtk = a; best = i; }
+    }
+    if(best >= 0) damageCreature(st, foeSide, best, e.n, {});
+  } else if(e.kind === 'healHero'){
+    healHero(st, side, e.n);
+  } else if(e.kind === 'buffSelf'){
+    const c = st.sides[side].lanes[li].creature;
+    if(c){ c.atkBuff += (e.atk||0); c.defBuff += (e.def||0); }
+  } else if(e.kind === 'draw'){
+    drawCards(st, side, e.n);
+  }
+  checkWin(st);
+}
+
 function playCard(st, side, handIdx, li){
   if(st.over) return false;
   if(!canPlay(st, side, handIdx, li)) return false;
@@ -766,8 +894,9 @@ function playCard(st, side, handIdx, li){
     card.dmg = 0; card.atkBuff = 0; card.defBuff = 0; card.tapped = false; card.frozen = false; card.noAttack = false;
     card.playedTurn = st.turn;
     s.lanes[li].creature = card;
-    st.events.push({ t:'summon', side:side, li:li, uid:card.uid });
-    log(st, sideName(side) + ' نزّل ' + cd.name + '.');
+    st.events.push({ t:'summon', side:side, li:li, uid:card.uid, legendary:!!cd.legendary });
+    log(st, sideName(side) + ' نزّل ' + cd.name + (cd.legendary ? ' — أسطوري!' : '') + '.');
+    if(cd.onPlay) applyOnPlay(st, side, li, cd.onPlay);
   } else if(cd.type === 'building'){
     s.lanes[li].building = { id:card.id };
     s.lanes[li].land = cd.land;
@@ -1097,6 +1226,8 @@ function playScore(st, side, handIdx, li){
     if(cd.kw && cd.kw.indexOf('growth') >= 0) s += 1;
     if(cd.floop) s += 0.7;
     if(cd.onDeath) s += 0.4;
+    if(cd.onPlay) s += 2.2;
+    if(cd.legendary) s += 1.2;
   } else if(cd.type === 'building'){
     const lane = me.lanes[li];
     const b = cd.buff || {};
@@ -1334,6 +1465,9 @@ function sfx(name){
     case 'freeze': blip(1500, 0.16, 'triangle', 0.07, 900); blip(2100, 0.12, 'sine', 0.05, 0, 0.06); break;
     case 'grow': blip(420, 0.12, 'triangle', 0.07, 620); break;
     case 'turn': blip(520, 0.09, 'sine', 0.07); blip(680, 0.10, 'sine', 0.06, 0, 0.09); break;
+    case 'holo': blip(880, 0.22, 'sine', 0.06, 1320); blip(1320, 0.18, 'triangle', 0.04, 0, 0.06); break;
+    case 'legendary': blip(110, 0.5, 'sawtooth', 0.10, 220); blip(330, 0.5, 'triangle', 0.09, 660, 0.05);
+      blip(660, 0.45, 'sine', 0.08, 990, 0.12); blip(990, 0.6, 'sine', 0.07, 1320, 0.2); noiseBurst(0.5, 0.06, 3000); break;
     case 'win': [523,659,784,1047].forEach(function(f,i){ blip(f, 0.22, 'triangle', 0.11, 0, i*0.13); }); break;
     case 'lose': [392,330,262,196].forEach(function(f,i){ blip(f, 0.26, 'sine', 0.10, 0, i*0.15); }); break;
   }
@@ -1475,7 +1609,8 @@ function cardHtml(card, o){
     (o.board && card.tapped ? ' tapped' : '') +
     (o.board && o.side === 'p' && st.active === 'p' && !st.over && canAttack(st, 'p', o.li) ? ' ready' : '') +
     (card.frozen ? ' frozen' : '') +
-    (o.board && (card.atkBuff > 0 || card.defBuff > 0) ? ' buffed' : '');
+    (o.board && (card.atkBuff > 0 || card.defBuff > 0) ? ' buffed' : '') +
+    (cd.legendary ? ' legendary' : '');
   let inner = '<div class="glow"></div><div class="cost">' + cd.cost + '</div>' + kwBadge(cd) +
     '<div class="art"><span>' + (cd.icon || '✦') + '</span></div>' +
     '<div class="nm">' + cd.name + '</div>' +
@@ -1495,6 +1630,25 @@ function cardEl(card, o){
   el.addEventListener('mouseenter', function(){ showPreview(card, o); });
   el.addEventListener('mouseleave', hidePreview);
   return el;
+}
+
+function holoEl(card, mode){
+  const cd = C[card.id];
+  const h = document.createElement('div');
+  h.className = 'holo ' + (cd.legendary ? 'holo-leg' : 'holo-' + (cd.land || 'field')) + (mode === 'persist' ? ' persist' : ' rise');
+  h.innerHTML = '<div class="hbeam"></div><div class="hcol"></div><div class="hbase"></div>' +
+    '<div class="hring"></div><div class="hfig">' + (cd.icon || '✦') + '</div>' +
+    '<div class="hscan"></div><div class="hspark"><i></i><i></i><i></i><i></i></div>';
+  return h;
+}
+
+function legendaryFlash(card){
+  const cd = C[card.id];
+  const f = document.createElement('div');
+  f.className = 'legflash';
+  f.innerHTML = '<div class="lburst"></div><div class="lname">' + cd.name + '</div><div class="lsub">' + (cd.en || '') + ' · أسطوري</div>';
+  document.body.appendChild(f);
+  setTimeout(function(){ f.remove(); }, 2300);
 }
 
 function showPreview(card, o){
@@ -1545,7 +1699,10 @@ function renderBoard(){
     const slotA = document.createElement('div');
     slotA.className = 'slot' + (al.building ? ' hasbuild' : '') + highlightFor('a', i);
     slotA.dataset.side = 'a'; slotA.dataset.li = i;
-    if(al.creature) slotA.appendChild(cardEl(al.creature, { board:true, side:'a', li:i }));
+    if(al.creature){
+      slotA.appendChild(cardEl(al.creature, { board:true, side:'a', li:i }));
+      if(C[al.creature.id].legendary) slotA.appendChild(holoEl(al.creature, 'persist'));
+    }
     else slotA.innerHTML = '<div class="empty">فاضي</div>';
     if(al.building){
       const t = document.createElement('div');
@@ -1563,7 +1720,10 @@ function renderBoard(){
     const slotP = document.createElement('div');
     slotP.className = 'slot' + (pl.building ? ' hasbuild' : '') + highlightFor('p', i);
     slotP.dataset.side = 'p'; slotP.dataset.li = i;
-    if(pl.creature) slotP.appendChild(cardEl(pl.creature, { board:true, side:'p', li:i, sel: selLane === i }));
+    if(pl.creature){
+      slotP.appendChild(cardEl(pl.creature, { board:true, side:'p', li:i, sel: selLane === i }));
+      if(C[pl.creature.id].legendary) slotP.appendChild(holoEl(pl.creature, 'persist'));
+    }
     else slotP.innerHTML = '<div class="empty">' + (mode && mode.kind === 'place' ? 'هنا' : 'فاضي') + '</div>';
     if(pl.building){
       const t = document.createElement('div');
@@ -1686,7 +1846,17 @@ function shake(){
 function animate(events){
   for(let i=0;i<events.length;i++){
     const e = events[i];
-    if(e.t === 'attack'){
+    if(e.t === 'summon'){
+      const card = st.sides[e.side] && st.sides[e.side].lanes[e.li] ? st.sides[e.side].lanes[e.li].creature : null;
+      const host = document.querySelector('.card[data-side="' + e.side + '"][data-li="' + e.li + '"]');
+      if(card && host){
+        const h = holoEl(card, 'rise');
+        host.appendChild(h);
+        setTimeout(function(){ h.remove(); }, C[card.id].legendary ? 2600 : 1800);
+        if(C[card.id].legendary){ legendaryFlash(card); sfx('legendary'); }
+        else sfx('holo');
+      }
+    } else if(e.t === 'attack'){
       const c = document.querySelector('.card[data-side="' + e.side + '"][data-li="' + e.li + '"]');
       if(c){ c.classList.add('attack'); setTimeout(function(){ c.classList.remove('attack'); }, 360); }
     } else if(e.t === 'hit'){

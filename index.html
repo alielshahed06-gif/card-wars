@@ -1051,6 +1051,44 @@ const HERO_IMG = {
 };
 /* سينمائية الأسطوري — على الموقع بتتحمّل كملفات منفصلة (لسه مش مرفوعة) */
 const CINE = {};
+/* تحميل الأصول الكاملة في الخلفية (نسخة الموقع) */
+const ASSET_MAN = {"img": {"parts": ["assets/img.1.b64", "assets/img.2.b64", "assets/img.3.b64"], "order": ["pharaoh", "treeOfLife", "dragon"], "len": {"pharaoh": 129964, "treeOfLife": 191352, "dragon": 139480}, "mime": "image/webp"}, "vid": {"parts": ["assets/vid.1.b64", "assets/vid.2.b64", "assets/vid.3.b64", "assets/vid.4.b64"], "order": ["pharaoh", "treeOfLife", "dragon"], "len": {"pharaoh": 268736, "treeOfLife": 354636, "dragon": 248992}, "mime": "video/mp4"}};
+
+function loadPack(kind, cb){
+  const m = ASSET_MAN[kind];
+  if(!m) { cb && cb(false); return; }
+  let s = '';
+  const finish = function(){
+    let off = 0, got = 0;
+    m.order.forEach(function(k){
+      const len = m.len[k];
+      const b64 = s.slice(off, off + len);
+      off += len;
+      if(b64.length < len) return;
+      const uri = 'data:' + m.mime + ';base64,' + b64;
+      if(kind === 'img') HERO_IMG[k] = uri; else CINE[k] = uri;
+      got++;
+    });
+    cb && cb(got > 0);
+  };
+  const next = function(i){
+    if(i >= m.parts.length){ finish(); return; }
+    fetch(m.parts[i] + '?v=2').then(function(r){
+      if(!r.ok) throw new Error('asset ' + r.status);
+      return r.text();
+    }).then(function(t){ s += t.replace(/\s+/g, ''); next(i + 1); })
+      .catch(function(){ cb && cb(false); });
+  };
+  next(0);
+}
+
+function loadAssets(){
+  if(location.protocol === 'file:') return;
+  loadPack('img', function(ok){
+    if(ok){ try{ render(); }catch(e){} }
+    setTimeout(function(){ loadPack('vid'); }, 600);
+  });
+}
 /* =========================================================
    المحرك — قواعد اللعبة
    ========================================================= */
@@ -1107,7 +1145,18 @@ function atkOf(st, side, li){
   if(!lane.creature) return 0;
   const cd = C[lane.creature.id];
   const b = bdef(st, side, li);
-  return Math.max(0, cd.atk + lane.creature.atkBuff + b.atk);
+  let base = cd.atk + lane.creature.atkBuff + b.atk;
+  // مكافأة الأرض المحوّلة: مخلوق في أرض اتحوّلت بمبنى، وأرضه هي أرض اللين الجديدة
+  if(lane.building && cd.land === lane.land){
+    const fs = other(side);
+    const fl = st.sides[fs].lanes[li];
+    if(fl.creature){
+      const fcd = C[fl.creature.id];
+      const fb = bdef(st, fs, li);
+      base += Math.max(0, fcd.atk + fl.creature.atkBuff + fb.atk);
+    }
+  }
+  return Math.max(0, base);
 }
 function maxHpOf(st, side, li){
   const lane = st.sides[side].lanes[li];
@@ -2691,6 +2740,9 @@ $('btnMute').onclick = function(){ toggleMute(); };
 updateMuteBtn();
 showMenu();
 
+/* تحميل الأصول الكاملة في الخلفية بعد ما اللعبة تظهر */
+setTimeout(function(){ try{ if(typeof loadAssets === 'function') loadAssets(); }catch(e){} }, 1500);
+
 /* =========================================================
    السينمائية — فيديو بيشتغل مرة واحدة لما الأسطوري ينزل
    ========================================================= */
@@ -2739,4 +2791,4 @@ function playCine(id, name){
 }
 </script>
 </body>
-  </html>
+    </html>

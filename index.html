@@ -864,10 +864,18 @@ function other(s){ return s==='p' ? 'a' : 'p'; }
 function sideName(s){ return s==='p' ? 'إنت' : 'الخصم'; }
 function log(st, msg){ st.log.push(msg); if(st.log.length>200) st.log.shift(); }
 
-function newSide(deckKey, r){
+function newSide(deckKey, r, noLegend){
   const d = DECKS[deckKey];
   const lanes = shuffle(d.lanes.slice(), r).map(function(l){ return { land:l, creature:null, building:null }; });
-  const deck = shuffle(d.cards.map(function(id){ return mkCard(id); }), r);
+  let ids = d.cards.slice();
+  if(noLegend){
+    const pool = ids.filter(function(id){ return !C[id].legendary; });
+    ids = ids.map(function(id){
+      if(!C[id].legendary) return id;
+      return pool[Math.floor(r() * pool.length)] || pool[0];
+    });
+  }
+  const deck = shuffle(ids.map(function(id){ return mkCard(id); }), r);
   const hand = [];
   for(let i=0;i<4 && deck.length;i++) hand.push(deck.pop());
   return { hero:START_HP, ap:0, turns:0, deck:deck, hand:hand, lanes:lanes, deckKey:deckKey };
@@ -882,7 +890,7 @@ function newGame(seed, playerDeck, aiDeck){
     ad = pool[Math.floor(r()*pool.length)] || 'grove';
   }
   const st = { seed:seed, r:r, turn:1, active:'p', winner:null, over:false, log:[], events:[],
-    sides:{ p:newSide(pd, r), a:newSide(ad, r) } };
+    sides:{ p:newSide(pd, r, false), a:newSide(ad, r, true) } };
   st.sides.p.turns = 1;
   st.sides.p.ap = 1;
   log(st, 'بدأت المعركة — 25 صحة لكل بطل. إنت اللي بتبدأ.');
@@ -1265,8 +1273,17 @@ function attack(st, side, li, targetLi){
   } else {
     const defAtk = atkOf(st, foeSide, targetLi);
     const defVenom = hasKw(target, 'venom');
+    const hpBefore = hpOf(st, foeSide, targetLi);
+    const armorDef = C[target.id].armor || 0;
+    const realToDef = Math.max(0, myAtk - armorDef);
+    const over = realToDef > hpBefore ? realToDef - hpBefore : 0;
     log(st, C[c.id].name + ' هجم على ' + C[target.id].name + '.');
     damageCreature(st, foeSide, targetLi, myAtk, { venom:hasKw(c,'venom'), killer:{ side:side, li:li } });
+    if(over > 0){
+      foe.hero = Math.max(0, foe.hero - over);
+      st.events.push({ t:'heroHit', side:foeSide, n:over });
+      log(st, 'الضرر الزايد ' + over + ' عدّى على بطل الخصم.');
+    }
     if(!hasKw(c, 'ranged')) damageCreature(st, side, li, defAtk, { venom:defVenom, killer:{ side:foeSide, li:targetLi } });
     else st.events.push({ t:'ranged', side:side, li:li });
   }
@@ -1819,9 +1836,9 @@ function legCounts(side){
   const s = st.sides[side];
   let tot = 0, left = 0;
   const def = DECKS[s.deckKey] ? DECKS[s.deckKey].cards : [];
-  for(let i=0;i<def.length;i++) if(C[def[i]].legendary) tot++;
+  if(side === 'p') for(let i=0;i<def.length;i++) if(C[def[i]].legendary) tot++;
   for(let i=0;i<s.deck.length;i++) if(C[s.deck[i].id].legendary) left++;
-  return { tot:tot || 3, left:left };
+  return { tot:tot, left:left };
 }
 
 function barHtml(side){
@@ -1843,7 +1860,7 @@ function barHtml(side){
         '<div class="dtxt"><span class="dnum">' + s.deck.length + '</span>' +
         '<span class="dlbl">' + (s.deck.length ? 'كروت فاضلة' : 'المجموعة خلصت') + '</span></div>' +
       '</div>' +
-      '<div class="legpile' + (leg.left ? '' : ' gone') + '" id="lg-' + side + '" title="الأسطوريين اللي لسه في مجموعتك">' +
+      (leg.tot ? '<div class="legpile' + (leg.left ? '' : ' gone') + '" id="lg-' + side + '" title="الأسطوريين اللي لسه في مجموعتك">' +
         '<span class="lgstar">★</span>' +
         '<span class="lgpips">' + (function(){
           let o = '';
@@ -1851,7 +1868,7 @@ function barHtml(side){
           return o;
         })() + '</span>' +
         '<span class="lgnum">' + leg.left + '/' + leg.tot + '</span>' +
-      '</div>' +
+      '</div>' : '') +
       '<div class="handpile" title="كروت في إيدك"><span class="hicon">✋</span><b>' + s.hand.length + '</b></div>' +
     '</div>';
 }
@@ -2340,7 +2357,7 @@ function showMenu(){
     sv.deck + ' قصاد ' + sv.enemy + ' · الدور ' + sv.turn + ' · صحة ' + sv.hero + ' لـ ' + sv.enemyHero + '</small></button>' : '';
   $('modal').innerHTML = '<div class="box wide"><h2>حروب البطاقات</h2>' +
     '<p>4 لينز قصاد بعض. بطلك 25 صحة، ونقاط العمل بتزيد كل دور لحد 10. المخلوق ينزل في أرضه بس (أو في الحقول). ' +
-    'اللين اللي قصاده فاضي؟ الضرر على البطل على طول.</p>' +
+    'اللين اللي قصاده فاضي؟ الضرر على البطل على طول. ولو هجومك أكبر من صحة اللي قصادك، الزيادة بتروح على بطله. الأسطوريين في كتيبتك انت بس.</p>' +
     '<p class="sub">اختار كتيبة — الخصم بياخد واحدة من التانين.</p>' + resume + decks +
     '<p class="tiny">فلووب = تضغط المخلوق وتدفع نقاط عشان يستخدم قدرته بدل الهجوم. الطائر يهجم على أي لين. التعاويذ اللي ليها هدف بتختار المخلوق بنفسك.</p></div>';
   const btns = $('modal').querySelectorAll('.deckbtn');
@@ -2418,4 +2435,4 @@ updateMuteBtn();
 showMenu();
 </script>
 </body>
-  </html>
+                 </html>

@@ -110,6 +110,14 @@ def({ id:'treeOfLife', name:'شجرة الحياة', en:'Tree of Life', type:'cr
 def({ id:'dragon', name:'تنين القمم', en:'Peak Dragon', type:'creature', cost:8, atk:7, hp:7, land:'mountain', icon:'🐉',
   legendary:true, kw:['flying','haste'], onPlay:{ kind:'damageStrongest', n:3 }, floop:{ cost:2, kind:'damageAllEnemy', n:2 },
   text:'أسطوري — بينزل في أي أرض، ويهجم أو يعمل فلوب أول دور. طائر وسرعة. لما ينزل: 3 ضرر لأقوى مخلوق عند الخصم. فلووب: 2 ضرر لكل مخلوقات الخصم.' });
+
+/* ================= الاندماج ================= */
+def({ id:'crownOfThree', name:'تاج الثلاثة', en:'Crown of the Three', type:'creature', cost:0, atk:12, hp:12, land:'field', icon:'👑',
+  legendary:true, fused:true, armor:1, kw:['flying','haste'],
+  onPlay:{ kind:'fuseBurst', n:3, heal:6 },
+  floop:{ cost:2, kind:'fusePulse', n:2, atk:2, def:2 },
+  onDeath:{ kind:'fuseFall', n:3 },
+  text:'اندماج التلاتة. 12/12، درع 1، طائر وسرعة. نزول: 3 ضرر لكل مخلوقات الخصم و+6 صحة. فلووب (2): 2 ضرر للكل و+2/+2. موت: 3 ضرر للكل.' });
 /* ================= حرس الجبال ================= */
 def({ id:'ram', name:'كبش الجبل', en:'Mountain Ram', type:'creature', cost:2, atk:2, hp:2, land:'mountain', icon:'🐏',
   kw:['haste'], text:'سرعة: يهجم أول دور ينزل فيه.' });
@@ -245,7 +253,7 @@ const DECKS = {
   });
 })();
 
-const MAX_AP = 10, START_HP = 25, HAND_LIMIT = 7, LANES = 4;
+const MAX_AP = 30, AP_PIPS = 10, AP_GAIN_MAX = 10, START_HP = 25, HAND_LIMIT = 7, LANES = 4;
 /* =========================================================
    رسوم الكروت — SVG مرسوم في الصفحة (مفيش صور خارجية)
    ========================================================= */
@@ -353,7 +361,7 @@ const CINE = {};
 /* تحميل الأصول الكاملة في الخلفية (نسخة الموقع) */
 const ASSET_MAN = {"img": {"parts": ["assets/img.1.b64", "assets/img.2.b64", "assets/img.3.b64"], "order": ["pharaoh", "treeOfLife", "dragon"], "len": {"pharaoh": 129964, "treeOfLife": 191352, "dragon": 139480}, "mime": "image/webp"}, "vid": {"parts": ["assets/vid.1.b64", "assets/vid.2.b64", "assets/vid.3.b64", "assets/vid.4.b64"], "order": ["pharaoh", "treeOfLife", "dragon"], "len": {"pharaoh": 268736, "treeOfLife": 354636, "dragon": 248992}, "mime": "video/mp4"}};
 
-const ART_MAN = [{"parts": ["assets/b1.1.b64", "assets/b1.2.b64"], "order": ["creepingSands", "djinn", "ember", "falcon", "guard", "oasisSpring", "raider", "sage", "sandCamp", "sandstorm", "scarab", "scorpion", "sphinx", "trader", "vulture", "wyrm", "avalanche", "bull", "eagle", "forge", "fortress", "giant", "golem", "idol", "ironWill", "quarry", "ram", "reaper", "rockslide", "rune", "sentinel", "slinger", "stoneRain", "watchtower", "whirlwind", "wind", "barkShield", "bear", "bloom", "crow", "desertBolt", "dock", "dryad", "groveCall", "groveTemple", "grub", "monarch", "naturesWrath", "nomad", "owl", "palmGrove", "quicksand", "renewal", "sapling", "spear", "spider", "thornHedge", "treant", "treeOfLife", "vine", "witch", "wolf", "captain", "crab", "croc", "deepFreeze", "frog", "frostbolt", "kelp", "kraken", "leviathan", "lighthouse", "moonwell", "pearl", "riverMouth", "seaBreath", "serpent", "tide", "tideCall", "viper", "wave"], "len": {"creepingSands": 22232, "djinn": 21528, "ember": 27212, "falcon": 19000, "guard": 30224, "oasisSpring": 38144, "raider": 22936, "sage": 27520, "sandCamp": 29824, "sandstorm": 22432, "scarab": 31668, "scorpion": 25144, "sphinx": 21464, "trader": 36372, "vulture": 22904, "wyrm": 23828, "avalanche": 36952, "bull": 35968, "eagle": 34988, "forge": 32740, "fortress": 39112, "giant": 40656, "golem": 40228, "idol": 36684, "ironWill": 39920, "quarry": 35824, "ram": 31644, "reaper": 32864, "rockslide": 36496, "rune": 34740, "sentinel": 34792, "slinger": 33256, "stoneRain": 31720, "watchtower": 32984, "whirlwind": 35908, "wind": 36328, "barkShield": 44008, "bear": 28164, "bloom": 37832, "crow": 32104, "desertBolt": 31156, "dock": 39692, "dryad": 41476, "groveCall": 40960, "groveTemple": 44732, "grub": 30716, "monarch": 41152, "naturesWrath": 46072, "nomad": 41184, "owl": 41548, "palmGrove": 48280, "quicksand": 37584, "renewal": 44544, "sapling": 35832, "spear": 44632, "spider": 40788, "thornHedge": 48884, "treant": 43048, "treeOfLife": 44316, "vine": 40616, "witch": 39488, "wolf": 33272, "captain": 32632, "crab": 45508, "croc": 42140, "deepFreeze": 38968, "frog": 41096, "frostbolt": 41400, "kelp": 39844, "kraken": 40304, "leviathan": 37956, "lighthouse": 26776, "moonwell": 35384, "pearl": 36088, "riverMouth": 40404, "seaBreath": 39248, "serpent": 39728, "tide": 39192, "tideCall": 42344, "viper": 37432, "wave": 39064}, "mime": "image/webp"}];
+const ART_MAN = [{"parts": ["assets/b1.1.b64", "assets/b1.2.b64"], "order": ["creepingSands", "djinn", "ember", "falcon", "guard", "oasisSpring", "raider", "sage", "sandCamp", "sandstorm", "scarab", "scorpion", "sphinx", "trader", "vulture", "wyrm", "avalanche", "bull", "eagle", "forge", "fortress", "giant", "golem", "idol", "ironWill", "quarry", "ram", "reaper", "rockslide", "rune", "sentinel", "slinger", "stoneRain", "watchtower", "whirlwind", "wind", "barkShield", "bear", "bloom", "crow", "desertBolt", "dock", "dryad", "groveCall", "groveTemple", "grub", "monarch", "naturesWrath", "nomad", "owl", "palmGrove", "quicksand", "renewal", "sapling", "spear", "spider", "thornHedge", "treant", "treeOfLife", "vine", "witch", "wolf", "captain", "crab", "croc", "deepFreeze", "frog", "frostbolt", "kelp", "kraken", "leviathan", "lighthouse", "moonwell", "pearl", "riverMouth", "seaBreath", "serpent", "tide", "tideCall", "viper", "wave", "crownOfThree"], "len": {"creepingSands": 22232, "djinn": 21528, "ember": 27212, "falcon": 19000, "guard": 30224, "oasisSpring": 38144, "raider": 22936, "sage": 27520, "sandCamp": 29824, "sandstorm": 22432, "scarab": 31668, "scorpion": 25144, "sphinx": 21464, "trader": 36372, "vulture": 22904, "wyrm": 23828, "avalanche": 36952, "bull": 35968, "eagle": 34988, "forge": 32740, "fortress": 39112, "giant": 40656, "golem": 40228, "idol": 36684, "ironWill": 39920, "quarry": 35824, "ram": 31644, "reaper": 32864, "rockslide": 36496, "rune": 34740, "sentinel": 34792, "slinger": 33256, "stoneRain": 31720, "watchtower": 32984, "whirlwind": 35908, "wind": 36328, "barkShield": 44008, "bear": 28164, "bloom": 37832, "crow": 32104, "desertBolt": 31156, "dock": 39692, "dryad": 41476, "groveCall": 40960, "groveTemple": 44732, "grub": 30716, "monarch": 41152, "naturesWrath": 46072, "nomad": 41184, "owl": 41548, "palmGrove": 48280, "quicksand": 37584, "renewal": 44544, "sapling": 35832, "spear": 44632, "spider": 40788, "thornHedge": 48884, "treant": 43048, "treeOfLife": 44316, "vine": 40616, "witch": 39488, "wolf": 33272, "captain": 32632, "crab": 45508, "croc": 42140, "deepFreeze": 38968, "frog": 41096, "frostbolt": 41400, "kelp": 39844, "kraken": 40304, "leviathan": 37956, "lighthouse": 26776, "moonwell": 35384, "pearl": 36088, "riverMouth": 40404, "seaBreath": 39248, "serpent": 39728, "tide": 39192, "tideCall": 42344, "viper": 37432, "wave": 39064, "crownOfThree": 126096}, "mime": "image/webp"}];
 
 function loadPack(kind, cb){
   const m = ASSET_MAN[kind];
@@ -374,7 +382,7 @@ function loadPack(kind, cb){
   };
   const next = function(i){
     if(i >= m.parts.length){ finish(); return; }
-    fetch(m.parts[i] + '?v=d84b7a1c').then(function(r){
+    fetch(m.parts[i] + '?v=0ae029ff').then(function(r){
       if(!r.ok) throw new Error('asset ' + r.status);
       return r.text();
     }).then(function(t){ s += t.replace(/\s+/g, ''); next(i + 1); })
@@ -401,7 +409,7 @@ function loadArtPack(i, cb){
   };
   const next = function(j){
     if(j >= m.parts.length){ finish(); return; }
-    fetch(m.parts[j] + '?v=d84b7a1c').then(function(r){
+    fetch(m.parts[j] + '?v=0ae029ff').then(function(r){
       if(!r.ok) throw new Error('art ' + r.status);
       return r.text();
     }).then(function(t){ s += t.replace(/\s+/g, ''); next(j + 1); })
@@ -452,7 +460,7 @@ function newSide(deckKey, r, noLegend){
   const deck = shuffle(ids.map(function(id){ return mkCard(id); }), r);
   const hand = [];
   for(let i=0;i<4 && deck.length;i++) hand.push(deck.pop());
-  return { hero:START_HP, ap:0, turns:0, deck:deck, hand:hand, lanes:lanes, deckKey:deckKey };
+  return { hero:START_HP, ap:0, turns:0, deck:deck, hand:hand, lanes:lanes, deckKey:deckKey, trap:null };
 }
 
 function newGame(seed, playerDeck, aiDeck){
@@ -538,6 +546,9 @@ function destroy(st, side, li, killer){
     } else if(od.kind === 'draw'){
       drawCards(st, side, od.n);
       odTxt = 'سحب ' + od.n;
+    } else if(od.kind === 'fuseFall'){
+      for(let i=0;i<LANES;i++) damageCreature(st, other(side), i, od.n, {});
+      odTxt = od.n + ' ضرر على مخلوقات الخصم';
     }
     st.events.push({ t:'ondeath', side:side, li:li, kind:od.kind, n:od.n || 0, txt:odTxt });
     log(st, 'آخر نفس ' + cd.name + ': ' + odTxt + '.');
@@ -612,8 +623,8 @@ function startTurn(st, side){
   s.turns++;
   // النقط اللي متصرفتش بتترحّل للدور اللي بعده
   const carry = Math.max(0, s.ap || 0);
-  s.ap = Math.min(MAX_AP, carry + Math.min(MAX_AP, s.turns));
-  if(carry > 0) log(st, sideName(side) + ' رحّل ' + carry + ' نقطة من الدور اللي فات.');
+  s.ap = Math.min(MAX_AP, carry + Math.min(AP_GAIN_MAX, s.turns));
+  if(carry > 0) log(st, sideName(side) + ' رحّل ' + carry + ' نقطة من الدور اللي فات (الحد الأقصى ' + MAX_AP + ').');
   for(let i=0;i<LANES;i++){
     const l = s.lanes[i];
     if(l.creature){
@@ -690,6 +701,10 @@ function applyOnPlay(st, side, li, e){
     if(c){ c.atkBuff += (e.atk||0); c.defBuff += (e.def||0); }
   } else if(e.kind === 'draw'){
     drawCards(st, side, e.n);
+  } else if(e.kind === 'fuseBurst'){
+    for(let i=0;i<LANES;i++) damageCreature(st, foeSide, i, e.n, {});
+    if(e.heal) healHero(st, side, e.heal);
+    log(st, 'موجة الاندماج: ' + e.n + ' ضرر على كل مخلوقات الخصم.');
   }
   checkWin(st);
 }
@@ -793,6 +808,14 @@ function castSpell(st, side, handIdx, target){
   }
   s.ap -= cd.cost;
   s.hand.splice(handIdx, 1);
+  resolveSpellEffect(st, side, card, target);
+  return true;
+}
+
+/* تنفيذ أثر التعويذة — بيتنادى من الكاست العادي ومن فتح الفخ */
+function resolveSpellEffect(st, side, card, target){
+  const cd = C[card.id];
+  const s = st.sides[side];
   const e = cd.effect || {};
   const foeSide = other(side);
   const foe = st.sides[foeSide];
@@ -1011,12 +1034,118 @@ function floop(st, side, li, destLi, target){
     }
   } else if(f.kind === 'draw') drawCards(st, side, f.n);
   else if(f.kind === 'buffSelf'){ c.atkBuff += (f.atk||0); c.defBuff += (f.def||0); st.events.push({ t:'buff', side:side, li:li }); }
+  else if(f.kind === 'fusePulse'){
+    for(let i=0;i<LANES;i++) damageCreature(st, other(side), i, f.n, { killer:{ side:side, li:li } });
+    if(s.lanes[li].creature){ s.lanes[li].creature.atkBuff += (f.atk||0); s.lanes[li].creature.defBuff += (f.def||0); }
+    st.events.push({ t:'buff', side:side, li:li });
+    log(st, 'نبضة الاندماج: ' + f.n + ' ضرر على مخلوقات الخصم و+' + (f.atk||0) + '/+' + (f.def||0) + '.');
+  }
+  checkWin(st);
+  return true;
+}
+
+/* ---------- الاندماج ---------- */
+const FUSE_IDS = ['pharaoh','treeOfLife','dragon'];
+
+function fuseInfo(st, side){
+  const s = st.sides[side];
+  const lis = [];
+  for(let i=0;i<LANES;i++){
+    const c = s.lanes[i].creature;
+    if(c && FUSE_IDS.indexOf(c.id) >= 0) lis.push(i);
+  }
+  const have = {};
+  for(let i=0;i<lis.length;i++) have[s.lanes[lis[i]].creature.id] = 1;
+  let ok = true;
+  for(let i=0;i<FUSE_IDS.length;i++) if(!have[FUSE_IDS[i]]) ok = false;
+  const sorted = lis.slice().sort(function(a,b){ return a-b; });
+  return { ok: ok && !st.over, lanes: lis, sorted: sorted,
+    dest: sorted.length ? sorted[Math.floor(sorted.length/2)] : -1 };
+}
+
+function doFuse(st, side){
+  const info = fuseInfo(st, side);
+  if(!info.ok) return false;
+  const s = st.sides[side];
+  const names = [];
+  for(let i=0;i<info.lanes.length;i++){
+    const li = info.lanes[i];
+    names.push(C[s.lanes[li].creature.id].name);
+    s.lanes[li].creature = null;
+  }
+  st.events.push({ t:'fuse', side:side, lanes:info.lanes.slice(), dest:info.dest });
+  log(st, names.join(' + ') + ' اندمجوا في بعض...');
+  const card = mkCard('crownOfThree');
+  card.playedTurn = st.turn;
+  s.lanes[info.dest].creature = card;
+  st.events.push({ t:'summon', side:side, li:info.dest, uid:card.uid, legendary:true, fused:true });
+  log(st, 'طلع ' + C.crownOfThree.name + ' — أقوى مخلوق في اللعبة!');
+  applyOnPlay(st, side, info.dest, C.crownOfThree.onPlay);
+  checkWin(st);
+  return true;
+}
+
+/* ---------- الفخاخ ---------- */
+function canSetTrap(st, side, handIdx){
+  const s = st.sides[side], card = s.hand[handIdx];
+  if(!card) return 'مفيش كارت.';
+  const cd = C[card.id];
+  if(cd.type !== 'spell') return 'الفخاخ للتعاويذ بس.';
+  if(cd.target === 'friendlyCreature') return 'التعويذة دي بتختار مخلوق من عندك — مش تنفع فخ.';
+  return null;
+}
+
+function setTrap(st, side, handIdx){
+  if(canSetTrap(st, side, handIdx)) return false;
+  const s = st.sides[side];
+  const had = !!s.trap;
+  const card = s.hand.splice(handIdx,1)[0];
+  s.trap = card;
+  st.events.push({ t:'trapSet', side:side });
+  log(st, sideName(side) + ' حطّ فخ مستعد' + (had ? ' (بدل القديم)' : '') + ' — محدش شايفه.');
+  return true;
+}
+
+function trapCanFire(st, side){
+  const s = st.sides[side];
+  if(!s.trap) return null;
+  const cd = C[s.trap.id];
+  if(s.ap < cd.cost) return { ok:false, why:'مش معاك نقاط: الفخ محتاج ' + cd.cost + ' ونقاطك ' + s.ap, cd:cd };
+  return { ok:true, cd:cd };
+}
+
+function springTrap(st, side, atk){
+  const s = st.sides[side];
+  const tr = s.trap;
+  if(!tr) return false;
+  const cd = C[tr.id];
+  if(s.ap < cd.cost) return false;
+  s.ap -= cd.cost;
+  s.trap = null;
+  st.events.push({ t:'trapOpen', side:side, li: atk && atk.li != null ? atk.li : -1, id:tr.id });
+  log(st, 'الفخ اتفتح — ' + cd.name + '!');
+  let target = null;
+  if(cd.target === 'enemyCreature' && atk) target = { side: other(side), li: atk.li };
+  else if(cd.target) target = atk || null;
+  resolveSpellEffect(st, side, tr, target);
+  if(atk) log(st, 'الهجوم اتلغى — المخلوق ما ضربش خلاص.');
   checkWin(st);
   return true;
 }
 
 function applyAction(st, a){
   if(!a || st.over) return false;
+  if(a.type === 'fuse'){
+    if(a.side === 'p' && st.active !== 'p') return false;
+    return doFuse(st, a.side || 'p');
+  }
+  if(a.type === 'setTrap'){
+    if(st.active !== a.side) return false;
+    return setTrap(st, a.side, a.handIdx);
+  }
+  if(a.type === 'springTrap'){
+    return springTrap(st, a.side || 'p', a.atk || null);
+  }
   if(a.type === 'play'){
     const card = st.sides[a.side].hand[a.handIdx];
     if(!card) return false;
@@ -1590,8 +1719,11 @@ function barHtml(side){
   const s = st.sides[side];
   const hpShown = Math.max(0, s.hero);
   const pct = hpShown / START_HP * 100;
+  /* النقط بتتراكم لحد 30 — كل شريحة بتساوي 1 أو 2 أو 3 نقط حسب الطبقة، واللون بيقول الطبقة */
+  const pipVal = s.ap > 20 ? 3 : (s.ap > 10 ? 2 : 1);
+  const filled = s.ap <= 0 ? 0 : Math.ceil(s.ap / pipVal);
   let pips = '';
-  for(let i=0;i<MAX_AP;i++) pips += '<span class="pip' + (i < s.ap ? ' on' : '') + '"></span>';
+  for(let i=0;i<AP_PIPS;i++) pips += '<span class="pip tier' + pipVal + (i < filled ? ' on' : '') + '"></span>';
   const low = s.hero <= 8 ? ' low' : '';
   const leg = legCounts(side);
   return '<div class="who">' + (side === 'p' ? 'إنت' : 'الخصم') +
@@ -1599,7 +1731,8 @@ function barHtml(side){
     '<div class="hpwrap"><div class="hpbar' + low + '"><div class="hpfill' + (side === 'p' ? ' friendly' : '') +
     '" style="width:' + pct + '%"></div></div><div class="hptext">' + hpShown + '/25</div></div>' +
     '<div class="pips">' + pips + '</div>' +
-    '<div class="apbadge">' + s.ap + ' نقطة</div>' +
+    '<div class="apbadge tier' + pipVal + '" title="كل نقطة عمل بتساوي ' + pipVal + ' في الطبقة دي">' + s.ap + ' نقطة' +
+      (pipVal > 1 ? ' <i>×' + pipVal + '</i>' : '') + '</div>' +
     '<div class="counters">' +
       '<div class="deckpile' + (s.deck.length ? '' : ' empty') + '" id="dp-' + side + '" title="كروت فاضلة في مجموعتك">' +
         '<div class="dstack"><i></i><i></i><i></i></div>' +
@@ -1616,6 +1749,7 @@ function barHtml(side){
         '<span class="lgnum">' + leg.left + '/' + leg.tot + '</span>' +
       '</div>' : '') +
       '<div class="handpile" title="كروت في إيدك"><span class="hicon">✋</span><b>' + s.hand.length + '</b></div>' +
+      (side === 'p' && s.trap ? '<button class="trapchip" id="trapchip" type="button" title="عندك فخ مستعد"><span class="tci">🪤</span><span class="tct">فخ</span></button>' : '') +
     '</div>';
 }
 
@@ -1645,6 +1779,7 @@ function cardHtml(card, o){
     (card.frozen ? ' frozen' : '') +
     (o.board && (card.atkBuff > 0 || card.defBuff > 0) ? ' buffed' : '') +
     (cd.legendary ? ' legendary' : '') +
+    (cd.fused ? ' fused' : '') +
     (heroArt(card.id) ? ' hashero hero-' + card.id : '');
   const hero = heroArt(card.id);
   let inner = (hero ? '<img class="heroart" alt="" src="' + hero + '"><i class="heroscrim"></i>' : '') +
@@ -1723,7 +1858,12 @@ function showPreview(card, o){
 }
 function hidePreview(){ const p = $('preview'); if(p) p.classList.remove('show'); }
 
+function apTier(ap){ return ap > 20 ? 3 : (ap > 10 ? 2 : 1); }
+
 function render(){
+  const tp = apTier(st.sides.p.ap), ta = apTier(st.sides.a.ap);
+  $('playerBar').className = 'herobar friendly' + (tp > 1 ? ' ap-tier' + tp : '');
+  $('enemyBar').className = 'herobar enemy' + (ta > 1 ? ' ap-tier' + ta : '');
   $('playerBar').innerHTML = barHtml('p');
   $('enemyBar').innerHTML = barHtml('a');
   renderBoard();
@@ -1731,6 +1871,9 @@ function render(){
   renderControls();
   renderLog();
   renderSacBar();
+  renderSpellBar();
+  renderFuseBar();
+  bindTrapChip();
 }
 
 function highlightFor(side, li){
@@ -1776,6 +1919,98 @@ function clearPick(silent){
   render();
   if(!silent) showTip('اتلغى الاختيار.');
   return true;
+}
+
+/* ---------- شريط التعويذة: العبها أو حطها فخ ---------- */
+function renderSpellBar(){
+  const bar = document.getElementById('spellbar');
+  const card = (sel && sel.kind === 'hand' && st && st.sides.p) ? st.sides.p.hand[sel.idx] : null;
+  const cd = card ? C[card.id] : null;
+  if(!cd || cd.type !== 'spell' || !st || st.over || st.active !== 'p'){ if(bar) bar.remove(); return; }
+  let el = bar;
+  if(!el){ el = document.createElement('div'); el.id = 'spellbar'; el.className = 'sacbar spellbar'; document.body.appendChild(el); }
+  const hz = document.querySelector('.handzone');
+  if(hz){ el.style.bottom = Math.max(6, window.innerHeight - hz.getBoundingClientRect().top + 6) + 'px'; }
+  const ap = st.sides.p.ap;
+  const canPay = ap >= cd.cost;
+  const why = canSetTrap(st, 'p', sel.idx);
+  el.innerHTML = '<div class="sactxt">✨ <b>' + cd.name + '</b> · التكلفة ' + cd.cost +
+    ' · معاك <b>' + ap + '</b> نقطة' + (why ? '<br><span class="sactiny">' + why + '</span>' : '') + '</div>' +
+    '<button class="btn primary" id="splay"' + (canPay ? '' : ' disabled') + '>العب ▶</button>' +
+    '<button class="btn ghost" id="strap"' + (why ? ' disabled' : '') + '>🪤 حطها فخ</button>' +
+    '<button class="btn ghost" id="scancel">إلغاء</button>';
+  const play = $('splay');
+  if(play) play.onclick = function(){
+    if(!canPay){ showTip('مش معاك نقاط: محتاج ' + cd.cost + ' ونقاطك ' + ap, true); return; }
+    const idx = sel.idx;
+    if(cd.target){
+      const targets = spellTargets(st, 'p', idx);
+      if(!targets.length){ showTip('مفيش هدف مناسب للتعويذة دي دلوقتي.', true); return; }
+      mode = { kind:'target', handIdx: idx, targets: targets };
+      render();
+      showTip('اختار المخلوق اللي عايز التعويذة تصيبه.');
+      return;
+    }
+    doAction({ type:'play', side:'p', handIdx: idx });
+  };
+  const tr = $('strap');
+  if(tr) tr.onclick = function(){
+    if(why){ showTip(why, true); return; }
+    doAction({ type:'setTrap', side:'p', handIdx: sel.idx });
+  };
+  const cx = $('scancel');
+  if(cx) cx.onclick = function(){ mode = null; sel = null; render(); showTip('اتلغى الاختيار.'); };
+}
+
+/* ---------- شريط الاندماج ---------- */
+function renderFuseBar(){
+  const bar = document.getElementById('fusebar');
+  const info = (st && !st.over && st.active === 'p') ? fuseInfo(st, 'p') : { ok:false };
+  if(!info.ok){ if(bar) bar.remove(); return; }
+  let el = bar;
+  if(!el){ el = document.createElement('div'); el.id = 'fusebar'; el.className = 'fusebar'; document.body.appendChild(el); }
+  const hz = document.querySelector('.handzone');
+  if(hz){ el.style.bottom = Math.max(6, window.innerHeight - hz.getBoundingClientRect().top + 6) + 'px'; }
+  el.innerHTML = '<div class="fbtxt">⚡ التلاتة أساطير على طاولتك — ادمجهم في <b>تاج الثلاثة</b></div>' +
+    '<button class="btn fuse" id="fusego">ادمج ⚡</button>';
+  const go = $('fusego');
+  if(go) go.onclick = function(){
+    confirmFuse(function(){
+      doAction({ type:'fuse', side:'p' });
+    });
+  };
+}
+
+function confirmFuse(onYes){
+  const old = document.getElementById('cfm');
+  if(old) old.remove();
+  const d = document.createElement('div');
+  d.id = 'cfm';
+  d.className = 'cfm';
+  d.innerHTML = '<div class="cfmbox fuse"><div class="cfmico">⚡</div>' +
+    '<div class="cfmtxt">تدمج التلاتة أساطير؟</div>' +
+    '<div class="cfmsub">فرعون الرمال + شجرة الحياة + تنين القمم هيتحوّلوا لمخلوق واحد — <b>تاج الثلاثة</b>. التلاتة هيسيبوا الطاولة، ومش بيرجعوا.</div>' +
+    '<div class="cfmbtns"><button class="btn fuse" id="cfmYes">أيوة، ادمج</button>' +
+    '<button class="btn ghost" id="cfmNo">إلغاء</button></div></div>';
+  document.body.appendChild(d);
+  const close = function(){ const e = document.getElementById('cfm'); if(e) e.remove(); };
+  document.getElementById('cfmYes').onclick = function(ev){ ev.stopPropagation(); close(); onYes(); };
+  document.getElementById('cfmNo').onclick = function(ev){ ev.stopPropagation(); close(); };
+  d.addEventListener('click', function(ev){ if(ev.target === d) close(); });
+}
+
+/* ---------- شريحة الفخ ---------- */
+function bindTrapChip(){
+  const c = document.getElementById('trapchip');
+  if(!c) return;
+  c.onclick = function(ev){
+    ev.stopPropagation();
+    const tr = st && st.sides.p.trap;
+    if(!tr) return;
+    const cd = C[tr.id];
+    showTip('فخّك: ' + cd.name + ' — هيتفتح لما الخصم يهجم، والتكلفة ' + cd.cost + ' نقطة وقتها.');
+    c.classList.remove('ping'); void c.offsetWidth; c.classList.add('ping');
+  };
 }
 
 function renderSacBar(){
@@ -1907,7 +2142,7 @@ function renderBoard(){
     if(al.creature){
       const celA = cardEl(al.creature, { board:true, side:'a', li:i });
       slotA.appendChild(celA);
-      if(C[al.creature.id].legendary){ celA.classList.add('holo-on'); celA.appendChild(holoEl(al.creature, 'persist')); }
+      if(C[al.creature.id].legendary && !C[al.creature.id].fused){ celA.classList.add('holo-on'); celA.appendChild(holoEl(al.creature, 'persist')); }
     }
     else slotA.innerHTML = '<div class="empty">فاضي</div>';
     if(al.building){
@@ -1930,7 +2165,7 @@ function renderBoard(){
     if(pl.creature){
       const cel = cardEl(pl.creature, { board:true, side:'p', li:i, sel: selLane === i });
       slotP.appendChild(cel);
-      if(C[pl.creature.id].legendary){ cel.classList.add('holo-on'); cel.appendChild(holoEl(pl.creature, 'persist')); }
+      if(C[pl.creature.id].legendary && !C[pl.creature.id].fused){ cel.classList.add('holo-on'); cel.appendChild(holoEl(pl.creature, 'persist')); }
     }
     else slotP.innerHTML = '<div class="empty">' + (mode && mode.kind === 'place' ? 'هنا' : 'فاضي') + '</div>';
     if(pl.building){
@@ -2286,11 +2521,21 @@ function animate(events){
           fxBurst(host, fxc, 10);
           fxDim(); fxZoom();
         };
-        if(!(C[card.id].legendary && e.side === 'p' && CINE[card.id])) doDrop();
-        const h = holoEl(card, 'rise');
-        host.appendChild(h);
-        setTimeout(function(){ h.remove(); }, C[card.id].legendary ? 2600 : 1800);
-        if(C[card.id].legendary){
+        const isFused = !!C[card.id].fused;
+        if(!isFused && !(C[card.id].legendary && e.side === 'p' && CINE[card.id])) doDrop();
+        if(!C[card.id].fused){
+          const h = holoEl(card, 'rise');
+          host.appendChild(h);
+          setTimeout(function(){ h.remove(); }, C[card.id].legendary ? 2600 : 1800);
+        }
+        if(isFused){
+          legendaryFlash(card); sfx('legendary'); shake();
+          if(e.side === 'p' && !CINE_DONE[card.uid]){
+            CINE_DONE[card.uid] = 1;
+            setTimeout(function(){ playFuseCine(card, doDrop); }, 240);
+          } else doDrop();
+        }
+        else if(C[card.id].legendary){
           legendaryFlash(card); sfx('legendary'); sfx('roar'); shake();
           if(e.side === 'p' && CINE[card.id] && !CINE_DONE[card.uid]){
             CINE_DONE[card.uid] = 1;
@@ -2316,6 +2561,22 @@ function animate(events){
           floatAt('#lg-' + e.side, 'أسطوري!', 'legf');
         }
       }
+    } else if(e.t === 'trapSet'){
+      const pb = document.getElementById('playerBar');
+      if(pb){ pb.classList.remove('trapset'); void pb.offsetWidth; pb.classList.add('trapset');
+        setTimeout(function(){ pb.classList.remove('trapset'); }, 700); }
+      floatAt('#playerBar', '🪤 فخ مستعد', 'trapf');
+      sfx('click');
+    } else if(e.t === 'trapOpen'){
+      const ac = document.querySelector('.card[data-side="a"][data-li="' + e.li + '"]');
+      if(ac){
+        ac.classList.remove('fx-negated'); void ac.offsetWidth; ac.classList.add('fx-negated');
+        setTimeout(function(){ ac.classList.remove('fx-negated'); }, 900);
+        floatAt('.card[data-side="a"][data-li="' + e.li + '"]', '✋ الهجوم اتلغى', 'negf');
+      }
+      sfx('spell'); shake();
+    } else if(e.t === 'fuse'){
+      sfx('legendary');
     } else if(e.t === 'burn'){
       const hz = document.querySelector('.handzone');
       if(hz){ hz.classList.add('burning'); setTimeout(function(){ hz.classList.remove('burning'); }, 420); }
@@ -2430,7 +2691,39 @@ function aiStep(){
   if(!st || st.over || st.active !== 'a') return;
   const a = aiChoose(st, 'a');
   if(!a || a.type === 'end'){ doAction({ type:'end', side:'a' }); return; }
+  if(a.type === 'attack' && st.sides.p.trap && !document.getElementById('trapbar')){ askTrap(a); return; }
   doAction(a);
+}
+
+/* ---------- سؤال تفعيل الفخ قبل ما الهجوم يحصل ---------- */
+function askTrap(a){
+  const old = document.getElementById('trapbar');
+  if(old) old.remove();
+  const tr = st.sides.p.trap;
+  if(!tr){ doAction(a); return; }
+  const tcd = C[tr.id];
+  const foeLane = st.sides.a.lanes[a.li];
+  const atkName = foeLane.creature ? C[foeLane.creature.id].name : 'الخصم';
+  const tgtLane = st.sides.p.lanes[a.targetLi];
+  const tgtName = tgtLane && tgtLane.creature ? C[tgtLane.creature.id].name : 'بطلك';
+  const fire = trapCanFire(st, 'p');
+  const el = document.createElement('div');
+  el.id = 'trapbar'; el.className = 'trapbar';
+  el.innerHTML = '<div class="trtxt">⚔ <b>' + atkName + '</b> بيهجم على <b>' + tgtName +
+    '</b> — تفعّل فخّك؟ <span class="trsub">فخّك: <b>' + tcd.name + '</b> · ' + tcd.cost + ' نقطة</span></div>' +
+    '<button class="btn primary" id="trapfire"' + (fire.ok ? '' : ' disabled') + '>فعّل الفخ 🪤</button>' +
+    '<button class="btn ghost" id="trapskip">سيبه يعدي</button>' +
+    (fire.ok ? '' : '<div class="trwhy">' + fire.why + '</div>');
+  document.body.appendChild(el);
+  const done = function(){ const e = document.getElementById('trapbar'); if(e) e.remove(); };
+  const f = document.getElementById('trapfire');
+  if(f) f.onclick = function(ev){
+    ev.stopPropagation(); done();
+    if(!fire.ok){ doAction(a); return; }
+    doAction({ type:'springTrap', side:'p', atk:{ side:'a', li:a.li, targetLi:a.targetLi } });
+  };
+  const sk = document.getElementById('trapskip');
+  if(sk) sk.onclick = function(ev){ ev.stopPropagation(); done(); doAction(a); };
 }
 
 function heroDown(loser, winner){
@@ -3099,3 +3392,55 @@ function arRender(){
     if(suppress){ suppress = false; ev.stopPropagation(); ev.preventDefault(); }
   }, true);
 })();
+/* =========================================================
+   سينمائية الاندماج — التلاتة أساطير بيتحوّلوا لتاج الثلاثة
+   ========================================================= */
+let fuseOpen = false;
+
+function artUrlFor(id){
+  const h = (typeof heroArt === 'function') ? heroArt(id) : null;
+  if(h) return h;
+  const c = (typeof cardArt === 'function') ? cardArt(id) : null;
+  return c || null;
+}
+
+function playFuseCine(card, onDone){
+  if(fuseOpen){ if(onDone) onDone(); return; }
+  fuseOpen = true;
+  const cd = C[card.id];
+  const three = (typeof FUSE_IDS !== 'undefined') ? FUSE_IDS.slice() : ['pharaoh','treeOfLife','dragon'];
+  const wrap = document.createElement('div');
+  wrap.className = 'fusecine';
+  let cardsHtml = '';
+  for(let i=0;i<three.length;i++){
+    const u = artUrlFor(three[i]);
+    const nm = C[three[i]].name;
+    cardsHtml += '<div class="fcc fcc' + i + '">' +
+      (u ? '<img alt="" src="' + u + '">' : '') + '<b>' + nm + '</b></div>';
+  }
+  const bigArt = artUrlFor(card.id);
+  wrap.innerHTML = '<div class="fcstage">' +
+      '<div class="fcthree">' + cardsHtml + '</div>' +
+      '<div class="fccore"></div>' +
+      '<div class="fcburst"></div>' +
+      '<div class="fchero">' + (bigArt ? '<img alt="" src="' + bigArt + '">' : '') +
+        '<div class="fcname">' + cd.name + '</div>' +
+        '<div class="fcsub">' + cd.atk + ' / ' + cd.hp + ' · درع 1 · طائر · سرعة</div>' +
+      '</div>' +
+      '<button class="fcskip">تخطي ⏭</button>' +
+    '</div>';
+  document.body.appendChild(wrap);
+  if(typeof sfx === 'function') sfx('legendary');
+  const finish = function(){
+    if(!fuseOpen) return;
+    fuseOpen = false;
+    wrap.classList.add('out');
+    setTimeout(function(){ if(wrap.parentNode) wrap.parentNode.removeChild(wrap); }, 400);
+    if(onDone) setTimeout(onDone, 120);
+  };
+  const skip = wrap.querySelector('.fcskip');
+  if(skip) skip.addEventListener('click', function(ev){ ev.stopPropagation(); finish(); });
+  wrap.addEventListener('click', function(ev){ if(ev.target === wrap) finish(); });
+  setTimeout(function(){ if(typeof sfx === 'function') sfx('roar'); if(typeof shake === 'function') shake(); }, 1150);
+  setTimeout(finish, 2950);
+}

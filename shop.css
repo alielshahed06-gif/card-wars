@@ -1,0 +1,167 @@
+/* =========================================================
+   متجر الواحة — ستايل مستقل (بيتحمّل بعد style.css)
+   ========================================================= */
+
+/* ---------- زرار المتجر في القائمة ---------- */
+.deckbtn.shop{border-color:rgba(217,164,65,.55);
+  background:linear-gradient(180deg,rgba(52,40,18,.95),rgba(24,18,10,.95))}
+.deckbtn.shop b{color:#ffe9b8}
+.deckbtn.shop small b{display:inline;color:#ffd98a;font-weight:900;font-size:12px}
+.btn.shop{background:linear-gradient(180deg,#5c4416,#2e210a);border-color:var(--gold);color:#ffe9b8}
+.btn.shop:hover{background:linear-gradient(180deg,#7a5a1d,#3d2c0d)}
+
+/* ---------- نجوم التطوير على الكارت ---------- */
+.card .upstars{position:absolute;top:20px;left:3px;z-index:5;font-size:8px;line-height:1;
+  letter-spacing:.5px;color:#ffd98a;text-shadow:0 0 6px rgba(255,190,60,.85),0 1px 2px #000;pointer-events:none}
+.dbtstats.up{color:#ffd98a}
+
+/* ---------- مكافأة آخر الماتش ---------- */
+.paybox{margin:12px 0 6px;padding:11px 13px;border-radius:14px;text-align:right;
+  border:1px solid rgba(217,164,65,.42);
+  background:linear-gradient(180deg,rgba(217,164,65,.12),rgba(217,164,65,.04))}
+.paybox .payhead{font-size:11.5px;font-weight:800;color:#ffd98a;margin-bottom:6px;letter-spacing:.2px}
+.paybox .payrow{display:flex;justify-content:space-between;align-items:center;gap:8px;
+  font-size:11.5px;color:#c6d2e2;padding:2px 0}
+.paybox .payrow b{color:#fff;font-weight:800;direction:ltr}
+.paybox .paytot{display:flex;align-items:center;justify-content:center;gap:7px;flex-wrap:wrap;
+  margin-top:9px;padding-top:9px;border-top:1px dashed rgba(217,164,65,.35);
+  font-size:17px;font-weight:900;color:#ffd98a}
+.paybox .paytot .payunit{font-size:12px;font-weight:800;color:#ffe9b8}
+.paybox .paybal{margin-top:5px;text-align:center;font-size:10.5px;color:#93a3b8;line-height:1.5}
+
+/* ---------- الشاشة ---------- */
+.shwrap{position:fixed;inset:0;z-index:95;display:none;align-items:center;justify-content:center;
+  padding:14px;background:rgba(3,6,10,.94);backdrop-filter:blur(4px)}
+.shbox{width:100%;max-width:1120px;height:100%;display:flex;flex-direction:column;gap:9px;
+  padding:13px 14px 14px;border-radius:20px;overflow:hidden;
+  border:1px solid #3d4f68;
+  background:radial-gradient(700px 340px at 50% -12%, #26364c, transparent 70%),
+    linear-gradient(180deg,#141d2a,#080c12);
+  box-shadow:0 30px 80px rgba(0,0,0,.85), inset 0 1px 0 rgba(255,255,255,.06)}
+
+.shhead{flex:0 0 auto;display:flex;flex-direction:column;gap:8px}
+.shtop{display:flex;align-items:center;gap:10px}
+.shback{font-family:inherit;font-size:12px;font-weight:800;color:#dfe8f4;cursor:pointer;
+  padding:7px 12px;border-radius:10px;border:1px solid #3d4f68;background:linear-gradient(180deg,#22303f,#131b26)}
+.shback:hover{border-color:var(--gold);color:#ffe9b8}
+.shtop h2{margin:0;flex:1;text-align:center;font-size:19px;letter-spacing:.3px;color:var(--gold2);
+  text-shadow:0 2px 10px rgba(217,164,65,.35)}
+.shgold{display:flex;align-items:center;gap:6px;padding:6px 12px;border-radius:12px;
+  border:1px solid rgba(217,164,65,.55);background:linear-gradient(180deg,rgba(217,164,65,.2),rgba(217,164,65,.06));
+  font-size:11px;color:#ffe9b8;white-space:nowrap}
+.shgold b{font-size:16px;font-weight:900;color:#fff;direction:ltr}
+.shgold .gcoin{font-size:15px;filter:drop-shadow(0 0 6px rgba(255,200,80,.6))}
+.shgold.shake{animation:shshake .45s}
+@keyframes shshake{0%,100%{transform:translateX(0)}25%{transform:translateX(-4px)}50%{transform:translateX(4px)}75%{transform:translateX(-3px)}}
+
+.shtabs{display:flex;gap:7px;justify-content:center;flex-wrap:wrap}
+.shtab{font-family:inherit;font-size:12.5px;font-weight:800;cursor:pointer;padding:8px 18px;border-radius:11px;
+  border:1px solid #33455e;background:linear-gradient(180deg,#1b2637,#0f1620);color:#b9c7d8}
+.shtab:hover{border-color:#55688a;color:#e8eef7}
+.shtab.on{border-color:var(--gold);color:#241704;background:linear-gradient(180deg,#ffd98a,#d9a441);
+  box-shadow:0 0 14px rgba(217,164,65,.4)}
+.shhint{font-size:11px;line-height:1.5;color:#8fa1b8;text-align:center;padding:0 6px}
+.shfilters{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
+.shchip{font-family:inherit;font-size:11px;font-weight:700;cursor:pointer;padding:5px 11px;border-radius:9px;
+  border:1px solid #33455e;background:#131c28;color:#a9b8cb}
+.shchip:hover{border-color:#55688a;color:#e8eef7}
+.shchip.on{border-color:var(--gold);color:#ffe9b8;background:rgba(217,164,65,.18)}
+
+.shbody{flex:1 1 auto;min-height:0;overflow-y:auto;overflow-x:hidden;padding:3px 2px 6px;
+  -webkit-overflow-scrolling:touch}
+
+/* ---------- شبكة الكروت ---------- */
+.shgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(128px,1fr));gap:9px}
+.shcard{position:relative;display:flex;flex-direction:column;align-items:stretch;gap:3px;
+  font-family:inherit;color:#e8eef7;cursor:pointer;text-align:center;
+  padding:6px 6px 7px;border-radius:13px;border:1px solid #33455e;
+  background:linear-gradient(180deg,#1b2637,#0f1620);
+  transition:transform .15s,border-color .15s,box-shadow .15s}
+.shcard:hover{transform:translateY(-2px);border-color:var(--gold);
+  box-shadow:0 8px 22px rgba(0,0,0,.6),0 0 0 1px rgba(217,164,65,.35)}
+.shcard.leg{border-color:#6a5a2a}
+.shcard.max{border-color:rgba(95,191,125,.6)}
+.shart{position:relative;display:flex;align-items:center;justify-content:center;
+  width:100%;aspect-ratio:1/1;border-radius:9px;overflow:hidden;font-size:26px;line-height:1;
+  background:radial-gradient(circle at 50% 34%, rgba(255,255,255,.18), rgba(0,0,0,.55) 78%);
+  border:1px solid rgba(255,255,255,.08)}
+.shart img{width:100%;height:100%;object-fit:cover;display:block}
+.shart i{font-style:normal;filter:drop-shadow(0 3px 6px rgba(0,0,0,.7))}
+.shcost{position:absolute;top:3px;right:3px;width:19px;height:19px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:900;color:#241704;
+  background:radial-gradient(circle at 35% 28%,#fff2c0,#e0ab3c 60%,#96681a);
+  border:1px solid #7a5715;box-shadow:0 1px 4px rgba(0,0,0,.6)}
+.shstars{font-size:11px;line-height:1;letter-spacing:1px;color:#ffd98a}
+.shname{font-size:11.5px;font-weight:800;line-height:1.2;color:#fff6e2;direction:rtl;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.shstats{font-size:10px;color:#9fb3cc;font-weight:700}
+.shprice{font-size:11px;font-weight:900;color:#ffd98a;padding:3px 6px;border-radius:8px;
+  border:1px solid rgba(217,164,65,.45);background:rgba(217,164,65,.14)}
+.shcard.cant .shprice{color:#ff9a92;border-color:rgba(200,90,90,.45);background:rgba(160,50,50,.16)}
+.shcard.max .shprice{color:#8dffb0;border-color:rgba(95,191,125,.5);background:rgba(95,191,125,.14)}
+
+/* ---------- ترقيات البطل ---------- */
+.shperks{display:flex;flex-direction:column;gap:9px;max-width:780px;margin:0 auto}
+.shperk{display:flex;align-items:center;gap:11px;padding:11px 12px;border-radius:14px;
+  border:1px solid #33455e;background:linear-gradient(180deg,#1b2637,#0f1620)}
+.shperk.max{border-color:rgba(95,191,125,.45)}
+.shpico{flex:0 0 auto;width:46px;height:46px;border-radius:12px;display:flex;align-items:center;justify-content:center;
+  font-size:23px;background:rgba(217,164,65,.12);border:1px solid rgba(217,164,65,.35)}
+.shptxt{flex:1 1 auto;text-align:right;min-width:0}
+.shptxt b{display:block;font-size:13px;color:#fff6e2}
+.shptxt small{display:block;font-size:11px;line-height:1.55;color:#93a3b8;margin-top:2px}
+.shpips{display:flex;gap:4px;margin-top:6px;justify-content:flex-end}
+.shpips i{width:9px;height:9px;border-radius:50%;background:#22303f;border:1px solid #33465e}
+.shpips i.on{background:radial-gradient(circle at 35% 30%,#fff3c4,#e0a83a 60%,#8a5f16);border-color:#c79a3c;
+  box-shadow:0 0 7px rgba(255,200,90,.7)}
+.shbuy{flex:0 0 auto;font-family:inherit;font-size:12px;font-weight:900;cursor:pointer;
+  padding:9px 13px;border-radius:11px;color:#ffe9b8;white-space:nowrap;
+  border:1px solid var(--gold);background:linear-gradient(180deg,#6b4f18,#3a2a0c)}
+.shbuy:hover{background:linear-gradient(180deg,#8a6520,#4a350f)}
+.shbuy.cant{opacity:.55}
+.shdone{flex:0 0 auto;font-size:12px;font-weight:900;color:#8dffb0}
+.shnote{max-width:780px;margin:12px auto 0;font-size:11px;line-height:1.6;color:#7f90a8;text-align:center}
+
+/* ---------- دايالوج التأكيد ---------- */
+.shdlg{position:fixed;inset:0;z-index:130;display:flex;align-items:center;justify-content:center;
+  padding:16px;background:rgba(4,6,10,.74);backdrop-filter:blur(3px)}
+.shdlgbox{width:min(380px,90vw);padding:18px 18px 14px;border-radius:16px;text-align:center;
+  border:1px solid #3d4f68;background:linear-gradient(180deg,#141d2a,#080c12);
+  box-shadow:0 24px 60px rgba(0,0,0,.8)}
+.shdlgbox h3{margin:0 0 8px;font-size:16px;color:var(--gold2)}
+.shdlgbox p{margin:0 0 14px;font-size:12.5px;line-height:1.7;color:#c6d2e2}
+.shdlgbtns{display:flex;gap:8px}
+.shdlgbtns .btn{flex:1;font-size:12.5px;padding:10px 8px}
+.shdlghint{margin-top:9px;font-size:10px;color:#7f90a8}
+
+/* ---------- توست ---------- */
+.shtoast{position:fixed;left:50%;bottom:20px;z-index:140;transform:translate(-50%,14px);
+  padding:9px 16px;border-radius:12px;font-size:12.5px;font-weight:800;color:#ffe9b8;
+  border:1px solid var(--gold);background:linear-gradient(180deg,#22303f,#0d131c);
+  box-shadow:0 14px 34px rgba(0,0,0,.7);opacity:0;pointer-events:none;transition:.22s;max-width:86vw}
+.shtoast.show{opacity:1;transform:translate(-50%,0)}
+
+/* ---------- الشاشات الضيقة ---------- */
+@media (max-width:620px){
+  .shwrap{padding:0}
+  .shbox{border-radius:0;border:none;padding:10px 10px 12px;gap:7px}
+  .shtop h2{font-size:15px}
+  .shback{padding:6px 10px;font-size:11px}
+  .shgold{padding:5px 9px;font-size:10px;gap:4px}
+  .shgold b{font-size:14px}
+  .shtab{padding:7px 13px;font-size:11.5px}
+  .shhint{font-size:10px}
+  .shgrid{grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:7px}
+  .shcard{padding:5px 5px 6px;gap:2px}
+  .shname{font-size:10.5px}
+  .shstars{font-size:9.5px}
+  .shprice{font-size:10px}
+  .shperk{padding:9px 10px;gap:9px}
+  .shpico{width:38px;height:38px;font-size:19px}
+  .shptxt b{font-size:12px}
+  .shptxt small{font-size:10px}
+  .shbuy{padding:8px 10px;font-size:11px}
+}
+@media (max-height:620px){
+  .shhint{display:none}
+}

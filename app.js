@@ -1759,12 +1759,46 @@ function ownBoardCount(st){
   return n;
 }
 
+/* إلغاء أي اختيار حالي — دوسة على نفس الكارت أو على مكان فاضي */
+function clearPick(silent){
+  if(!mode && !sel && selLane == null) return false;
+  mode = null; sel = null; selLane = null;
+  render();
+  if(!silent) showTip('اتلغى الاختيار.');
+  return true;
+}
+
 function renderSacBar(){
   const bar = $('sacbar');
-  if(!mode || mode.kind !== 'sacPick'){ if(bar) bar.remove(); return; }
+  const isPick = !!(mode && mode.kind === 'sacPick');
+  const isChoice = !!(mode && mode.kind === 'place' && mode.canSac);
+  if(!isPick && !isChoice){ if(bar) bar.remove(); return; }
   const card = st.sides.p.hand[mode.handIdx];
   if(!card){ if(bar) bar.remove(); return; }
   const cd = C[card.id];
+  if(isChoice){
+    let cel = bar;
+    if(!cel){ cel = document.createElement('div'); cel.id = 'sacbar'; cel.className = 'sacbar'; document.body.appendChild(cel); }
+    const chz = document.querySelector('.handzone');
+    if(chz){
+      const cgap = Math.max(6, window.innerHeight - chz.getBoundingClientRect().top + 6);
+      cel.style.bottom = cgap + 'px';
+    }
+    cel.innerHTML = '<div class="sactxt">🎯 <b>' + cd.name + '</b> · التكلفة ' + cd.cost +
+      ' · معاك <b>' + st.sides.p.ap + '</b> نقطة</div>' +
+      '<button class="btn ghost" id="sacswitch">🗡 ضحّي بمخلوقات</button>' +
+      '<button class="btn ghost" id="saccancel">إلغاء</button>';
+    const sw = $('sacswitch');
+    if(sw) sw.onclick = function(){
+      const hidx = mode.handIdx;
+      mode = { kind:'sacPick', handIdx: hidx, picked: [] };
+      render();
+      showTip('اضغط على مخلوقات من طاولتك عشان تضحي بيها بدل النقط.');
+    };
+    const cxl = $('saccancel');
+    if(cxl) cxl.onclick = function(){ mode = null; sel = null; render(); };
+    return;
+  }
   let sum = 0;
   for(let i=0;i<mode.picked.length;i++){
     const c = st.sides.p.lanes[mode.picked[i]].creature;
@@ -1782,6 +1816,7 @@ function renderSacBar(){
   el.innerHTML = '<div class="sactxt">🗡 تضحية لـ <b>' + cd.name + '</b> · التكلفة ' + cd.cost +
     ' · مجموعك <b>' + total + '</b>' + (enough ? ' ✓' : ' (ناقص ' + (cd.cost - total) + ')') + '</div>' +
     '<button class="btn primary" id="sacgo"' + (enough ? '' : ' disabled') + '>نزّل الكارت</button>' +
+    (st.sides.p.ap >= cd.cost ? '<button class="btn ghost" id="sacpay">العب بالنقط</button>' : '') +
     '<button class="btn ghost" id="saccancel">إلغاء</button>';
   const picked = mode.picked.slice();
   const hid = mode.handIdx;
@@ -1791,6 +1826,13 @@ function renderSacBar(){
     mode = { kind:'place', handIdx: hid, sac: picked, li: -1 };
     render();
     showTip('اختار لين من اللي مضوّي عشان تنزّل ' + cd.name + '.');
+  };
+  const pay = $('sacpay');
+  if(pay) pay.onclick = function(){
+    const hidx2 = mode.handIdx;
+    mode = { kind:'place', handIdx: hidx2, li: -1, canSac: true };
+    render();
+    showTip('اختار لين مضوّي عشان تلعبها بنقط العمل.');
   };
   const cx = $('saccancel');
   if(cx) cx.onclick = function(){ mode = null; sel = null; render(); };
@@ -1925,6 +1967,11 @@ function renderHand(){
       el.appendChild(bx);
       el.onclick = function(){
         if(st.active !== 'p' || st.over) return;
+        if(sel && sel.kind === 'hand' && sel.idx === idx && mode){
+          sfx('click');
+          clearPick();
+          return;
+        }
         sfx('click');
         selLane = null;
         sel = { kind:'hand', idx:idx };
@@ -1939,13 +1986,15 @@ function renderHand(){
           }
         } else {
           const lanes = playableLanes(st, 'p', idx);
-          if(st.sides.p.ap < cd.cost && ownBoardCount(st) > 0){
+          const canSac = ownBoardCount(st) > 0;
+          if(st.sides.p.ap < cd.cost && canSac){
             mode = { kind:'sacPick', handIdx:idx, picked: [] };
             showTip('مش معاك نقاط كفاية (' + st.sides.p.ap + ' من ' + cd.cost + ') — اضغط على مخلوقات من طاولتك عشان تضحي بيها.');
           } else {
-            mode = { kind:'place', handIdx:idx, li:-1 };
+            mode = { kind:'place', handIdx:idx, li:-1, canSac: canSac && st.sides.p.ap >= cd.cost };
             const why = whyNot(idx);
             if(why) showTip(why, true);
+            else if(mode.canSac) showTip('العبها بنقط العمل: اختار لين مضوّي. أو اضغط «ضحّي بمخلوقات» تحت عشان تنزّلها بتضحية.');
             else showTip('اختار لين من اللي مضوّي (' + lanes.length + ' لين ينفع).');
           }
         }
@@ -2425,9 +2474,14 @@ function startGame(deckKey){
 $('btnEnd').onclick = function(){ if(st && st.active === 'p' && !st.over) doAction({ type:'end', side:'p' }); };
 $('btnDraw').onclick = function(){ if(st && st.active === 'p' && !st.over) doAction({ type:'paydraw', side:'p' }); };
 $('btnLog').onclick = function(){ logOpen = !logOpen; renderLog(); };
+$('hand').addEventListener('click', function(ev){
+  const onCard = ev.target.closest ? ev.target.closest('.card') : null;
+  if(!onCard) clearPick();
+});
 $('board').addEventListener('click', function(ev){
   const slot = ev.target.closest ? ev.target.closest('.slot') : null;
-  if(!slot || !st || st.over) return;
+  if(!st || st.over) return;
+  if(!slot){ clearPick(); return; }
   const side = slot.dataset.side, li = parseInt(slot.dataset.li, 10);
 
   if(mode && mode.kind === 'sacPick' && side === 'p'){

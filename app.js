@@ -1050,6 +1050,54 @@ function floop(st, side, li, destLi, target){
   return true;
 }
 
+/* ---------- موت الكارت وهو في الإيد (حرق) — نفس تأثير آخر نفس ---------- */
+function deathFromHand(st, side, card){
+  const cd = C[card.id];
+  if(!cd.onDeath) return '';
+  const od = cd.onDeath;
+  const s = st.sides[side];
+  let odTxt = '';
+  if(od.kind === 'summon'){
+    let li = -1, fallback = -1;
+    for(let i=0;i<LANES;i++){
+      const l = s.lanes[i];
+      if(l.creature) continue;
+      if(fallback < 0) fallback = i;
+      if(l.land === C[od.card].land || l.land === 'field' || C[od.card].land === 'field'){ li = i; break; }
+    }
+    if(li < 0) li = fallback;
+    if(li >= 0){
+      const tok = mkCard(od.card);
+      tok.playedTurn = st.turn;
+      s.lanes[li].creature = tok;
+      st.events.push({ t:'summon', side:side, li:li, uid:tok.uid });
+      log(st, 'طلع ' + C[od.card].name + ' من ' + cd.name + '.');
+      odTxt = 'نزل ' + C[od.card].name;
+    } else {
+      odTxt = 'مفيش لين فاضي لـ' + C[od.card].name;
+    }
+  } else if(od.kind === 'damageHero'){
+    const foeSide = other(side);
+    st.sides[foeSide].hero = Math.max(0, st.sides[foeSide].hero - od.n);
+    st.events.push({ t:'heroHit', side:foeSide, n:od.n });
+    log(st, cd.name + ' فرقع: ' + od.n + ' ضرر على بطل الخصم.');
+    odTxt = '-' + od.n + ' على بطل الخصم';
+  } else if(od.kind === 'healHero'){
+    healHero(st, side, od.n);
+    odTxt = '+' + od.n + ' صحة لبطلك';
+  } else if(od.kind === 'draw'){
+    drawCards(st, side, od.n);
+    odTxt = 'سحب ' + od.n;
+  } else if(od.kind === 'fuseFall'){
+    for(let i=0;i<LANES;i++) damageCreature(st, other(side), i, od.n, {});
+    odTxt = od.n + ' ضرر على مخلوقات الخصم';
+  }
+  st.events.push({ t:'ondeath', side:side, li:-1, kind:od.kind, n:od.n || 0, txt:odTxt, fromHand:true });
+  log(st, 'آخر نفس ' + cd.name + ': ' + odTxt + '.');
+  checkWin(st);
+  return odTxt;
+}
+
 /* ---------- الاندماج ---------- */
 const FUSE_IDS = ['pharaoh','treeOfLife','dragon'];
 
@@ -2303,12 +2351,13 @@ function burnCard(idx){
   if(idx < 0 || idx >= s.hand.length) return;
   const card = s.hand.splice(idx,1)[0];
   sel = null; selLane = null; mode = null;
-  log(st, 'حرقت كارت: ' + C[card.id].name + ' — مكان فاضي في إيدك.');
   st.events = [{ t:'burn' }];
+  log(st, 'حرقت كارت: ' + C[card.id].name + ' — مكان فاضي في إيدك.');
+  const odTxt = deathFromHand(st, 'p', card);
   render();
   animate(st.events); playEventSounds(st.events); st.events = [];
   saveGame();
-  showTip('الكارت اتحرق. إيدك بقى فيها ' + s.hand.length + ' كارت.');
+  showTip('الكارت اتحرق' + (odTxt ? ' — وآخر نفس: ' + odTxt : '') + '. إيدك بقى فيها ' + s.hand.length + ' كارت.');
 }
 
 function confirmDestroy(name, onYes){
@@ -2634,10 +2683,18 @@ function animate(events){
     } else if(e.t === 'tie'){
       floatAt('.slot[data-side="' + e.side + '"][data-li="' + e.li + '"]', 'تعادل ⚔', 'tie');
     } else if(e.t === 'ondeath'){
-      const sl = '.slot[data-side="' + e.side + '"][data-li="' + e.li + '"]';
-      floatAt(sl, '💀 ' + (e.txt || 'آخر نفس'), 'ondeath');
-      const c = document.querySelector('.card[data-side="' + e.side + '"][data-li="' + e.li + '"]');
-      if(c){ c.classList.remove('fx-ondeath'); void c.offsetWidth; c.classList.add('fx-ondeath'); }
+      if(e.li < 0){
+        floatAt('.handzone', '💀 ' + (e.txt || 'آخر نفس'), 'ondeath');
+        const hz2 = document.querySelector('.handzone');
+        if(hz2){ hz2.classList.remove('burning'); void hz2.offsetWidth; hz2.classList.add('burning');
+          setTimeout(function(){ hz2.classList.remove('burning'); }, 460); }
+        sfx('spell');
+      } else {
+        const sl = '.slot[data-side="' + e.side + '"][data-li="' + e.li + '"]';
+        floatAt(sl, '💀 ' + (e.txt || 'آخر نفس'), 'ondeath');
+        const c = document.querySelector('.card[data-side="' + e.side + '"][data-li="' + e.li + '"]');
+        if(c){ c.classList.remove('fx-ondeath'); void c.offsetWidth; c.classList.add('fx-ondeath'); }
+      }
     } else if(e.t === 'freeze'){
       floatAt('.slot[data-side="' + e.side + '"][data-li="' + e.li + '"]', '❄', 'freeze');
     } else if(e.t === 'grow'){

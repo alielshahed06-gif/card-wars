@@ -1726,13 +1726,15 @@ function ensureLegs(s){
 }
 
 function sideLoad(o){
-  return { hero:o.hero, ap:o.ap, turns:o.turns, deckKey:o.deckKey,
+  const sd = { hero:o.hero, ap:o.ap, turns:o.turns, deckKey:o.deckKey,
     deck:o.deck.map(function(id){ return mkCard(id); }),
     hand:o.hand.map(cardLoad),
     lanes:o.lanes.map(function(l){
       return { land:l.land, building: l.building ? { id:l.building } : null,
         creature: l.creature ? cardLoad(l.creature) : null };
     }) };
+  ensureLegs(sd);
+  return sd;
 }
 
 function saveGame(){
@@ -2324,4 +2326,4 @@ updateMuteBtn();
 showMenu();
 </script>
 </body>
-  </html>
+    </html>

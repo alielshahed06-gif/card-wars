@@ -1559,8 +1559,10 @@ function cardEl(card, o){
 
 function holoEl(card, mode){
   const cd = C[card.id];
-  const hero = heroArt(card.id);
-  const icon = hero ? '<img class="hfigimg" alt="" src="' + hero + '">' : (cd.icon || '✦');
+  const art = cardArt(card.id);
+  const hero = art ? null : heroArt(card.id);
+  const icon = hero ? '<img class="hfigimg" alt="" src="' + hero + '">'
+    : (art ? '<img class="hfigart" alt="" src="' + art + '">' : (cd.icon || '✦'));
   const h = document.createElement('div');
   h.className = 'holo ' + (cd.legendary ? 'holo-leg' : 'holo-' + (cd.land || 'field')) +
     (mode === 'persist' ? ' persist' : ' rise');
@@ -1653,7 +1655,8 @@ function renderBoard(){
     if(al.building){
       const t = document.createElement('div');
       t.className = 'buildtag';
-      t.innerHTML = '<b>' + C[al.building.id].icon + '</b> ' + C[al.building.id].name;
+      const ba = cardArt(al.building.id);
+      t.innerHTML = '<b>' + (ba ? '<img src="' + ba + '" alt="">' : C[al.building.id].icon) + '</b> ' + C[al.building.id].name;
       slotA.appendChild(t);
     }
     lane.appendChild(slotA);
@@ -1675,7 +1678,8 @@ function renderBoard(){
     if(pl.building){
       const t = document.createElement('div');
       t.className = 'buildtag';
-      t.innerHTML = '<b>' + C[pl.building.id].icon + '</b> ' + C[pl.building.id].name;
+      const bp = cardArt(pl.building.id);
+      t.innerHTML = '<b>' + (bp ? '<img src="' + bp + '" alt="">' : C[pl.building.id].icon) + '</b> ' + C[pl.building.id].name;
       slotP.appendChild(t);
     }
     lane.appendChild(slotP);

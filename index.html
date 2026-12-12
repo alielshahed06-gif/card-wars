@@ -364,8 +364,8 @@ button{font-family:inherit}
   animation:holoBob 3.6s ease-in-out infinite, holoFlicker 5s ease-in-out infinite}
 .holo .ghost{position:absolute;left:50%;bottom:0;transform:translateX(-50%);font-size:44px;line-height:1;
   mix-blend-mode:screen;pointer-events:none}
-.holo .ghost.g1{color:#ff5ec4;opacity:.30;transform:translateX(calc(-50% - 4px));animation:holoBob 3.6s ease-in-out infinite}
-.holo .ghost.g2{color:#5ec4ff;opacity:.30;transform:translateX(calc(-50% + 4px));animation:holoBob 3.6s ease-in-out infinite .4s}
+.holo .ghost.g1{color:#ff5ec4;opacity:.16;filter:blur(1.6px);transform:translateX(calc(-50% - 3px));animation:holoBob 3.6s ease-in-out infinite}
+.holo .ghost.g2{color:#5ec4ff;opacity:.16;filter:blur(1.6px);transform:translateX(calc(-50% + 3px));animation:holoBob 3.6s ease-in-out infinite .4s}
 @keyframes holoBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
 @keyframes holoFlicker{0%,100%{opacity:1}46%{opacity:1}47%{opacity:.45}48%{opacity:1}73%{opacity:.75}74%{opacity:1}}
 
@@ -2133,4 +2133,4 @@ updateMuteBtn();
 showMenu();
 </script>
 </body>
-  </html>
+                </html>

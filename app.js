@@ -1314,6 +1314,13 @@ function sfx(name){
       noiseBurst(0.22, 0.045, 5200); blip(220, 0.26, 'sine', 0.05, 160, 0.02); break;
     case 'legendary': blip(110, 0.5, 'sawtooth', 0.10, 220); blip(330, 0.5, 'triangle', 0.09, 660, 0.05);
       blip(660, 0.45, 'sine', 0.08, 990, 0.12); blip(990, 0.6, 'sine', 0.07, 1320, 0.2); noiseBurst(0.5, 0.06, 3000); break;
+    case 'roar':
+      blip(150, 0.62, 'sawtooth', 0.15, 55, 0.02);
+      blip(95, 0.72, 'sawtooth', 0.12, 42, 0.10);
+      noiseBurst(0.42, 0.13, 900);
+      noiseBurst(0.26, 0.09, 420);
+      blip(230, 0.30, 'square', 0.05, 120, 0.06);
+      break;
     case 'win': [523,659,784,1047].forEach(function(f,i){ blip(f, 0.22, 'triangle', 0.11, 0, i*0.13); }); break;
     case 'lose': [392,330,262,196].forEach(function(f,i){ blip(f, 0.26, 'sine', 0.10, 0, i*0.15); }); break;
   }
@@ -1963,7 +1970,7 @@ function animate(events){
         host.appendChild(h);
         setTimeout(function(){ h.remove(); }, C[card.id].legendary ? 2600 : 1800);
         if(C[card.id].legendary){
-          legendaryFlash(card); sfx('legendary');
+          legendaryFlash(card); sfx('legendary'); sfx('roar'); shake();
           if(e.side === 'p' && CINE[card.id] && !CINE_DONE[card.uid]){
             CINE_DONE[card.uid] = 1;
             setTimeout(function(){ playCine(card.id, C[card.id].name, doDrop); }, 300);

@@ -1146,6 +1146,7 @@ function canSetTrap(st, side, handIdx){
   const cd = C[card.id];
   if(cd.type !== 'spell') return 'الفخاخ للتعاويذ بس.';
   if(cd.target === 'friendlyCreature') return 'التعويذة دي بتختار مخلوق من عندك — مش تنفع فخ.';
+  if(s.ap < cd.cost) return 'مش معاك نقاط: الفخ محتاج ' + cd.cost + ' ونقاطك ' + s.ap;
   return null;
 }
 
@@ -1154,18 +1155,19 @@ function setTrap(st, side, handIdx){
   const s = st.sides[side];
   const had = !!s.trap;
   const card = s.hand.splice(handIdx,1)[0];
+  const cd = C[card.id];
+  s.ap = Math.max(0, s.ap - cd.cost);   /* التكلفة بتتدفع وقت ما بيحط الفخ */
   s.trap = card;
   st.events.push({ t:'trapSet', side:side });
-  log(st, sideName(side) + ' حطّ فخ مستعد' + (had ? ' (بدل القديم)' : '') + ' — محدش شايفه.');
+  log(st, sideName(side) + ' دفع ' + cd.cost + ' نقطة وحطّ فخ مستعد' + (had ? ' (بدل القديم)' : '') + ' — محدش شايفه.');
   return true;
 }
 
 function trapCanFire(st, side){
   const s = st.sides[side];
   if(!s.trap) return null;
-  const cd = C[s.trap.id];
-  if(s.ap < cd.cost) return { ok:false, why:'مش معاك نقاط: الفخ محتاج ' + cd.cost + ' ونقاطك ' + s.ap, cd:cd };
-  return { ok:true, cd:cd };
+  /* التكلفة اتدفعت وقت التحطيط — الفتح ببلاش */
+  return { ok:true, cd:C[s.trap.id] };
 }
 
 function springTrap(st, side, atk){
@@ -1173,8 +1175,6 @@ function springTrap(st, side, atk){
   const tr = s.trap;
   if(!tr) return false;
   const cd = C[tr.id];
-  if(s.ap < cd.cost) return false;
-  s.ap -= cd.cost;
   s.trap = null;
   st.events.push({ t:'trapOpen', side:side, li: atk && atk.li != null ? atk.li : -1, id:tr.id });
   log(st, 'الفخ اتفتح — ' + cd.name + '!');
@@ -2010,7 +2010,9 @@ function renderSpellBar(){
   const tr = $('strap');
   if(tr) tr.onclick = function(){
     if(why){ showTip(why, true); return; }
+    const nm = cd.name, costNow = cd.cost;
     doAction({ type:'setTrap', side:'p', handIdx: sel.idx });
+    showTip('دفعت ' + costNow + ' نقطة وحطيت ' + nm + ' فخ — هيتفتح لما الخصم يهجم.');
   };
   const cx = $('scancel');
   if(cx) cx.onclick = function(){ mode = null; sel = null; render(); showTip('اتلغى الاختيار.'); };
@@ -2047,10 +2049,12 @@ function confirmFuse(onYes){
     '<div class="cfmbtns"><button class="btn fuse" id="cfmYes">أيوة، ادمج</button>' +
     '<button class="btn ghost" id="cfmNo">إلغاء</button></div></div>';
   document.body.appendChild(d);
-  const close = function(){ const e = document.getElementById('cfm'); if(e) e.remove(); };
-  document.getElementById('cfmYes').onclick = function(ev){ ev.stopPropagation(); close(); onYes(); };
-  document.getElementById('cfmNo').onclick = function(ev){ ev.stopPropagation(); close(); };
+  const close = function(){ const e = document.getElementById('cfm'); if(e) e.remove(); if(d.__unbind) d.__unbind(); };
+  const yEl2 = document.getElementById('cfmYes'), nEl2 = document.getElementById('cfmNo');
+  yEl2.onclick = function(ev){ ev.stopPropagation(); close(); onYes(); };
+  nEl2.onclick = function(ev){ ev.stopPropagation(); close(); };
   d.addEventListener('click', function(ev){ if(ev.target === d) close(); });
+  bindDialog(d, yEl2, function(){ close(); onYes(); }, function(){ close(); });
 }
 
 /* ---------- شريحة الفخ ---------- */
@@ -2062,7 +2066,7 @@ function bindTrapChip(){
     const tr = st && st.sides.p.trap;
     if(!tr) return;
     const cd = C[tr.id];
-    showTip('فخّك: ' + cd.name + ' — هيتفتح لما الخصم يهجم، والتكلفة ' + cd.cost + ' نقطة وقتها.');
+    showTip('فخّك: ' + cd.name + ' — مدفوع خلاص، وهيتفتح لما الخصم يهجم من غير أي نقاط زيادة.');
     c.classList.remove('ping'); void c.offsetWidth; c.classList.add('ping');
   };
 }
@@ -2360,6 +2364,19 @@ function burnCard(idx){
   showTip('الكارت اتحرق' + (odTxt ? ' — وآخر نفس: ' + odTxt : '') + '. إيدك بقى فيها ' + s.hand.length + ' كارت.');
 }
 
+/* ---------- كيبورد للـتأكيدات: Enter = أيوة، Escape = إلغاء ---------- */
+function bindDialog(d, yesEl, onYes, onNo){
+  const keyH = function(ev){
+    if(ev.key === 'Enter' || ev.keyCode === 13){ ev.preventDefault(); ev.stopPropagation(); unbind(); onYes(); }
+    else if(ev.key === 'Escape' || ev.keyCode === 27){ ev.preventDefault(); ev.stopPropagation(); unbind(); onNo(); }
+  };
+  function unbind(){ document.removeEventListener('keydown', keyH, true); }
+  document.addEventListener('keydown', keyH, true);
+  d.__unbind = unbind;
+  if(yesEl) setTimeout(function(){ try{ yesEl.focus(); }catch(e){} }, 40);
+  return unbind;
+}
+
 function confirmDestroy(name, onYes){
   const old = document.getElementById('cfm');
   if(old) old.remove();
@@ -2372,12 +2389,12 @@ function confirmDestroy(name, onYes){
     '<div class="cfmbtns"><button class="btn danger" id="cfmYes">أيوة، دمّره</button>' +
     '<button class="btn ghost" id="cfmNo">إلغاء</button></div></div>';
   document.body.appendChild(d);
-  const close = function(){ const e = document.getElementById('cfm'); if(e) e.remove(); };
-  document.getElementById('cfmYes').onclick = function(ev){ ev.stopPropagation(); close(); onYes(); };
-  document.getElementById('cfmNo').onclick = function(ev){ ev.stopPropagation(); close(); showTip('تمام، الكارت زي ما هو.'); };
+  const close = function(){ const e = document.getElementById('cfm'); if(e) e.remove(); if(d.__unbind) d.__unbind(); };
+  const yEl = document.getElementById('cfmYes'), nEl = document.getElementById('cfmNo');
+  yEl.onclick = function(ev){ ev.stopPropagation(); close(); onYes(); };
+  nEl.onclick = function(ev){ ev.stopPropagation(); close(); showTip('تمام، الكارت زي ما هو.'); };
   d.onclick = function(ev){ if(ev.target === d) close(); };
-  const esc = function(ev){ if(ev.key === 'Escape'){ close(); document.removeEventListener('keydown', esc); } };
-  document.addEventListener('keydown', esc);
+  bindDialog(d, yEl, function(){ close(); onYes(); }, function(){ close(); showTip('تمام، الكارت زي ما هو.'); });
 }
 
 function showTip(t, warn){
@@ -2773,7 +2790,7 @@ function askTrap(a){
   const el = document.createElement('div');
   el.id = 'trapbar'; el.className = 'trapbar';
   el.innerHTML = '<div class="trtxt">⚔ <b>' + atkName + '</b> بيهجم على <b>' + tgtName +
-    '</b> — تفعّل فخّك؟ <span class="trsub">فخّك: <b>' + tcd.name + '</b> · ' + tcd.cost + ' نقطة</span></div>' +
+    '</b> — تفعّل فخّك؟ <span class="trsub">فخّك: <b>' + tcd.name + '</b> · مدفوع</span></div>' +
     '<button class="btn primary" id="trapfire"' + (fire.ok ? '' : ' disabled') + '>فعّل الفخ 🪤</button>' +
     '<button class="btn ghost" id="trapskip">سيبه يعدي</button>' +
     (fire.ok ? '' : '<div class="trwhy">' + fire.why + '</div>');
@@ -2787,6 +2804,9 @@ function askTrap(a){
   };
   const sk = document.getElementById('trapskip');
   if(sk) sk.onclick = function(ev){ ev.stopPropagation(); done(); doAction(a); };
+  bindDialog(el, (fire.ok ? f : sk),
+    function(){ done(); if(fire.ok) doAction({ type:'springTrap', side:'p', atk:{ side:'a', li:a.li, targetLi:a.targetLi } }); else doAction(a); },
+    function(){ done(); doAction(a); });
 }
 
 function heroDown(loser, winner){

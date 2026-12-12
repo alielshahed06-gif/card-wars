@@ -551,6 +551,24 @@ button{font-family:inherit}
 .card.holo-on .art span{opacity:.06;filter:blur(1px);transition:opacity .3s}
 .card.holo-on .art{background:radial-gradient(circle at 50% 30%, rgba(255,235,160,.62), rgba(0,0,0,.72) 82%)}
 .holo-leg .hfig{font-size:50px}
+/* صورة الأسطوري الحقيقية — بتطلع بره حدود الكارت */
+.card.hashero{overflow:visible;z-index:6}
+.card .heroart{position:absolute;left:50%;bottom:34%;width:132%;height:auto;max-width:none;
+  transform:translateX(-50%);pointer-events:none;z-index:7;
+  filter:drop-shadow(0 8px 16px rgba(0,0,0,.75)) drop-shadow(0 0 12px rgba(255,210,110,.35));
+  animation:heroIdle 4.2s ease-in-out infinite}
+@keyframes heroIdle{0%,100%{transform:translateX(-50%) translateY(0) scale(1)}50%{transform:translateX(-50%) translateY(-4px) scale(1.015)}}
+.card.attack .heroart{animation:heroAttack .42s ease-out}
+@keyframes heroAttack{0%{transform:translateX(-50%) translateY(0) scale(1)}
+  35%{transform:translateX(-50%) translateY(-10px) scale(1.1) rotate(-3deg)}
+  100%{transform:translateX(-50%) translateY(0) scale(1)}}
+.card.flooped .heroart{animation:heroFloop .7s ease-in-out}
+@keyframes heroFloop{0%{filter:drop-shadow(0 8px 16px rgba(0,0,0,.75))}
+  40%{filter:drop-shadow(0 0 26px rgba(255,225,140,.95)) brightness(1.35)}
+  100%{filter:drop-shadow(0 8px 16px rgba(0,0,0,.75))}}
+.card.hashero .art span{opacity:0}
+.holo .hfigimg{width:150%;height:auto;max-width:none;display:block;margin:0 auto;
+  filter:drop-shadow(0 0 12px rgba(120,255,255,.7))}
 .holo.persist{opacity:1}
 .holo.persist .hfig{filter:drop-shadow(0 0 8px var(--h1)) drop-shadow(0 0 20px var(--h2))}
 .holo.persist .hbeam.b1{opacity:.6}
@@ -968,6 +986,14 @@ ART.dragon = '<svg viewBox="0 0 100 76" preserveAspectRatio="xMidYMid slice">' +
 '<g stroke="#bfe9ff" stroke-width=".9" fill="none" opacity=".65"><path d="M14 52 q-4 2 -6 0"/><path d="M18 50 q-4 2 -7 0"/></g>' +
 '<path d="M8 62 q6 -2 12 0 q6 2 12 0" stroke="#cdeeff" stroke-width="1" fill="none" opacity=".55"/>' +
 '</svg>';
+
+/* صور حقيقية بخلفية شفافة للأسطوريين — بتتحط هنا كـ data URI لما تجهز */
+const HERO_IMG = {
+  // pharaoh: 'data:image/png;base64,....',
+  // treeOfLife: 'data:image/png;base64,....',
+  // dragon: 'data:image/png;base64,....'
+};
+function heroArt(id){ return HERO_IMG[id] || null; }
 
 const ART_ON = false;   // الرسوم لسه مسودة — بتتفتح لما تخلص
 function artFor(id){ return (ART_ON && ART[id]) ? ART[id] : null; }
@@ -2034,8 +2060,11 @@ function cardHtml(card, o){
     (o.board && o.side === 'p' && st.active === 'p' && !st.over && canAttack(st, 'p', o.li) ? ' ready' : '') +
     (card.frozen ? ' frozen' : '') +
     (o.board && (card.atkBuff > 0 || card.defBuff > 0) ? ' buffed' : '') +
-    (cd.legendary ? ' legendary' : '');
-  let inner = '<div class="glow"></div><div class="cost">' + cd.cost + '</div>' + kwBadge(cd) +
+    (cd.legendary ? ' legendary' : '') +
+    (heroArt(card.id) ? ' hashero' : '');
+  const hero = heroArt(card.id);
+  let inner = (hero ? '<img class="heroart" alt="" src="' + hero + '">' : '') +
+    '<div class="glow"></div><div class="cost">' + cd.cost + '</div>' + kwBadge(cd) +
     '<div class="art' + (artFor(card.id) ? ' hasart' : '') + '">' +
       (artFor(card.id) || ('<span>' + (cd.icon || '✦') + '</span>')) +
       (cd.legendary
@@ -2063,7 +2092,8 @@ function cardEl(card, o){
 
 function holoEl(card, mode){
   const cd = C[card.id];
-  const icon = cd.icon || '✦';
+  const hero = heroArt(card.id);
+  const icon = hero ? '<img class="hfigimg" alt="" src="' + hero + '">' : (cd.icon || '✦');
   const h = document.createElement('div');
   h.className = 'holo ' + (cd.legendary ? 'holo-leg' : 'holo-' + (cd.land || 'field')) +
     (mode === 'persist' ? ' persist' : ' rise');
@@ -2420,6 +2450,9 @@ function animate(events){
     } else if(e.t === 'burn'){
       const hz = document.querySelector('.handzone');
       if(hz){ hz.classList.add('burning'); setTimeout(function(){ hz.classList.remove('burning'); }, 420); }
+    } else if(e.t === 'floop'){
+      const fc = document.querySelector('.card[data-side="' + e.side + '"][data-li="' + e.li + '"]');
+      if(fc){ fc.classList.add('flooped'); setTimeout(function(){ fc.classList.remove('flooped'); }, 760); }
     } else if(e.t === 'attack'){
       const c = document.querySelector('.card[data-side="' + e.side + '"][data-li="' + e.li + '"]');
       if(c){ c.classList.add('attack'); setTimeout(function(){ c.classList.remove('attack'); }, 360); }
@@ -2596,4 +2629,4 @@ updateMuteBtn();
 showMenu();
 </script>
 </body>
-                        </html>
+  </html>

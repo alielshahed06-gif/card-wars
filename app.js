@@ -2474,7 +2474,8 @@ function startGame(deckKey){
 $('btnEnd').onclick = function(){ if(st && st.active === 'p' && !st.over) doAction({ type:'end', side:'p' }); };
 $('btnDraw').onclick = function(){ if(st && st.active === 'p' && !st.over) doAction({ type:'paydraw', side:'p' }); };
 $('btnLog').onclick = function(){ logOpen = !logOpen; renderLog(); };
-$('hand').addEventListener('click', function(ev){
+const hzEl = document.querySelector('.handzone') || $('hand');
+if(hzEl) hzEl.addEventListener('click', function(ev){
   const onCard = ev.target.closest ? ev.target.closest('.card') : null;
   if(!onCard) clearPick();
 });
@@ -2485,10 +2486,29 @@ $('board').addEventListener('click', function(ev){
   const side = slot.dataset.side, li = parseInt(slot.dataset.li, 10);
 
   if(mode && mode.kind === 'sacPick' && side === 'p'){
-    if(!st.sides.p.lanes[li].creature){ showTip('اللين دي مفيهاش مخلوق تضحي بيه.', true); return; }
-    const k = mode.picked.indexOf(li);
-    if(k >= 0) mode.picked.splice(k, 1); else mode.picked.push(li);
-    sfx('click'); render(); return;
+    const laneHas = !!st.sides.p.lanes[li].creature;
+    if(laneHas){
+      const k = mode.picked.indexOf(li);
+      if(k >= 0) mode.picked.splice(k, 1); else mode.picked.push(li);
+      sfx('click'); render(); return;
+    }
+    // لين فاضية: لو اللي اتاختار كفاية، نزّل الكارت هنا على طول (من غير ما يحتاج زر التأكيد)
+    const info = sacSumOf(st, 'p', mode.picked);
+    if(info.lis.length){
+      if(canPlayWithSac(st, 'p', mode.handIdx, li, info.lis)){
+        const hi = mode.handIdx, sc = info.lis.slice();
+        doAction({ type:'play', side:'p', handIdx: hi, li: li, sac: sc });
+        return;
+      }
+      const c2 = st.sides.p.hand[mode.handIdx];
+      const cd2 = c2 ? C[c2.id] : null;
+      const need = cd2 ? cd2.cost : 0;
+      const have = info.sum + st.sides.p.ap;
+      if(have < need){ showTip('التضحية مش كفاية — مجموعك ' + have + ' من ' + need + '.', true); return; }
+      if(whyLane(mode.handIdx, li)){ showTip(whyLane(mode.handIdx, li), true); return; }
+    }
+    showTip('اضغط على مخلوقات من طاولتك عشان تضحي بيها، وبعدين اضغط على لين فاضية عشان تنزّل الكارت.', true);
+    return;
   }
   if(mode && mode.kind === 'place' && side === 'p' && canPlayWithSac(st, 'p', mode.handIdx, li, mode.sac)){
     doAction({ type:'play', side:'p', handIdx: mode.handIdx, li:li, sac: mode.sac || null });

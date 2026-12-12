@@ -547,19 +547,25 @@ button{font-family:inherit}
 .holo-leg .hfig{font-size:50px}
 /* صورة الأسطوري الحقيقية — بتطلع بره حدود الكارت */
 .card.hashero{overflow:visible;z-index:6}
-.card.hashero .nm,.card.hashero .txt,.card.hashero .stats,.card.hashero .en{position:relative;z-index:8}
+.card.hashero .nm,.card.hashero .txt,.card.hashero .stats,.card.hashero .en{position:relative;z-index:12}
 .card.hashero .nm{text-shadow:0 1px 3px #000,0 0 8px #000}
 .card.hashero .txt{text-shadow:0 1px 2px #000,0 0 6px #000}
-.card.hashero .cost{z-index:9}
+.card.hashero .cost{z-index:13}
 .card.hashero .holo{z-index:5}
 .card.hashero .holo .hfigwrap,.card.hashero .holo .hreflect{display:none}
-.card.hashero .art{background:none;position:relative;z-index:8;pointer-events:none}
+.card.hashero .art{background:none;position:relative;z-index:11;pointer-events:none}
 .card.hashero .art .landtag{opacity:1}
-.card.hashero .heroscrim{position:absolute;left:0;right:0;bottom:0;height:64%;z-index:7;pointer-events:none;display:block;
+.card.hashero .txt{visibility:hidden}
+/* نص الأسطوري بيتقرا في المعاينة/المودال تحت الكارت بدل ما يغطي المخلوق */
+.pvtext{margin-top:6px;width:220px;font-size:10px;line-height:1.45;color:#dbe6f4;text-align:center;direction:rtl;
+  background:rgba(8,12,18,.92);border:1px solid #2b3a4d;border-radius:8px;padding:5px 7px}
+.modal p.ctext{font-size:12px;color:#dfe8f4;background:rgba(8,12,18,.55);border:1px solid #2b3a4d;
+  border-radius:10px;padding:8px 10px;margin:10px 0 14px;text-align:right;line-height:1.65}
+.card.hashero .heroscrim{position:absolute;left:0;right:0;bottom:0;height:64%;z-index:4;pointer-events:none;display:block;
   background:linear-gradient(180deg, rgba(4,7,12,0) 0%, rgba(4,7,12,.52) 34%, rgba(4,7,12,.86) 68%, rgba(4,7,12,.90) 100%);
   border-radius:0 0 12px 12px}
 .card .heroart{position:absolute;left:50%;bottom:-6%;width:132%;height:auto;max-width:none;
-  transform:translateX(-50%);pointer-events:none;z-index:6;
+  transform:translateX(-50%);pointer-events:none;z-index:9;
   filter:drop-shadow(0 8px 16px rgba(0,0,0,.75)) drop-shadow(0 0 12px rgba(255,210,110,.35));
   animation:heroIdle 4.2s ease-in-out infinite}
 .card.hero-pharaoh .heroart{width:126%;bottom:-7%;
@@ -617,6 +623,7 @@ button{font-family:inherit}
   background:linear-gradient(180deg,#3b2c12,#241a08 55%,#120c04);
   box-shadow:0 0 0 1px rgba(255,217,138,.55), 0 0 20px rgba(255,190,70,.35), 0 5px 16px rgba(0,0,0,.62)}
 .card.legendary .art{background:radial-gradient(circle at 50% 34%, rgba(255,225,140,.38), rgba(0,0,0,.55) 78%)}
+.card.hashero.legendary .art{background:none}
 .card.legendary .glow{background:linear-gradient(115deg, transparent 30%, rgba(255,235,170,.30) 46%, transparent 62%);
   background-size:250% 250%;animation:shine 3.4s linear infinite}
 .card.legendary .nm{color:#ffe9a8;text-shadow:0 0 10px rgba(255,190,70,.6), 0 1px 2px #000}

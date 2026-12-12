@@ -425,6 +425,12 @@ button{font-family:inherit}
   .card .txt{display:none}
   .card .en{display:none}
 }
+
+/* شريط التضحية */
+.sacbar{position:fixed;left:8px;right:8px;bottom:8px;z-index:70;display:flex;gap:8px;align-items:center;flex-wrap:wrap;
+  background:rgba(12,16,28,.96);border:1px solid #4a6bd8;border-radius:14px;padding:10px 12px;box-shadow:0 8px 24px rgba(0,0,0,.55)}
+.sacbar .sactxt{font-size:13px;color:#dfe6ff;flex:1 1 auto;min-width:150px;line-height:1.5}
+@media (max-width:520px){.sacbar .sactxt{font-size:12px}.sacbar .btn{padding:8px 12px;font-size:13px}}
 /* =========================================================
    الهولوجرام — نسخة أقوى
    ========================================================= */

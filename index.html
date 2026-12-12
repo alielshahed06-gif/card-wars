@@ -758,6 +758,7 @@ button{font-family:inherit}
       <div class="tip" id="tip"></div>
       <button class="btn ghost small" id="btnMute">🔊</button>
       <button class="btn ghost small" id="btnLog">📜 السجل</button>
+      <button class="btn" id="btnDraw">🃏 اسحب كارت — ١ نقطة</button>
       <button class="btn primary" id="btnEnd">إنهاء الدور ⏭</button>
     </div>
   </div>
@@ -1679,6 +1680,17 @@ function applyAction(st, a){
     log(st, 'دمّرت ' + nm + ' بنفسك — اللين فضيت.');
     return true;
   }
+  if(a.type === 'paydraw'){
+    const s3 = st.sides[a.side];
+    if(!s3 || st.active !== a.side) return false;
+    if(s3.ap < 1) return false;
+    if(s3.hand.length >= HAND_LIMIT) return false;
+    if(!s3.deck.length) return false;
+    s3.ap -= 1;
+    drawCards(st, a.side, 1);
+    log(st, sideName(a.side) + ' صرف نقطة عمل وسحب كارت (فاضل ' + s3.ap + ' نقطة).');
+    return true;
+  }
   if(a.type === 'end') return endTurn(st);
   return false;
 }
@@ -2553,6 +2565,11 @@ function whyLane(idx, li){
 function renderControls(){
   const myTurn = st.active === 'p' && !st.over;
   $('btnEnd').disabled = !myTurn;
+  const bd = $('btnDraw');
+  if(bd){
+    bd.disabled = !myTurn || st.sides.p.ap < 1 || st.sides.p.hand.length >= HAND_LIMIT || !st.sides.p.deck.length;
+    bd.textContent = '🃏 اسحب كارت — ١ نقطة (' + st.sides.p.ap + ' متاح)';
+  }
   const old = $('btnPlay');
   if(old) old.remove();
   if(sel && sel.kind === 'hand' && myTurn){
@@ -2771,6 +2788,7 @@ function startGame(deckKey){
 
 /* ---------- أحداث الواجهة ---------- */
 $('btnEnd').onclick = function(){ if(st && st.active === 'p' && !st.over) doAction({ type:'end', side:'p' }); };
+$('btnDraw').onclick = function(){ if(st && st.active === 'p' && !st.over) doAction({ type:'paydraw', side:'p' }); };
 $('btnLog').onclick = function(){ logOpen = !logOpen; renderLog(); };
 $('board').addEventListener('click', function(ev){
   const slot = ev.target.closest ? ev.target.closest('.slot') : null;
@@ -3087,4 +3105,4 @@ function arRender(){
 }
 </script>
 </body>
-  </html>
+        </html>

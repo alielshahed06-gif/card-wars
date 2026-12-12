@@ -329,7 +329,7 @@ button{font-family:inherit}
 .holo .hbeam{position:absolute;left:50%;bottom:8%;transform:translateX(-50%);
   clip-path:polygon(50% 100%, 0 0, 100% 0)}
 .holo .hbeam.b1{width:104%;height:92%;background:linear-gradient(180deg,var(--h3) 0%, transparent 88%);
-  filter:blur(4px);opacity:.5;animation:beamBreath 3.4s ease-in-out infinite}
+  filter:blur(4px);opacity:.38;animation:beamBreath 3.4s ease-in-out infinite}
 .holo .hbeam.b2{width:60%;height:80%;background:linear-gradient(180deg,var(--h1) 0%, transparent 92%);
   filter:blur(1.5px);opacity:.32;animation:beamBreath 2.3s ease-in-out infinite reverse}
 @keyframes beamBreath{0%,100%{opacity:.22;transform:translateX(-50%) scaleY(1)}50%{opacity:.62;transform:translateX(-50%) scaleY(1.05)}}
@@ -357,6 +357,7 @@ button{font-family:inherit}
 @keyframes ringSpinBack{0%{transform:translateX(-50%) rotateX(74deg) rotate(360deg)}100%{transform:translateX(-50%) rotateX(74deg) rotate(0)}}
 
 /* الشكل */
+.holo.persist .ghost{display:none}
 .holo .hfigwrap{position:absolute;left:50%;bottom:20%;width:76%;height:66%;transform:translateX(-50%);
   display:flex;align-items:flex-end;justify-content:center}
 .holo .hfig{position:relative;font-size:44px;line-height:1;
@@ -376,7 +377,7 @@ button{font-family:inherit}
   mask-image:linear-gradient(180deg, transparent 40%, #000 100%)}
 
 /* خطوط سكان وشرارات */
-.holo .hscan{position:absolute;left:0;right:0;top:2%;bottom:18%;border-radius:8px;mix-blend-mode:screen;opacity:.45;
+.holo .hscan{position:absolute;left:0;right:0;top:2%;bottom:18%;border-radius:8px;mix-blend-mode:screen;opacity:.35;
   background:repeating-linear-gradient(180deg, var(--h1) 0 1px, transparent 1px 5px);
   animation:scanMove 3.2s linear infinite}
 @keyframes scanMove{0%{background-position:0 0}100%{background-position:0 40px}}

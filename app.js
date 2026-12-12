@@ -38,9 +38,9 @@ def({ id:'giant', name:'عملاق الجرانيت', en:'Granite Giant', type:'
 def({ id:'wyrm', name:'دودة الرمل', en:'Sand Wyrm', type:'creature', cost:5, atk:5, hp:6, land:'desert', icon:'🐛',
   kw:['vengeance'], text:'انتقام: لما يموت، بيضرب اللي قتله بقوة هجومه.' });
 def({ id:'sage', name:'حكيم الرمال', en:'Sand Sage', type:'creature', cost:3, atk:2, hp:3, land:'desert', icon:'🧙',
-  floop:{ cost:1, kind:'healHero', n:2 }, text:'فلووب (1): اشفي بطلك 2.' });
+  floop:{ cost:1, kind:'healHero', n:2 }, text:'فلووب: اشفي بطلك 2.' });
 def({ id:'djinn', name:'جنّ السراب', en:'Mirage Djinn', type:'creature', cost:3, atk:2, hp:4, land:'desert', icon:'🌀',
-  floop:{ cost:2, kind:'damageFacing', n:2 }, text:'فلووب (2): 2 ضرر للمخلوق اللي قصاده.' });
+  floop:{ cost:2, kind:'damageFacing', n:2 }, text:'فلووب: 2 ضرر للمخلوق اللي قصاده.' });
 def({ id:'reaper', name:'حصّاد الكثبان', en:'Dune Reaper', type:'creature', cost:4, atk:4, hp:4, land:'mountain', icon:'🗡️',
   kw:['venom'], text:'سام: أي مخلوق يضربه يفقد 1 هجوم نهائي.' });
 def({ id:'idol', name:'تمثال الصخر', en:'Stone Idol', type:'creature', cost:3, atk:0, hp:7, land:'mountain', icon:'🧱',
@@ -48,15 +48,15 @@ def({ id:'idol', name:'تمثال الصخر', en:'Stone Idol', type:'creature',
 def({ id:'spear', name:'رمّاح الحقول', en:'Field Spearman', type:'creature', cost:1, atk:1, hp:2, land:'field', icon:'🔱',
   text:'بيتنزل في أي أرض.' });
 def({ id:'trader', name:'تاجر الواحة', en:'Oasis Trader', type:'creature', cost:2, atk:1, hp:3, land:'desert', icon:'🧺',
-  floop:{ cost:0, kind:'draw', n:1 }, text:'فلووب (ببلاش): اسحب كارت.' });
+  floop:{ cost:0, kind:'draw', n:1 }, text:'فلووب: اسحب كارت.' });
 def({ id:'scarab', name:'جعران الصحراء', en:'Dune Scarab', type:'creature', cost:2, atk:1, hp:2, land:'desert', icon:'🐞',
   onDeath:{ kind:'summon', card:'grub' }, text:'لما يموت بينزل يرقة 1/1 في مكانه.' });
 def({ id:'vulture', name:'نسر الكثبان', en:'Dune Vulture', type:'creature', cost:4, atk:3, hp:3, land:'desert', icon:'🦤',
   kw:['flying'], text:'طائر: يهجم على أي لين انت تختاره.' });
 def({ id:'sphinx', name:'أبو الهول الرملي', en:'Sand Sphinx', type:'creature', cost:6, atk:6, hp:6, land:'desert', icon:'🦁',
-  floop:{ cost:3, kind:'damageAllEnemy', n:1 }, text:'فلووب (3): 1 ضرر لكل مخلوقات الخصم.' });
+  floop:{ cost:3, kind:'damageAllEnemy', n:1 }, text:'فلووب: 1 ضرر لكل مخلوقات الخصم.' });
 def({ id:'nomad', name:'بدويّ الكثبان', en:'Dune Nomad', type:'creature', cost:2, atk:2, hp:2, land:'field', icon:'🐪',
-  floop:{ cost:1, kind:'move' }, text:'فلووب (1): اتحرك لأي لين عندك — لو فيها وحش بيتبادلوا مكان.' });
+  floop:{ cost:1, kind:'move' }, text:'فلووب: اتحرك لأي لين عندك — لو فيها وحش بيتبادلوا مكان.' });
 def({ id:'ember', name:'جمرة الصحراء', en:'Desert Ember', type:'creature', cost:3, atk:3, hp:1, land:'desert', icon:'🔥',
   kw:['haste'], text:'سرعة: يهجم أول دور ينزل فيه.' });
 def({ id:'grub', name:'يرقة رملية', en:'Sand Grub', type:'creature', cost:1, atk:1, hp:1, land:'desert', icon:'🐛',
@@ -74,21 +74,21 @@ def({ id:'croc', name:'تمساح النهر', en:'River Croc', type:'creature',
 def({ id:'treant', name:'حارس الأشجار', en:'Treant Warden', type:'creature', cost:4, atk:3, hp:6, land:'forest', icon:'🌳',
   armor:1, text:'درع 1: كل ضربة عليه تقل 1.' });
 def({ id:'spider', name:'عنكبوت الأوراق', en:'Leaf Spider', type:'creature', cost:3, atk:2, hp:4, land:'forest', icon:'🕷️',
-  floop:{ cost:1, kind:'buffSelf', atk:1, def:1 }, text:'فلووب (1): +1/+1 لنفسه نهائي.' });
+  floop:{ cost:1, kind:'buffSelf', atk:1, def:1 }, text:'فلووب: +1/+1 لنفسه نهائي.' });
 def({ id:'witch', name:'ساحرة الطحالب', en:'Moss Witch', type:'creature', cost:3, atk:2, hp:3, land:'forest', icon:'🧹',
-  floop:{ cost:0, kind:'draw', n:1 }, text:'فلووب (ببلاش): اسحب كارت.' });
+  floop:{ cost:0, kind:'draw', n:1 }, text:'فلووب: اسحب كارت.' });
 def({ id:'leviathan', name:'عظيم الأعماق', en:'Deep Leviathan', type:'creature', cost:6, atk:6, hp:7, land:'sea', icon:'🐋',
   kw:['vengeance'], text:'انتقام: لما يموت، بيضرب اللي قتله بقوة هجومه.' });
 def({ id:'monarch', name:'ملك الغابة', en:'Grove Monarch', type:'creature', cost:5, atk:4, hp:5, land:'forest', icon:'🦌',
-  floop:{ cost:2, kind:'damageAny', n:3 }, text:'فلووب (2): 3 ضرر لأي مخلوق تختاره على الطاولة.' });
+  floop:{ cost:2, kind:'damageAny', n:3 }, text:'فلووب: 3 ضرر لأي مخلوق تختاره على الطاولة.' });
 def({ id:'vine', name:'نبات لاحم', en:'Strangler Vine', type:'creature', cost:3, atk:2, hp:3, land:'forest', icon:'🌿',
   kw:['venom'], text:'سام: أي مخلوق يضربه يفقد 1 هجوم نهائي.' });
 def({ id:'frog', name:'ضفدع القصب', en:'Reed Frog', type:'creature', cost:1, atk:1, hp:2, land:'sea', icon:'🐸',
-  floop:{ cost:1, kind:'buffSelf', atk:1, def:0 }, text:'فلووب (1): +1 هجوم لنفسه نهائي.' });
+  floop:{ cost:1, kind:'buffSelf', atk:1, def:0 }, text:'فلووب: +1 هجوم لنفسه نهائي.' });
 def({ id:'bear', name:'دبّ الغابة', en:'Grove Bear', type:'creature', cost:4, atk:4, hp:4, land:'forest', icon:'🐻',
   kw:['growth'], text:'نمو: +1 هجوم في أول كل دور ليك.' });
 def({ id:'owl', name:'بومة الحكمة', en:'Owl of Insight', type:'creature', cost:3, atk:2, hp:3, land:'forest', icon:'🦉',
-  kw:['flying'], floop:{ cost:0, kind:'draw', n:1 }, text:'طائر. فلووب (ببلاش): اسحب كارت.' });
+  kw:['flying'], floop:{ cost:0, kind:'draw', n:1 }, text:'طائر. فلووب: اسحب كارت.' });
 def({ id:'kelp', name:'عشب البحر', en:'Kelp Wall', type:'creature', cost:2, atk:1, hp:4, land:'sea', icon:'🐚',
   armor:1, text:'درع 1: كل ضربة عليه تقل 1.' });
 def({ id:'dryad', name:'حورية الأشجار', en:'Grove Dryad', type:'creature', cost:3, atk:2, hp:2, land:'forest', icon:'🧝',
@@ -103,13 +103,13 @@ def({ id:'sapling', name:'شتلة ماشية', en:'Walking Sapling', type:'crea
 /* ================= الأسطورية ================= */
 def({ id:'pharaoh', name:'فرعون الرمال', en:'Sand Pharaoh', type:'creature', cost:8, atk:7, hp:7, land:'desert', icon:'🏺',
   legendary:true, onPlay:{ kind:'damageAllEnemy', n:2 }, floop:{ cost:2, kind:'buffSelf', atk:2, def:2 },
-  text:'أسطوري — بينزل في أي أرض، ويهجم أو يعمل فلوب أول دور. لما ينزل: 2 ضرر لكل مخلوقات الخصم. فلووب (2): +2/+2 لنفسه.' });
+  text:'أسطوري — بينزل في أي أرض، ويهجم أو يعمل فلوب أول دور. لما ينزل: 2 ضرر لكل مخلوقات الخصم. فلووب: +2/+2 لنفسه.' });
 def({ id:'treeOfLife', name:'شجرة الحياة', en:'Tree of Life', type:'creature', cost:7, atk:5, hp:9, land:'forest', icon:'🌳',
   legendary:true, armor:1, onPlay:{ kind:'healHero', n:5 }, floop:{ cost:2, kind:'healHero', n:3 },
-  text:'أسطوري — بينزل في أي أرض، وتهجم أو تعمل فلوب أول دور. درع 1. لما تنزل: اشفي بطلك 5. فلووب (2): اشفي 3.' });
+  text:'أسطوري — بينزل في أي أرض، وتهجم أو تعمل فلوب أول دور. درع 1. لما تنزل: اشفي بطلك 5. فلووب: اشفي 3.' });
 def({ id:'dragon', name:'تنين القمم', en:'Peak Dragon', type:'creature', cost:8, atk:7, hp:7, land:'mountain', icon:'🐉',
   legendary:true, kw:['flying','haste'], onPlay:{ kind:'damageStrongest', n:3 }, floop:{ cost:2, kind:'damageAllEnemy', n:2 },
-  text:'أسطوري — بينزل في أي أرض، ويهجم أو يعمل فلوب أول دور. طائر وسرعة. لما ينزل: 3 ضرر لأقوى مخلوق عند الخصم. فلووب (2): 2 ضرر لكل مخلوقات الخصم.' });
+  text:'أسطوري — بينزل في أي أرض، ويهجم أو يعمل فلوب أول دور. طائر وسرعة. لما ينزل: 3 ضرر لأقوى مخلوق عند الخصم. فلووب: 2 ضرر لكل مخلوقات الخصم.' });
 /* ================= حرس الجبال ================= */
 def({ id:'ram', name:'كبش الجبل', en:'Mountain Ram', type:'creature', cost:2, atk:2, hp:2, land:'mountain', icon:'🐏',
   kw:['haste'], text:'سرعة: يهجم أول دور ينزل فيه.' });
@@ -126,13 +126,13 @@ def({ id:'kraken', name:'كراكن', en:'Kraken', type:'creature', cost:6, atk:
 def({ id:'avalanche', name:'منهار الثلج', en:'Avalanche', type:'creature', cost:5, atk:5, hp:5, land:'mountain', icon:'❄️',
   onDeath:{ kind:'damageHero', n:2 }, text:'لما يموت بينزل 2 ضرر على بطل الخصم.' });
 def({ id:'rune', name:'حجر الرونية', en:'Rune Stone', type:'creature', cost:3, atk:1, hp:5, land:'mountain', icon:'🔮',
-  floop:{ cost:2, kind:'damageAllEnemy', n:1 }, text:'فلووب (2): 1 ضرر لكل مخلوقات الخصم.' });
+  floop:{ cost:2, kind:'damageAllEnemy', n:1 }, text:'فلووب: 1 ضرر لكل مخلوقات الخصم.' });
 def({ id:'wind', name:'ريح الشمال', en:'North Wind', type:'creature', cost:3, atk:2, hp:2, land:'mountain', icon:'🌪️',
   kw:['flying'], text:'طائر: يهجم على أي لين انت تختاره.' });
 def({ id:'pearl', name:'لؤلؤة الأعماق', en:'Deep Pearl', type:'creature', cost:1, atk:1, hp:1, land:'sea', icon:'🦪',
   onDeath:{ kind:'draw', n:1 }, text:'لما تموت بتسحب كارت.' });
 def({ id:'captain', name:'قائد الأسطول', en:'Fleet Captain', type:'creature', cost:4, atk:3, hp:4, land:'sea', icon:'🧭',
-  floop:{ cost:2, kind:'buffAllFriendly', atk:1, def:0 }, text:'فلووب (2): كل مخلوقاتك +1 هجوم نهائي.' });
+  floop:{ cost:2, kind:'buffAllFriendly', atk:1, def:0 }, text:'فلووب: كل مخلوقاتك +1 هجوم نهائي.' });
 def({ id:'bull', name:'ثور الجبل', en:'Mountain Bull', type:'creature', cost:5, atk:4, hp:5, land:'mountain', icon:'🐂',
   kw:['growth'], text:'نمو: +1 هجوم في أول كل دور ليك.' });
 def({ id:'wave', name:'موجة', en:'Wave', type:'creature', cost:1, atk:1, hp:1, land:'sea', icon:'🌊',
@@ -925,8 +925,8 @@ function attack(st, side, li, targetLi){
 }
 
 function floopCost(cd){
-  if(!cd || !cd.floop) return 0;
-  return cd.floop.kind === 'draw' ? 0 : cd.floop.cost;
+  /* الفلووب بقى ببلاش — مفيش نقاط عمل بتتصرف عليه */
+  return 0;
 }
 function floopBlockReason(st, side, li){
   const s = st.sides[side];
@@ -938,7 +938,6 @@ function floopBlockReason(st, side, li){
     if(s.hand.length >= HAND_LIMIT) return 'إيدك مليانة (' + HAND_LIMIT + ') — مش هتقدر تسحب';
     if(!s.deck.length) return 'الديك خلص — مفيش كروت تسحبها';
   }
-  if(s.ap < floopCost(cd)) return 'محتاج ' + floopCost(cd) + ' نقطة عمل';
   return null;
 }
 function canFloop(st, side, li){
@@ -948,7 +947,7 @@ function canFloop(st, side, li){
   const cd = C[c.id];
   if(!cd.floop) return false;
   if(floopBlockReason(st, side, li)) return false;
-  return s.ap >= floopCost(cd);
+  return true;
 }
 
 function floopDests(st, side, li, includeOccupied){
@@ -1865,11 +1864,11 @@ function actionChips(li, creature){
   if(canFloop(st, 'p', li)){
     const f = C[creature.id].floop;
     if(f.kind === 'move'){
-      mk('➜ تحرّك (' + floopCost(C[creature.id]) + ')', '', function(){ mode = { kind:'moveDest', li:li, dests:floopDests(st, 'p', li, true) }; render(); });
+      mk('➜ تحرّك', '', function(){ mode = { kind:'moveDest', li:li, dests:floopDests(st, 'p', li, true) }; render(); });
     } else if(f.kind === 'damageAny'){
-      mk('✨ فلووب (' + floopCost(C[creature.id]) + '): ' + f.n + ' ضرر', '', function(){ mode = { kind:'floopTarget', li:li, targets:anyCreatureTargets(st) }; render(); showTip('اضغط على أي مخلوق على الطاولة عشان الفلووب يضربه.'); });
+      mk('✨ فلووب: ' + f.n + ' ضرر', '', function(){ mode = { kind:'floopTarget', li:li, targets:anyCreatureTargets(st) }; render(); showTip('اضغط على أي مخلوق على الطاولة عشان الفلووب يضربه.'); });
     } else {
-      mk('✨ فلووب (' + (floopCost(C[creature.id]) ? floopCost(C[creature.id]) : 'ببلاش') + ')', '', function(){ doAction({ type:'floop', side:'p', li:li }); });
+      mk('✨ فلووب', '', function(){ doAction({ type:'floop', side:'p', li:li }); });
     }
   }
   else if(C[creature.id].floop && floopBlockReason(st, 'p', li)){
@@ -2297,7 +2296,7 @@ function showMenu(){
     'اللين اللي قصاده فاضي؟ الضرر على البطل على طول. ولو هجومك أكبر من صحة اللي قصادك، الزيادة بتروح على بطله. الأسطوريين في كتيبتك انت بس.</p>' +
     '<p class="sub">اختار كتيبة — الخصم بياخد واحدة من التانين.</p>' + resume + decks +
     '<button class="deckbtn arena" id="btnArena"><b>ساحة التجارب 🧪</b><small>حط وحش قصاد وحش (أو كذا وحش) وشوف تأثير الهجوم — من غير ماتش</small></button>' +
-    '<p class="tiny">فلووب = تضغط المخلوق وتدفع نقاط عشان يستخدم قدرته بدل الهجوم. الطائر يهجم على أي لين. التعاويذ اللي ليها هدف بتختار المخلوق بنفسك.</p></div>';
+    '<p class="tiny">فلووب = تضغط المخلوق عشان يستخدم قدرته بدل الهجوم — ببلاش، من غير نقاط عمل، مرة واحدة في الدور. الطائر يهجم على أي لين. التعاويذ اللي ليها هدف بتختار المخلوق بنفسك.</p></div>';
   const btns = $('modal').querySelectorAll('.deckbtn');
   for(let i=0;i<btns.length;i++) btns[i].onclick = function(){ if(btns[i].dataset.deck) startGame(btns[i].dataset.deck); };
   const rb = $('btnResume');
@@ -2504,7 +2503,7 @@ function arFloop(side, li){
   AR.act = null;
   const el = document.querySelector('.arow.' + side + ' .arslot:nth-child(' + (li + 2) + ') .card');
   if(el){ el.classList.add('flooped'); setTimeout(function(){ el.classList.remove('flooped'); }, 760); }
-  arFlash(side, li, cd.floop ? ('فلوب: ' + (cd.floop.cost || 0) + ' نقطة') : 'مفيش فلوب', cd.floop ? 'safe' : 'dmg');
+  arFlash(side, li, cd.floop ? 'فلوب' : 'مفيش فلوب', cd.floop ? 'safe' : 'dmg');
   arRender();
 }
 

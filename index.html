@@ -265,6 +265,72 @@ button{font-family:inherit}
   text-shadow:0 2px 6px #000;letter-spacing:.5px}
 .banner.show{transform:translateY(0)}
 
+/* ---------- عداد المجموعة ---------- */
+.deckpile{position:relative;display:flex;align-items:center;gap:7px;padding:3px 9px 3px 6px;border-radius:9px;flex:0 0 auto;
+  background:linear-gradient(180deg,rgba(74,58,22,.9),rgba(28,22,10,.94));
+  border:1px solid #7a5f22;box-shadow:inset 0 0 12px rgba(255,205,90,.10),0 1px 3px rgba(0,0,0,.5);
+  transition:border-color .25s,box-shadow .25s}
+.deckpile .dstack{position:relative;width:20px;height:26px;flex:0 0 auto}
+.deckpile .dstack i{position:absolute;inset:0;border-radius:3px;border:1px solid #8a6a24;
+  background:linear-gradient(135deg,#4a3714,#181106);box-shadow:0 1px 2px rgba(0,0,0,.5)}
+.deckpile .dstack i:nth-child(1){transform:translate(4px,-3px) rotate(7deg);opacity:.55}
+.deckpile .dstack i:nth-child(2){transform:translate(2px,-1.5px) rotate(3deg);opacity:.8}
+.deckpile .dstack i:nth-child(3){background:linear-gradient(135deg,#5a4419,#221708)}
+.deckpile .dtxt{display:flex;flex-direction:column;align-items:center;line-height:1;gap:1px}
+.deckpile .dnum{font-size:17px;font-weight:900;color:#ffd76a;text-shadow:0 0 10px rgba(255,190,60,.55);
+  font-variant-numeric:tabular-nums}
+.deckpile .dlbl{font-size:8.5px;color:#c9a96a;letter-spacing:.2px;white-space:nowrap}
+.deckpile.empty{border-color:#a33a3a;background:linear-gradient(180deg,rgba(84,24,24,.92),rgba(30,8,8,.95))}
+.deckpile.empty .dnum{color:#ff9a9a;text-shadow:0 0 10px rgba(255,80,80,.5)}
+.deckpile.empty .dlbl{color:#e08a8a}
+.deckpile.empty .dstack i{opacity:.18}
+@keyframes dpulse{0%{transform:scale(1)}30%{transform:scale(1.18);box-shadow:0 0 0 3px rgba(255,215,106,.35),inset 0 0 16px rgba(255,215,106,.3)}100%{transform:scale(1)}}
+.deckpile.draw{animation:dpulse .58s ease-out}
+.legpile{position:relative;display:flex;align-items:center;gap:5px;padding:3px 8px;border-radius:9px;flex:0 0 auto;
+  background:linear-gradient(180deg,rgba(58,42,96,.92),rgba(22,16,36,.95));
+  border:1px solid #7a58b8;box-shadow:inset 0 0 12px rgba(180,120,255,.14),0 1px 3px rgba(0,0,0,.5)}
+.legpile .lgstar{font-size:12px;color:#e2b6ff;text-shadow:0 0 8px rgba(200,120,255,.85);line-height:1}
+.legpile .lgpips{display:flex;gap:4px;align-items:center}
+.legpile .lgpips i{width:8px;height:8px;border-radius:2px;transform:rotate(45deg);display:block;
+  background:#2a2233;border:1px solid #6a5a7a}
+.legpile .lgpips i.on{background:linear-gradient(135deg,#fff0bd,#e0a42a);border-color:#ffe08a;
+  box-shadow:0 0 8px rgba(255,200,70,.9)}
+.legpile .lgnum{font-size:11px;font-weight:900;color:#f0dcff;font-variant-numeric:tabular-nums;line-height:1}
+.legpile.gone{border-color:#4a3a2a;background:linear-gradient(180deg,rgba(30,26,34,.9),rgba(14,12,16,.94));opacity:.75}
+.legpile.gone .lgnum{color:#9a8aa6}
+@keyframes lgpulse{0%{transform:scale(1)}25%{transform:scale(1.15);box-shadow:0 0 0 3px rgba(220,150,255,.4),inset 0 0 18px rgba(200,120,255,.45)}100%{transform:scale(1)}}
+.legpile.hit{animation:lgpulse .85s ease-out}
+.float.legf{color:#e6b3ff;font-weight:900;font-size:13px;text-shadow:0 0 10px rgba(200,120,255,.85);top:54%}
+.handpile{display:flex;align-items:center;gap:3px;font-size:11px;color:#9fb0c8}
+.handpile .hicon{font-size:11px;opacity:.85}
+.handpile b{color:#fff;font-size:13px}
+.float.drawf{color:#ffd76a;font-weight:900;font-size:15px;text-shadow:0 0 10px rgba(255,190,60,.7)}
+.handzone.burning{animation:hzburn .4s ease-out}
+@keyframes hzburn{0%{filter:brightness(1)}40%{filter:brightness(1.5) sepia(.4) hue-rotate(-25deg)}100%{filter:brightness(1)}}
+.hand .card .burn{position:absolute;top:-7px;left:-7px;width:22px;height:22px;border-radius:50%;padding:0;
+  display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:9;
+  font-size:11px;line-height:1;color:#ffb3b3;border:1px solid #a33a3a;
+  background:linear-gradient(180deg,#5e1c1c,#2a0a0a);box-shadow:0 2px 6px rgba(0,0,0,.55);opacity:.8;
+  transition:transform .12s,opacity .12s,background .12s}
+.hand .card .burn:hover{opacity:1;transform:scale(1.15);background:linear-gradient(180deg,#832424,#3d0d0d);color:#fff}
+
+@media (max-width:410px){
+  .herobar{gap:3px;padding:4px 5px}
+  .herobar .pips{gap:1px}
+  .herobar .pip{width:5px;height:5px}
+  .hpwrap{min-width:38px;gap:3px}
+  .apbadge{font-size:8.5px}
+  .deckpile{padding:2px 4px;gap:4px}
+  .deckpile .dstack{width:12px;height:17px}
+  .deckpile .dnum{font-size:12px}
+  .deckpile .dlbl{font-size:6px}
+  .legpile{padding:2px 4px;gap:3px}
+  .legpile .lgstar{display:none}
+  .legpile .lgpips{gap:2px}
+  .legpile .lgpips i{width:5px;height:5px}
+  .legpile .lgnum{font-size:8.5px}
+}
+
 /* ---------- موبايل ---------- */
 @media (max-width:860px){
   #app{padding:4px 5px 6px;gap:4px}
@@ -276,6 +342,22 @@ button{font-family:inherit}
   .pip{width:8px;height:8px}
   .handzone{min-height:112px}
   .hand .card{width:76px;height:114px}
+  .deckpile{padding:2px 6px 2px 4px;gap:5px;border-radius:8px}
+  .deckpile .dstack{width:15px;height:20px}
+  .deckpile .dnum{font-size:14px}
+  .deckpile .dlbl{font-size:7px}
+  .herobar{gap:4px}
+  .herobar .pips{flex-wrap:nowrap;gap:1.5px;flex:0 0 auto}
+  .herobar .pip{width:6px;height:6px}
+  .hpwrap{min-width:52px;gap:4px}
+  .apbadge{font-size:9.5px}
+  .legpile{padding:2px 5px;gap:4px;border-radius:8px}
+  .legpile .lgstar{font-size:10px}
+  .legpile .lgpips{gap:3px}
+  .legpile .lgpips i{width:6px;height:6px}
+  .legpile .lgnum{font-size:9px}
+  .handpile{display:none}
+  .hand .card .burn{width:19px;height:19px;font-size:9.5px;top:-6px;left:-6px}
   .card .art{font-size:21px;height:30%}
   .card .nm{font-size:8.6px}
   .card .txt{display:none}
@@ -605,13 +687,13 @@ def({ id:'sapling', name:'شتلة ماشية', en:'Walking Sapling', type:'crea
 /* ================= الأسطورية ================= */
 def({ id:'pharaoh', name:'فرعون الرمال', en:'Sand Pharaoh', type:'creature', cost:8, atk:7, hp:7, land:'desert', icon:'🏺',
   legendary:true, onPlay:{ kind:'damageAllEnemy', n:2 }, floop:{ cost:2, kind:'buffSelf', atk:2, def:2 },
-  text:'أسطوري. لما ينزل: 2 ضرر لكل مخلوقات الخصم. فلووب (2): +2/+2 لنفسه.' });
+  text:'أسطوري — بينزل في أي أرض. لما ينزل: 2 ضرر لكل مخلوقات الخصم. فلووب (2): +2/+2 لنفسه.' });
 def({ id:'treeOfLife', name:'شجرة الحياة', en:'Tree of Life', type:'creature', cost:7, atk:5, hp:9, land:'forest', icon:'🌳',
   legendary:true, armor:1, onPlay:{ kind:'healHero', n:5 }, floop:{ cost:2, kind:'healHero', n:3 },
-  text:'أسطوري. درع 1. لما تنزل: اشفي بطلك 5. فلووب (2): اشفي 3.' });
+  text:'أسطوري — بينزل في أي أرض. درع 1. لما تنزل: اشفي بطلك 5. فلووب (2): اشفي 3.' });
 def({ id:'dragon', name:'تنين القمم', en:'Peak Dragon', type:'creature', cost:8, atk:7, hp:7, land:'mountain', icon:'🐉',
   legendary:true, kw:['flying','haste'], onPlay:{ kind:'damageStrongest', n:3 },
-  text:'أسطوري. طائر وسرعة. لما ينزل: 3 ضرر لأقوى مخلوق عند الخصم.' });
+  text:'أسطوري — بينزل في أي أرض. طائر وسرعة. لما ينزل: 3 ضرر لأقوى مخلوق عند الخصم.' });
 /* ================= حرس الجبال ================= */
 def({ id:'ram', name:'كبش الجبل', en:'Mountain Ram', type:'creature', cost:2, atk:2, hp:2, land:'mountain', icon:'🐏',
   kw:['haste'], text:'سرعة: يهجم أول دور ينزل فيه.' });
@@ -725,6 +807,27 @@ const DECKS = {
       'captain','captain','bull','bull','dragon','frostbolt','frostbolt','rockslide','rockslide','tideCall','ironWill',
       'ironWill','whirlwind','deepFreeze','fortress','lighthouse','quarry','dock'] }
 };
+
+/* كل كتيبة فيها التلات أسطوريين — بياخدوا مكان كارت مكرر */
+(function(){
+  const LEG = ['pharaoh','treeOfLife','dragon'];
+  Object.keys(DECKS).forEach(function(k){
+    const d = DECKS[k];
+    LEG.forEach(function(id){
+      if(d.cards.indexOf(id) >= 0) return;
+      const counts = {};
+      d.cards.forEach(function(c){ counts[c] = (counts[c]||0) + 1; });
+      let victim = -1;
+      for(let i=d.cards.length-1;i>=0;i--){
+        const c = d.cards[i];
+        if(LEG.indexOf(c) >= 0) continue;
+        if((counts[c]||0) > 1){ victim = i; break; }
+      }
+      if(victim < 0) victim = d.cards.length - 1;
+      d.cards[victim] = id;
+    });
+  });
+})();
 
 const MAX_AP = 10, START_HP = 25, HAND_LIMIT = 7, LANES = 4;
 /* =========================================================
@@ -873,7 +976,7 @@ function drawCards(st, side, n){
       continue;
     }
     s.hand.push(card);
-    st.events.push({ t:'draw', side:side });
+    st.events.push({ t:'draw', side:side, leg: C[card.id].legendary ? 1 : 0 });
   }
 }
 
@@ -919,6 +1022,7 @@ function endTurn(st){
 /* ---------- اللعب ---------- */
 function laneAllows(st, side, cd, li){
   const lane = st.sides[side].lanes[li];
+  if(cd.legendary) return true;            // الأسطوري بينزل في أي أرض
   return lane.land === 'field' || cd.land === 'field' || lane.land === cd.land;
 }
 
@@ -1603,6 +1707,24 @@ function sideSave(s){
         creature: l.creature ? cardSave(l.creature) : null };
     }) };
 }
+function ensureLegs(s){
+  const def = DECKS[s.deckKey] ? DECKS[s.deckKey].cards : [];
+  const need = def.filter(function(id){ return C[id].legendary; });
+  const have = {};
+  s.deck.concat(s.hand).forEach(function(c){ have[c.id] = 1; });
+  s.lanes.forEach(function(l){ if(l.creature) have[l.creature.id] = 1; if(l.building) have[l.building.id] = 1; });
+  need.forEach(function(id){
+    if(have[id]) return;
+    const counts = {};
+    s.deck.forEach(function(c){ counts[c.id] = (counts[c.id]||0) + 1; });
+    for(let i=s.deck.length-1;i>=0;i--){
+      const cid = s.deck[i].id;
+      if(C[cid].legendary) continue;
+      if((counts[cid]||0) > 1){ s.deck[i] = mkCard(id); return; }
+    }
+  });
+}
+
 function sideLoad(o){
   return { hero:o.hero, ap:o.ap, turns:o.turns, deckKey:o.deckKey,
     deck:o.deck.map(function(id){ return mkCard(id); }),
@@ -1658,19 +1780,45 @@ const $ = function(id){ return document.getElementById(id); };
 let st = null, sel = null, selLane = null, mode = null, aiTimer = null, bannerTimer = null, logOpen = false;
 let seenUids = {};
 
+function legCounts(side){
+  const s = st.sides[side];
+  let tot = 0, left = 0;
+  const def = DECKS[s.deckKey] ? DECKS[s.deckKey].cards : [];
+  for(let i=0;i<def.length;i++) if(C[def[i]].legendary) tot++;
+  for(let i=0;i<s.deck.length;i++) if(C[s.deck[i].id].legendary) left++;
+  return { tot:tot || 3, left:left };
+}
+
 function barHtml(side){
   const s = st.sides[side];
   const pct = Math.max(0, s.hero) / START_HP * 100;
   let pips = '';
   for(let i=0;i<MAX_AP;i++) pips += '<span class="pip' + (i < s.ap ? ' on' : '') + '"></span>';
   const low = s.hero <= 8 ? ' low' : '';
+  const leg = legCounts(side);
   return '<div class="who">' + (side === 'p' ? 'إنت' : 'الخصم') +
     '<small>' + DECKS[s.deckKey].name + '</small></div>' +
     '<div class="hpwrap"><div class="hpbar' + low + '"><div class="hpfill' + (side === 'p' ? ' friendly' : '') +
     '" style="width:' + pct + '%"></div></div><div class="hptext">' + s.hero + '/25</div></div>' +
     '<div class="pips">' + pips + '</div>' +
     '<div class="apbadge">' + s.ap + ' نقطة</div>' +
-    '<div class="counters"><span title="الديك">🃏 <b>' + s.deck.length + '</b></span><span title="الإيد">✋ <b>' + s.hand.length + '</b></span></div>';
+    '<div class="counters">' +
+      '<div class="deckpile' + (s.deck.length ? '' : ' empty') + '" id="dp-' + side + '" title="كروت فاضلة في مجموعتك">' +
+        '<div class="dstack"><i></i><i></i><i></i></div>' +
+        '<div class="dtxt"><span class="dnum">' + s.deck.length + '</span>' +
+        '<span class="dlbl">' + (s.deck.length ? 'كروت فاضلة' : 'المجموعة خلصت') + '</span></div>' +
+      '</div>' +
+      '<div class="legpile' + (leg.left ? '' : ' gone') + '" id="lg-' + side + '" title="الأسطوريين اللي لسه في مجموعتك">' +
+        '<span class="lgstar">★</span>' +
+        '<span class="lgpips">' + (function(){
+          let o = '';
+          for(let i=0;i<leg.tot;i++) o += '<i class="' + (i < leg.left ? 'on' : '') + '"></i>';
+          return o;
+        })() + '</span>' +
+        '<span class="lgnum">' + leg.left + '/' + leg.tot + '</span>' +
+      '</div>' +
+      '<div class="handpile" title="كروت في إيدك"><span class="hicon">✋</span><b>' + s.hand.length + '</b></div>' +
+    '</div>';
 }
 
 function kwBadge(cd){
@@ -1879,6 +2027,14 @@ function renderHand(){
     const el = cardEl(card, { hand:true, sel: sel && sel.kind === 'hand' && sel.idx === i });
     if(!seenUids[card.uid]){ el.classList.add('new'); seenUids[card.uid] = 1; }
     (function(idx, cd){
+      const bx = document.createElement('button');
+      bx.className = 'burn';
+      bx.type = 'button';
+      bx.title = 'دمّر الكارت ده من إيدك';
+      bx.setAttribute('aria-label', 'دمّر الكارت');
+      bx.textContent = '✖';
+      bx.onclick = function(ev){ ev.stopPropagation(); burnCard(idx); };
+      el.appendChild(bx);
       el.onclick = function(){
         if(st.active !== 'p' || st.over) return;
         sfx('click');
@@ -1904,6 +2060,20 @@ function renderHand(){
     hand.appendChild(el);
   }
   if(!s.hand.length) hand.innerHTML = '<div class="emptyhand">إيدك فاضية.</div>';
+}
+
+function burnCard(idx){
+  if(!st || st.over || st.active !== 'p'){ showTip('استنى دورك عشان تحرق كارت.'); return; }
+  const s = st.sides.p;
+  if(idx < 0 || idx >= s.hand.length) return;
+  const card = s.hand.splice(idx,1)[0];
+  sel = null; selLane = null; mode = null;
+  log(st, 'حرقت كارت: ' + C[card.id].name + ' — مكان فاضي في إيدك.');
+  st.events = [{ t:'burn' }];
+  render();
+  animate(st.events); playEventSounds(st.events); st.events = [];
+  saveGame();
+  showTip('الكارت اتحرق. إيدك بقى فيها ' + s.hand.length + ' كارت.');
 }
 
 function showTip(t){ $('tip').textContent = t; }
@@ -1962,6 +2132,26 @@ function animate(events){
         if(C[card.id].legendary){ legendaryFlash(card); sfx('legendary'); }
         else sfx('holo');
       }
+    } else if(e.t === 'draw'){
+      const dp = document.getElementById('dp-' + e.side);
+      if(dp){
+        dp.classList.remove('draw');
+        void dp.offsetWidth;
+        dp.classList.add('draw');
+        setTimeout(function(){ if(dp) dp.classList.remove('draw'); }, 620);
+        floatAt('#dp-' + e.side, '-1', 'drawf');
+      }
+      if(e.leg){
+        const lg = document.getElementById('lg-' + e.side);
+        if(lg){
+          lg.classList.remove('hit'); void lg.offsetWidth; lg.classList.add('hit');
+          setTimeout(function(){ if(lg) lg.classList.remove('hit'); }, 900);
+          floatAt('#lg-' + e.side, 'أسطوري!', 'legf');
+        }
+      }
+    } else if(e.t === 'burn'){
+      const hz = document.querySelector('.handzone');
+      if(hz){ hz.classList.add('burning'); setTimeout(function(){ hz.classList.remove('burning'); }, 420); }
     } else if(e.t === 'attack'){
       const c = document.querySelector('.card[data-side="' + e.side + '"][data-li="' + e.li + '"]');
       if(c){ c.classList.add('attack'); setTimeout(function(){ c.classList.remove('attack'); }, 360); }
@@ -2134,4 +2324,4 @@ updateMuteBtn();
 showMenu();
 </script>
 </body>
-                </html>
+  </html>

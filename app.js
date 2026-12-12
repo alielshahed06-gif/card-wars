@@ -2343,7 +2343,7 @@ function playCine(id, name, onDone){
    ساحة التجارب — حط وحش قصاد وحش وشوف تأثير الهجوم
    ========================================================= */
 const AR_LANDS = ['desert','forest','mountain','sea'];
-const AR = { a:[null,null,null,null], p:[null,null,null,null], land:['desert','forest','mountain','sea'], built:[0,0,0,0], sel:null, act:null, filter:'all' };
+const AR = { a:[null,null,null,null], p:[null,null,null,null], land:['desert','forest','mountain','sea'], built:[0,0,0,0], sel:null, act:null, filter:'all', page:0 };
 
 function arAtk(c, li, foe){
   if(!c) return 0;
@@ -2407,7 +2407,7 @@ function arFloop(side, li){
 }
 
 function arOpen(){
-  AR.a = [null,null,null,null]; AR.p = [null,null,null,null]; AR.built = [0,0,0,0]; AR.sel = null; AR.act = null;
+  AR.a = [null,null,null,null]; AR.p = [null,null,null,null]; AR.built = [0,0,0,0]; AR.sel = null; AR.act = null; AR.page = 0;
   const m = $('modal');
   m.style.display = 'flex';
   m.innerHTML = '<div class="arbox"><div class="arhead">' +
@@ -2426,7 +2426,7 @@ function arOpen(){
       '<div class="arpick" id="arPick"></div></div>';
   m.querySelectorAll('.archip[data-f]').forEach(function(b){
     b.onclick = function(){
-      AR.filter = b.dataset.f;
+      AR.filter = b.dataset.f; AR.page = 0;
       m.querySelectorAll('.archip[data-f]').forEach(function(x){ x.classList.remove('on'); });
       b.classList.add('on'); arRender();
     };
@@ -2529,16 +2529,22 @@ function arRender(){
   }
   res.innerHTML = html || '<div class="dim">حط مخلوقات على الطاولة عشان تشوف نتيجة الضرب.</div>';
   b.appendChild(res);
-  // الكروت
+  // الكروت — بنعرض دفعة صغيرة كل مرة عشان الموبايل ما يتقلش
   const pick = $('arPick');
   pick.innerHTML = '';
-  Object.keys(C).forEach(function(id){
+  const list = Object.keys(C).filter(function(id){
     const cd = C[id];
-    if(AR.filter === 'creature' && cd.type !== 'creature') return;
-    if(AR.filter === 'spell' && cd.type !== 'spell') return;
-    if(AR.filter === 'building' && cd.type !== 'building') return;
-    if(AR.filter === 'legendary' && !cd.legendary) return;
-    if(cd.token) return;
+    if(AR.filter === 'creature' && cd.type !== 'creature') return false;
+    if(AR.filter === 'spell' && cd.type !== 'spell') return false;
+    if(AR.filter === 'building' && cd.type !== 'building') return false;
+    if(AR.filter === 'legendary' && !cd.legendary) return false;
+    if(cd.token) return false;
+    return true;
+  });
+  const PER = 24;
+  const shown = list.slice(0, (AR.page + 1) * PER);
+  shown.forEach(function(id){
+    const cd = C[id];
     const cell = document.createElement('div');
     cell.className = 'arpcell' + (AR.sel && AR.sel.id === id ? ' on' : '');
     const built = cardHtml({ id:id, uid:-1, dmg:0, atkBuff:0, defBuff:0, tapped:false, frozen:false }, {});
@@ -2549,4 +2555,13 @@ function arRender(){
     cell.onclick = function(){ AR.sel = mkCard(id); arRender(); };
     pick.appendChild(cell);
   });
+  if(list.length > shown.length){
+    const more = document.createElement('button');
+    more.className = 'archip';
+    more.style.margin = '10px auto';
+    more.textContent = 'شوف كروت أكتر (' + (list.length - shown.length) + ' فاضل)';
+    more.onclick = function(){ AR.page = (AR.page || 0) + 1; arRender(); };
+    pick.appendChild(more);
+  }
+  if(!list.length) pick.innerHTML = '<div class="dim">مفيش كروت في الفلتر ده.</div>';
 }

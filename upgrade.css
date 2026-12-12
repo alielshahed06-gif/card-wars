@@ -1,0 +1,144 @@
+/* ===== traps.css ===== */
+/* =========================================================
+   traps.css — شاشة اختيار الفخاخ بالكروت الكاملة
+   ========================================================= */
+
+.trapsel{position:fixed;inset:0;z-index:86;display:flex;align-items:center;justify-content:center;
+  padding:12px;background:radial-gradient(900px 520px at 50% -6%,rgba(58,26,92,.62),rgba(3,6,10,.95));
+  backdrop-filter:blur(4px);animation:tsIn .18s ease-out}
+@keyframes tsIn{from{opacity:0}to{opacity:1}}
+
+.tsbox{width:100%;max-width:1000px;max-height:96vh;display:flex;flex-direction:column;gap:9px;
+  border:1px solid #6a4a8a;border-radius:18px;padding:14px 16px 12px;
+  background:linear-gradient(180deg,rgba(32,22,52,.98),rgba(9,7,16,.99));
+  box-shadow:0 30px 90px rgba(0,0,0,.85), inset 0 1px 0 rgba(255,255,255,.06)}
+.trapsel.fire .tsbox{border-color:#4fd39a;
+  background:radial-gradient(700px 300px at 50% -10%,rgba(20,80,58,.55),transparent 70%),
+    linear-gradient(180deg,rgba(10,30,24,.99),rgba(5,12,10,.99));
+  box-shadow:0 30px 90px rgba(0,0,0,.85), 0 0 26px rgba(79,211,154,.28), inset 0 1px 0 rgba(255,255,255,.06)}
+
+.tshead{text-align:center;flex:0 0 auto}
+.tskick{font-size:11px;letter-spacing:1px;color:#c9a8ff}
+.trapsel.fire .tskick{color:#7ef0bb}
+.tstitle{font-size:16.5px;color:#fff;margin-top:3px;font-weight:800}
+.tstitle b{color:#ffd76a}
+.trapsel.fire .tstitle b{color:#9dffcb}
+.tssub{font-size:11px;color:#a8b8cc;margin-top:5px;line-height:1.55;max-width:640px;margin-inline:auto}
+
+.tsgrid{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;align-items:flex-start;
+  overflow-y:auto;overflow-x:hidden;padding:4px 2px;flex:1 1 auto;min-height:0;
+  scrollbar-width:thin;scrollbar-color:#3a2a52 transparent}
+.tsgrid::-webkit-scrollbar{width:6px}
+.tsgrid::-webkit-scrollbar-thumb{background:#3a2a52;border-radius:3px}
+
+.tscell{display:flex;flex-direction:column;align-items:center;gap:6px;cursor:pointer;
+  padding:7px;border-radius:14px;border:1px solid transparent;transition:border-color .14s,background .14s,transform .14s;
+  -webkit-tap-highlight-color:transparent}
+.tscell:hover{border-color:#6a4a8a;background:rgba(120,80,190,.10)}
+.tscell.sel{border-color:#ffd76a;background:rgba(255,200,60,.10);
+  box-shadow:0 0 0 2px rgba(255,215,106,.4), 0 0 22px rgba(255,200,60,.22)}
+.tscell.ping{animation:tsPing .45s ease-out}
+@keyframes tsPing{0%{transform:scale(1)}45%{transform:scale(1.03)}100%{transform:scale(1)}}
+
+.tscell .card.tscard{width:200px;max-width:200px;cursor:pointer;flex:0 0 auto}
+.tscell.sel .card.tscard{box-shadow:0 0 0 3px #ffd76a, 0 16px 40px rgba(0,0,0,.8)}
+
+.tscellfoot{display:flex;justify-content:center;width:100%}
+.tstag{font-size:9.5px;color:#9df0c6;background:rgba(16,56,42,.85);border:1px solid #3d8f6c;
+  border-radius:999px;padding:2px 9px;letter-spacing:.2px;white-space:nowrap}
+
+.tsfoot{display:flex;gap:10px;justify-content:center;align-items:center;flex-wrap:wrap;flex:0 0 auto;
+  padding-top:4px;border-top:1px solid rgba(120,90,170,.28)}
+.tsfoot .btn{padding:10px 16px;font-size:13.5px}
+.tsfoot .btn:disabled{opacity:.45}
+
+
+/* النص كامل مهما كان عرض الشاشة — الشاشة دي اتعملت مخصوص عشان يقرأ الفخ */
+.tscell .tscard .txt{display:block !important;font-size:11px;line-height:1.42;min-height:46px;padding:4px 8px}
+.tscell .tscard .en{display:block !important;font-size:9px}
+.tscell .tscard .art{height:47%}
+@media (max-width:560px){
+  .tscell .tscard .txt{font-size:10.5px;min-height:44px}
+}
+
+/* ---------- موبايل ---------- */
+@media (max-width:560px){
+  .trapsel{padding:6px}
+  .tsbox{padding:10px 10px 9px;border-radius:15px;gap:7px;max-height:98vh}
+  .tstitle{font-size:14px}
+  .tssub{font-size:10px;line-height:1.5}
+  .tsgrid{gap:6px}
+  .tscell{padding:5px;gap:5px}
+  .tscell .card.tscard{width:calc((100vw - 72px) / 2);max-width:calc((100vw - 72px) / 2)}
+  .tsfoot .btn{padding:11px 14px;font-size:13px;flex:1 1 auto}
+}
+
+/* ---------- شريحة الفخ لما يبقى فيه أكتر من واحد ---------- */
+.trapchip.mult{width:38px}
+.trapchip.mult .tct{font-size:6.5px;letter-spacing:0}
+
+/* ===== extras.css ===== */
+/* =========================================================
+   extras.css — شارة تحصين الأسطوري + زرار بناء الكتيبة
+   ========================================================= */
+
+/* شارة التحصين على كارت الأسطوري */
+.card .immbadge{position:absolute;bottom:calc(46% + 3px);right:4px;z-index:6;font-style:normal;
+  font-size:6.5px;line-height:1;padding:2px 4px;border-radius:5px;letter-spacing:0;
+  color:#ffe9a8;background:linear-gradient(180deg,rgba(92,66,10,.96),rgba(38,25,4,.96));
+  border:1px solid #ffd76a;box-shadow:0 0 8px rgba(255,215,106,.5);white-space:nowrap;pointer-events:none}
+.card.big .immbadge{font-size:9px;padding:3px 7px;border-radius:7px}
+.hand .card .immbadge{font-size:6px;padding:1px 3px;bottom:calc(42% + 2px)}
+@media (max-width:520px){
+  .card .immbadge{bottom:calc(50% + 2px);font-size:6px;padding:1px 3px}
+}
+
+/* لحظة «لا تتأثر» */
+.card.fx-immune{animation:immHit .85s ease-out}
+@keyframes immHit{
+  0%{filter:none}
+  12%{filter:brightness(2.1) saturate(.25);box-shadow:0 0 0 3px rgba(255,215,106,.95), 0 0 28px rgba(255,200,60,.75)}
+  45%{filter:brightness(1.35)}
+  100%{filter:none}
+}
+.float.immunef{font-size:13px;font-weight:900;color:#ffe9a8;top:20%;
+  text-shadow:0 0 12px rgba(255,200,60,.9), 0 2px 8px #000}
+
+/* زرار بناء الكتيبة التلقائي */
+.dbside .btn.auto{display:block;width:100%;margin:0 0 6px;padding:10px 8px;font-size:12.5px;font-weight:900;
+  background:linear-gradient(180deg,#3d2c68,#241a3f);border-color:#8a6ee0;color:#e9e1ff;
+  box-shadow:0 3px 0 rgba(0,0,0,.5), inset 0 1px 0 rgba(255,255,255,.14);white-space:nowrap}
+.dbside .btn.auto:hover{background:linear-gradient(180deg,#513a8a,#2f2254);border-color:#b39bff}
+
+/* ---------- شجرة الحياة: شاشة الاختيار ---------- */
+.trapsel.tol .tsbox{max-width:720px;border-color:#4a8a5c;
+  background:radial-gradient(700px 320px at 50% -10%,rgba(24,80,44,.55),transparent 70%),
+    linear-gradient(180deg,rgba(12,30,20,.99),rgba(5,12,8,.99))}
+.trapsel.tol .tskick{color:#9dffc0}
+.tolopts{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;padding:6px 0 2px}
+.tolopt{flex:1 1 260px;max-width:320px;display:flex;flex-direction:column;align-items:center;gap:4px;
+  padding:16px 14px;border-radius:16px;cursor:pointer;text-align:center;
+  border:1px solid #3f7a55;background:linear-gradient(180deg,#16321f,#0b1a12);color:#e8fff0;
+  transition:transform .14s,border-color .14s,box-shadow .14s}
+.tolopt:hover:not(:disabled){transform:translateY(-2px);border-color:#7ef0a8;box-shadow:0 10px 26px rgba(0,0,0,.55)}
+.tolopt:disabled{opacity:.45;cursor:not-allowed}
+.tolopt .tolico{font-size:30px;line-height:1}
+.tolopt .tolt{font-size:15px;font-weight:900;color:#c8ffdd}
+.tolopt .told{font-size:12px;color:#a9d9bd;line-height:1.5}
+.tolopt .tolp{font-size:10.5px;color:#8fc0a4;margin-top:2px}
+.tolpickrow{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;padding:8px 0 2px}
+.tolpickhead{flex:1 1 100%;text-align:center;font-size:11.5px;color:#a9d9bd;margin-bottom:2px}
+.tolpick{display:flex;flex-direction:column;align-items:center;gap:3px;width:104px;padding:7px 5px;cursor:pointer;
+  border-radius:12px;border:1px solid #3f7a55;background:linear-gradient(180deg,#14301e,#0a1710);color:#e8fff0}
+.tolpick:hover{border-color:#7ef0a8;box-shadow:0 8px 20px rgba(0,0,0,.5)}
+.tolpart{width:88px;height:62px;border-radius:8px;overflow:hidden;display:flex;align-items:center;justify-content:center;
+  background:#0a1710;font-size:26px}
+.tolpart img{width:100%;height:100%;object-fit:cover;display:block}
+.tolpname{font-size:10.5px;font-weight:800;text-align:center;line-height:1.2}
+.tolpstats{font-size:9.5px;color:#9df0c6;direction:ltr}
+@media (max-width:560px){
+  .tolopt{flex:1 1 100%;max-width:none;padding:12px 10px}
+  .tolopt .tolico{font-size:24px}
+  .tolpick{width:88px}
+  .tolpart{width:74px;height:52px}
+}

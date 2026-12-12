@@ -921,10 +921,16 @@ function attack(st, side, li, targetLi){
       st.events.push({ t:'heroHit', side:foeSide, n:over });
       log(st, 'الضرر الزايد ' + over + ' عدّى على بطل الخصم.');
     }
+    const defDied = !foe.lanes[targetLi].creature;
+    const exactKill = defDied && over === 0;
     if(hasKw(c, 'ranged')) st.events.push({ t:'ranged', side:side, li:li });
     else if(myAtk > defAtk){
       st.events.push({ t:'crush', side:side, li:li });
       log(st, C[c.id].name + ' أقوى من ' + C[target.id].name + ' — مفيش ضرر راجع.');
+    } else if(myAtk === defAtk || exactKill){
+      /* التعادل بيروح للمهاجم: المدافع بيموت ومفيش ضرر راجع على المهاجم */
+      st.events.push({ t:'tie', side:side, li:li });
+      log(st, 'تعادل ' + myAtk + '/' + myAtk + ' — ' + C[target.id].name + ' مات ومفيش ضرر راجع على ' + C[c.id].name + '.');
     } else damageCreature(st, side, li, defAtk, { venom:defVenom, killer:{ side:foeSide, li:targetLi } });
   }
   checkWin(st);
@@ -2314,6 +2320,8 @@ function animate(events){
       if(e.side === 'p') shake();
     } else if(e.t === 'heal'){
       floatAt('.slot[data-side="' + e.side + '"][data-li="0"]', '+' + e.n, 'heal');
+    } else if(e.t === 'tie'){
+      floatAt('.slot[data-side="' + e.side + '"][data-li="' + e.li + '"]', 'تعادل ⚔', 'tie');
     } else if(e.t === 'ondeath'){
       const sl = '.slot[data-side="' + e.side + '"][data-li="' + e.li + '"]';
       floatAt(sl, '💀 ' + (e.txt || 'آخر نفس'), 'ondeath');
@@ -2436,7 +2444,7 @@ function showMenu(){
     sv.deck + ' قصاد ' + sv.enemy + ' · الدور ' + sv.turn + ' · صحة ' + sv.hero + ' لـ ' + sv.enemyHero + '</small></button>' : '';
   $('modal').innerHTML = '<div class="box wide"><h2>حروب البطاقات</h2>' +
     '<p>4 لينز قصاد بعض. بطلك 25 صحة، ونقاط العمل بتزيد كل دور لحد 10. المخلوق ينزل في أرضه بس (أو في الحقول). ' +
-    'اللين اللي قصاده فاضي؟ الضرر على البطل على طول. ولو هجومك أكبر من صحة اللي قصادك، الزيادة بتروح على بطله. الأسطوريين في كتيبتك انت بس.</p>' +
+    'اللين اللي قصاده فاضي؟ الضرر على البطل على طول. ولو هجومك قد صحة اللي قصادك أو أكتر، هو بيموت، والزيادة بتروح على بطله. ولو هجومك مساوي لهجومه، هو بيموت وإنت مش بتاخد ضرر راجع — التعادل بيروح للمهاجم. الأسطوريين في كتيبتك انت بس.</p>' +
     '<p class="sub">اختار كتيبة — الخصم بياخد واحدة من التانين.</p>' + resume + decks +
     '<button class="deckbtn arena" id="btnArena"><b>ساحة التجارب 🧪</b><small>حط وحش قصاد وحش (أو كذا وحش) وشوف تأثير الهجوم — من غير ماتش</small></button>' +
     '<p class="tiny">فلووب = تضغط المخلوق عشان يستخدم قدرته بدل الهجوم — ببلاش، من غير نقاط عمل، مرة واحدة في الدور. الطائر يهجم على أي لين. التعاويذ اللي ليها هدف بتختار المخلوق بنفسك.</p></div>';

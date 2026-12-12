@@ -361,7 +361,7 @@ const CINE = {};
 /* تحميل الأصول الكاملة في الخلفية (نسخة الموقع) */
 const ASSET_MAN = {"img": {"parts": ["assets/img.1.b64", "assets/img.2.b64", "assets/img.3.b64"], "order": ["pharaoh", "treeOfLife", "dragon"], "len": {"pharaoh": 129964, "treeOfLife": 191352, "dragon": 139480}, "mime": "image/webp"}, "vid": {"parts": ["assets/vid.1.b64", "assets/vid.2.b64", "assets/vid.3.b64", "assets/vid.4.b64"], "order": ["pharaoh", "treeOfLife", "dragon"], "len": {"pharaoh": 268736, "treeOfLife": 354636, "dragon": 248992}, "mime": "video/mp4"}};
 
-const ART_MAN = [{"parts": ["assets/b1.1.b64", "assets/b1.2.b64"], "order": ["creepingSands", "djinn", "ember", "falcon", "guard", "oasisSpring", "raider", "sage", "sandCamp", "sandstorm", "scarab", "scorpion", "sphinx", "trader", "vulture", "wyrm", "avalanche", "bull", "eagle", "forge", "fortress", "giant", "golem", "idol", "ironWill", "quarry", "ram", "reaper", "rockslide", "rune", "sentinel", "slinger", "stoneRain", "watchtower", "whirlwind", "wind", "barkShield", "bear", "bloom", "crow", "desertBolt", "dock", "dryad", "groveCall", "groveTemple", "grub", "monarch", "naturesWrath", "nomad", "owl", "palmGrove", "quicksand", "renewal", "sapling", "spear", "spider", "thornHedge", "treant", "treeOfLife", "vine", "witch", "wolf", "captain", "crab", "croc", "deepFreeze", "frog", "frostbolt", "kelp", "kraken", "leviathan", "lighthouse", "moonwell", "pearl", "riverMouth", "seaBreath", "serpent", "tide", "tideCall", "viper", "wave", "crownOfThree"], "len": {"creepingSands": 22232, "djinn": 21528, "ember": 27212, "falcon": 19000, "guard": 30224, "oasisSpring": 38144, "raider": 22936, "sage": 27520, "sandCamp": 29824, "sandstorm": 22432, "scarab": 31668, "scorpion": 25144, "sphinx": 21464, "trader": 36372, "vulture": 22904, "wyrm": 23828, "avalanche": 36952, "bull": 35968, "eagle": 34988, "forge": 32740, "fortress": 39112, "giant": 40656, "golem": 40228, "idol": 36684, "ironWill": 39920, "quarry": 35824, "ram": 31644, "reaper": 32864, "rockslide": 36496, "rune": 34740, "sentinel": 34792, "slinger": 33256, "stoneRain": 31720, "watchtower": 32984, "whirlwind": 35908, "wind": 36328, "barkShield": 44008, "bear": 28164, "bloom": 37832, "crow": 32104, "desertBolt": 31156, "dock": 39692, "dryad": 41476, "groveCall": 40960, "groveTemple": 44732, "grub": 30716, "monarch": 41152, "naturesWrath": 46072, "nomad": 41184, "owl": 41548, "palmGrove": 48280, "quicksand": 37584, "renewal": 44544, "sapling": 35832, "spear": 44632, "spider": 40788, "thornHedge": 48884, "treant": 43048, "treeOfLife": 44316, "vine": 40616, "witch": 39488, "wolf": 33272, "captain": 32632, "crab": 45508, "croc": 42140, "deepFreeze": 38968, "frog": 41096, "frostbolt": 41400, "kelp": 39844, "kraken": 40304, "leviathan": 37956, "lighthouse": 26776, "moonwell": 35384, "pearl": 36088, "riverMouth": 40404, "seaBreath": 39248, "serpent": 39728, "tide": 39192, "tideCall": 42344, "viper": 37432, "wave": 39064, "crownOfThree": 126096}, "mime": "image/webp"}];
+const ART_MAN = [{"parts": ["assets/b1.1.b64", "assets/b1.2.b64"], "order": ["creepingSands", "djinn", "ember", "falcon", "guard", "oasisSpring", "raider", "sage", "sandCamp", "sandstorm", "scarab", "scorpion", "sphinx", "trader", "vulture", "wyrm", "avalanche", "bull", "eagle", "forge", "fortress", "giant", "golem", "idol", "ironWill", "quarry", "ram", "reaper", "rockslide", "rune", "sentinel", "slinger", "stoneRain", "watchtower", "whirlwind", "wind", "barkShield", "bear", "bloom", "crow", "desertBolt", "dock", "dryad", "groveCall", "groveTemple", "grub", "monarch", "naturesWrath", "nomad", "owl", "palmGrove", "quicksand", "renewal", "sapling", "spear", "spider", "thornHedge", "treant", "treeOfLife", "vine", "witch", "wolf", "captain", "crab", "croc", "deepFreeze", "frog", "frostbolt", "kelp", "kraken", "leviathan", "lighthouse", "moonwell", "pearl", "riverMouth", "seaBreath", "serpent", "tide", "tideCall", "viper", "wave"], "len": {"creepingSands": 22232, "djinn": 21528, "ember": 27212, "falcon": 19000, "guard": 30224, "oasisSpring": 38144, "raider": 22936, "sage": 27520, "sandCamp": 29824, "sandstorm": 22432, "scarab": 31668, "scorpion": 25144, "sphinx": 21464, "trader": 36372, "vulture": 22904, "wyrm": 23828, "avalanche": 36952, "bull": 35968, "eagle": 34988, "forge": 32740, "fortress": 39112, "giant": 40656, "golem": 40228, "idol": 36684, "ironWill": 39920, "quarry": 35824, "ram": 31644, "reaper": 32864, "rockslide": 36496, "rune": 34740, "sentinel": 34792, "slinger": 33256, "stoneRain": 31720, "watchtower": 32984, "whirlwind": 35908, "wind": 36328, "barkShield": 44008, "bear": 28164, "bloom": 37832, "crow": 32104, "desertBolt": 31156, "dock": 39692, "dryad": 41476, "groveCall": 40960, "groveTemple": 44732, "grub": 30716, "monarch": 41152, "naturesWrath": 46072, "nomad": 41184, "owl": 41548, "palmGrove": 48280, "quicksand": 37584, "renewal": 44544, "sapling": 35832, "spear": 44632, "spider": 40788, "thornHedge": 48884, "treant": 43048, "treeOfLife": 44316, "vine": 40616, "witch": 39488, "wolf": 33272, "captain": 32632, "crab": 45508, "croc": 42140, "deepFreeze": 38968, "frog": 41096, "frostbolt": 41400, "kelp": 39844, "kraken": 40304, "leviathan": 37956, "lighthouse": 26776, "moonwell": 35384, "pearl": 36088, "riverMouth": 40404, "seaBreath": 39248, "serpent": 39728, "tide": 39192, "tideCall": 42344, "viper": 37432, "wave": 39064}, "mime": "image/webp"}];
 
 function loadPack(kind, cb){
   const m = ASSET_MAN[kind];
@@ -382,7 +382,7 @@ function loadPack(kind, cb){
   };
   const next = function(i){
     if(i >= m.parts.length){ finish(); return; }
-    fetch(m.parts[i] + '?v=0ae029ff').then(function(r){
+    fetch(m.parts[i] + '?v=d84b7a1c').then(function(r){
       if(!r.ok) throw new Error('asset ' + r.status);
       return r.text();
     }).then(function(t){ s += t.replace(/\s+/g, ''); next(i + 1); })
@@ -409,7 +409,7 @@ function loadArtPack(i, cb){
   };
   const next = function(j){
     if(j >= m.parts.length){ finish(); return; }
-    fetch(m.parts[j] + '?v=0ae029ff').then(function(r){
+    fetch(m.parts[j] + '?v=d84b7a1c').then(function(r){
       if(!r.ok) throw new Error('art ' + r.status);
       return r.text();
     }).then(function(t){ s += t.replace(/\s+/g, ''); next(j + 1); })
@@ -2784,12 +2784,15 @@ function showMenu(){
     '<p>4 لينز قصاد بعض. بطلك 25 صحة، ونقاط العمل بتزيد كل دور لحد 10. المخلوق ينزل في أرضه بس (أو في الحقول). ' +
     'اللين اللي قصاده فاضي؟ الضرر على البطل على طول. ولو هجومك قد صحة اللي قصادك أو أكتر، هو بيموت، والزيادة بتروح على بطله. ولو هجومك مساوي لهجومه، هو بيموت وإنت مش بتاخد ضرر راجع — التعادل بيروح للمهاجم. الأسطوريين في كتيبتك انت بس.</p>' +
     '<p class="sub">اختار كتيبة — الخصم بياخد واحدة من التانين.</p>' + resume + decks +
+    '<button class="deckbtn" id="btnDeck"><b>🛠 كتيبتي <i>My Deck</i></b><small>ابنِ كتيبتك بنفسك من كل الكروت — تتحفظ وتلعب بيها.</small></button>' +
     '<button class="deckbtn arena" id="btnArena"><b>ساحة التجارب 🧪</b><small>حط وحش قصاد وحش (أو كذا وحش) وشوف تأثير الهجوم — من غير ماتش</small></button>' +
     '<p class="tiny">فلووب = تضغط المخلوق عشان يستخدم قدرته بدل الهجوم — ببلاش، من غير نقاط عمل، مرة واحدة في الدور. الطائر يهجم على أي لين. التعاويذ اللي ليها هدف بتختار المخلوق بنفسك.</p></div>';
   const btns = $('modal').querySelectorAll('.deckbtn');
   for(let i=0;i<btns.length;i++) btns[i].onclick = function(){ if(btns[i].dataset.deck) startGame(btns[i].dataset.deck); };
   const rb = $('btnResume');
   if(rb) rb.onclick = function(){ sfx('click'); resumeGame(sv.o); };
+  const dk = $('btnDeck');
+  if(dk) dk.onclick = function(){ sfx('click'); openDeckBuilder(); };
   const ab = $('btnArena');
   if(ab) ab.onclick = function(){ sfx('click'); arOpen(); };
 }
@@ -3443,4 +3446,124 @@ function playFuseCine(card, onDone){
   wrap.addEventListener('click', function(ev){ if(ev.target === wrap) finish(); });
   setTimeout(function(){ if(typeof sfx === 'function') sfx('roar'); if(typeof shake === 'function') shake(); }, 1150);
   setTimeout(finish, 2950);
+}
+/* =========================================================
+   بناء الكتيبة
+   ========================================================= */
+const CUSTOM_KEY = 'cw.deck.v1';
+const DB_MAX = 40, DB_MIN = 25, DB_COPIES = 3;
+const DB_LANDS = ['desert','forest','mountain','sea','field'];
+let db = null;
+
+function customDeckRaw(){
+  try{ const s = localStorage.getItem(CUSTOM_KEY); return s ? JSON.parse(s) : null; }catch(e){ return null; }
+}
+function customDeckValid(o){
+  if(!o || !o.cards || o.cards.length < DB_MIN || !o.lanes || o.lanes.length !== LANES) return false;
+  for(let i=0;i<o.lanes.length;i++) if(DB_LANDS.indexOf(o.lanes[i]) < 0) return false;
+  return true;
+}
+function registerCustomDeck(){
+  const o = customDeckRaw();
+  if(!customDeckValid(o)){ delete DECKS.custom; return false; }
+  DECKS.custom = { key:'custom', name:'كتيبتي', en:'My Deck', desc:'الكتيبة اللي بنيتها بنفسك.',
+    lanes:o.lanes.slice(), cards:o.cards.slice() };
+  return true;
+}
+registerCustomDeck();
+
+function deckPoolIds(){
+  return Object.keys(C).filter(function(id){
+    const cd = C[id];
+    return !cd.token && !cd.fused;
+  }).sort(function(a,b){
+    const ca = C[a].cost || 0, cb = C[b].cost || 0;
+    if(ca !== cb) return ca - cb;
+    return (C[a].name || '').localeCompare(C[b].name || '', 'ar');
+  });
+}
+
+function dbCount(id){
+  let n = 0;
+  for(let i=0;i<db.cards.length;i++) if(db.cards[i] === id) n++;
+  return n;
+}
+
+function openDeckBuilder(){
+  const o = customDeckRaw();
+  db = { cards: (o && o.cards) ? o.cards.slice() : [], lanes: (o && o.lanes) ? o.lanes.slice() : ['desert','forest','mountain','sea'] };
+  if(db.lanes.length !== LANES) db.lanes = ['desert','forest','mountain','sea'];
+  renderDeckBuilder();
+}
+
+function dbTileHtml(id){
+  const cd = C[id];
+  const n = dbCount(id);
+  const art = cardArt(id) || heroArt(id);
+  const lt = LAND[cd.land] ? LAND[cd.land].icon : '★';
+  return '<button class="dbtile' + (n ? ' picked' : '') + '" data-id="' + id + '" type="button">' +
+    '<span class="dbtart">' + (art ? '<img alt="" src="' + art + '">' : '<i>' + (cd.icon || '✦') + '</i>') + '</span>' +
+    '<span class="dbtc">' + (cd.cost || 0) + '</span>' +
+    (n ? '<span class="dbtn">' + n + '</span>' : '') +
+    '<span class="dbtlt">' + lt + '</span>' +
+    '<span class="dbtname">' + cd.name + '</span>' +
+    '</button>';
+}
+
+function renderDeckBuilder(){
+  const m = $('modal');
+  m.style.display = 'flex';
+  const pool = deckPoolIds();
+  const need = DB_MIN - db.cards.length;
+  const lanesHtml = db.lanes.map(function(l, i){
+    return '<button class="dblane" data-lane="' + i + '" type="button">' +
+      (LAND[l] ? LAND[l].icon + ' ' + LAND[l].ar : l) + '</button>';
+  }).join('');
+  m.innerHTML = '<div class="box dbbox">' +
+    '<h2>كتيبتي</h2>' +
+    '<p class="dbsub">اختار الكروت اللي عايزها. الحد الأقصى ' + DB_MAX + ' كارت، وأقصى 3 نسخ من نفس الكارت. لازم ' + DB_MIN + ' على الأقل عشان تلعب.</p>' +
+    '<div class="dbrow"><span class="dblbl">أرضياتك الأربعة:</span>' + lanesHtml + '</div>' +
+    '<div class="dbcount' + (need > 0 ? ' low' : '') + '">' + db.cards.length + ' / ' + DB_MAX +
+      (need > 0 ? ' — ناقص ' + need + ' كارت' : ' — تمام ✓') + '</div>' +
+    '<div class="dbgrid">' + pool.map(dbTileHtml).join('') + '</div>' +
+    '<div class="dbbtns">' +
+      '<button class="btn primary" id="dbSave">احفظ الكتيبة</button>' +
+      '<button class="btn ghost" id="dbClear">فضّي الكل</button>' +
+      '<button class="btn ghost" id="dbBack">رجوع</button>' +
+    '</div>' +
+  '</div>';
+  const tiles = m.querySelectorAll('.dbtile');
+  for(let i=0;i<tiles.length;i++){
+    tiles[i].onclick = function(){
+      const id = tiles[i].dataset.id;
+      const n = dbCount(id);
+      if(n >= DB_COPIES){ showTip('أقصى ' + DB_COPIES + ' نسخ من نفس الكارت.', true); return; }
+      if(db.cards.length >= DB_MAX){ showTip('الكتيبة وصلت الحد الأقصى (' + DB_MAX + ').', true); return; }
+      db.cards.push(id); sfx('click'); renderDeckBuilder();
+    };
+    tiles[i].oncontextmenu = function(ev){
+      ev.preventDefault();
+      const id = tiles[i].dataset.id;
+      const n = dbCount(id);
+      if(n <= 0) return;
+      db.cards.splice(db.cards.lastIndexOf(id), 1); sfx('click'); renderDeckBuilder();
+    };
+  }
+  const lanes = m.querySelectorAll('.dblane');
+  for(let i=0;i<lanes.length;i++){
+    lanes[i].onclick = function(){
+      const k = parseInt(lanes[i].dataset.lane, 10);
+      const at = DB_LANDS.indexOf(db.lanes[k]);
+      db.lanes[k] = DB_LANDS[(at + 1) % DB_LANDS.length];
+      sfx('click'); renderDeckBuilder();
+    };
+  }
+  $('dbSave').onclick = function(){
+    if(db.cards.length < DB_MIN){ showTip('محتاج ' + DB_MIN + ' كارت على الأقل — ناقص ' + (DB_MIN - db.cards.length) + '.', true); return; }
+    try{ localStorage.setItem(CUSTOM_KEY, JSON.stringify({ cards: db.cards, lanes: db.lanes, ts: Date.now() })); }catch(e){}
+    registerCustomDeck();
+    showMenu();
+  };
+  $('dbClear').onclick = function(){ db.cards = []; sfx('click'); renderDeckBuilder(); };
+  $('dbBack').onclick = function(){ showMenu(); };
 }

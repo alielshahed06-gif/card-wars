@@ -80,7 +80,7 @@ def({ id:'witch', name:'ساحرة الطحالب', en:'Moss Witch', type:'creat
 def({ id:'leviathan', name:'عظيم الأعماق', en:'Deep Leviathan', type:'creature', cost:6, atk:6, hp:7, land:'sea', icon:'🐋',
   kw:['vengeance'], text:'انتقام: لما يموت، بيضرب اللي قتله بقوة هجومه.' });
 def({ id:'monarch', name:'ملك الغابة', en:'Grove Monarch', type:'creature', cost:5, atk:4, hp:5, land:'forest', icon:'🦌',
-  floop:{ cost:2, kind:'damageFacing', n:3 }, text:'فلووب (2): 3 ضرر للمخلوق اللي قصاده.' });
+  floop:{ cost:2, kind:'damageAny', n:3 }, text:'فلووب (2): 3 ضرر لأي مخلوق تختاره على الطاولة.' });
 def({ id:'vine', name:'نبات لاحم', en:'Strangler Vine', type:'creature', cost:3, atk:2, hp:3, land:'forest', icon:'🌿',
   kw:['venom'], text:'سام: أي مخلوق يضربه يفقد 1 هجوم نهائي.' });
 def({ id:'frog', name:'ضفدع القصب', en:'Reed Frog', type:'creature', cost:1, atk:1, hp:2, land:'sea', icon:'🐸',
@@ -151,7 +151,7 @@ def({ id:'desertBolt', name:'سهم الصحراء', en:'Desert Bolt', type:'spe
   effect:{ kind:'damageTarget', n:3 }, target:'enemyCreature', text:'3 ضرر لمخلوق تختاره عند الخصم.' });
 def({ id:'quicksand', name:'رمال متحركة', en:'Quicksand', type:'spell', cost:3, land:'desert', icon:'🕸️',
   effect:{ kind:'freezeTarget' }, target:'enemyCreature', text:'مخلوق تختاره عند الخصم ما يهجمش الدور الجاي.' });
-def({ id:'renewal', name:'تجديد', en:'Renewal', type:'spell', cost:2, land:'forest', icon:'🍃',
+def({ id:'renewal', name:'تجديد', en:'Renewal', type:'spell', cost:1, land:'forest', icon:'🍃',
   effect:{ kind:'draw', n:2 }, text:'اسحب كارتين.' });
 def({ id:'naturesWrath', name:'غضب الطبيعة', en:"Nature's Wrath", type:'spell', cost:4, land:'forest', icon:'🌩️',
   effect:{ kind:'damageAllEnemy', n:2 }, text:'2 ضرر لكل مخلوقات الخصم.' });
@@ -353,7 +353,7 @@ const CINE = {};
 /* تحميل الأصول الكاملة في الخلفية (نسخة الموقع) */
 const ASSET_MAN = {"img": {"parts": ["assets/img.1.b64", "assets/img.2.b64", "assets/img.3.b64"], "order": ["pharaoh", "treeOfLife", "dragon"], "len": {"pharaoh": 129964, "treeOfLife": 191352, "dragon": 139480}, "mime": "image/webp"}, "vid": {"parts": ["assets/vid.1.b64", "assets/vid.2.b64", "assets/vid.3.b64", "assets/vid.4.b64"], "order": ["pharaoh", "treeOfLife", "dragon"], "len": {"pharaoh": 268736, "treeOfLife": 354636, "dragon": 248992}, "mime": "video/mp4"}};
 
-const ART_MAN = [{"parts": ["assets/b1.1.b64", "assets/b1.2.b64"], "order": ["creepingSands", "djinn", "ember", "falcon", "guard", "oasisSpring", "raider", "sage", "sandCamp", "sandstorm", "scarab", "scorpion", "sphinx", "trader", "vulture", "wyrm", "avalanche", "bull", "eagle", "forge", "fortress", "giant", "golem", "idol", "ironWill", "quarry", "ram", "reaper", "rockslide", "rune", "sentinel", "slinger", "stoneRain", "watchtower", "whirlwind", "wind"], "len": {"creepingSands": 22232, "djinn": 21528, "ember": 27212, "falcon": 19000, "guard": 30224, "oasisSpring": 38144, "raider": 22936, "sage": 27520, "sandCamp": 29824, "sandstorm": 22432, "scarab": 31668, "scorpion": 25144, "sphinx": 21464, "trader": 36372, "vulture": 22904, "wyrm": 23828, "avalanche": 36952, "bull": 35968, "eagle": 34988, "forge": 32740, "fortress": 39112, "giant": 40656, "golem": 40228, "idol": 36684, "ironWill": 39920, "quarry": 35824, "ram": 31644, "reaper": 32864, "rockslide": 36496, "rune": 34740, "sentinel": 34792, "slinger": 33256, "stoneRain": 31720, "watchtower": 32984, "whirlwind": 35908, "wind": 36328}, "mime": "image/webp"}];
+const ART_MAN = [{"parts": ["assets/b1.1.b64", "assets/b1.2.b64"], "order": ["creepingSands", "djinn", "ember", "falcon", "guard", "oasisSpring", "raider", "sage", "sandCamp", "sandstorm", "scarab", "scorpion", "sphinx", "trader", "vulture", "wyrm", "avalanche", "bull", "eagle", "forge", "fortress", "giant", "golem", "idol", "ironWill", "quarry", "ram", "reaper", "rockslide", "rune", "sentinel", "slinger", "stoneRain", "watchtower", "whirlwind", "wind", "barkShield", "bear", "bloom", "crow", "desertBolt", "dock", "dryad", "groveCall", "groveTemple", "grub", "monarch", "naturesWrath", "nomad", "owl", "palmGrove", "quicksand", "renewal", "sapling", "spear", "spider", "thornHedge", "treant", "treeOfLife", "vine", "witch", "wolf"], "len": {"creepingSands": 22232, "djinn": 21528, "ember": 27212, "falcon": 19000, "guard": 30224, "oasisSpring": 38144, "raider": 22936, "sage": 27520, "sandCamp": 29824, "sandstorm": 22432, "scarab": 31668, "scorpion": 25144, "sphinx": 21464, "trader": 36372, "vulture": 22904, "wyrm": 23828, "avalanche": 36952, "bull": 35968, "eagle": 34988, "forge": 32740, "fortress": 39112, "giant": 40656, "golem": 40228, "idol": 36684, "ironWill": 39920, "quarry": 35824, "ram": 31644, "reaper": 32864, "rockslide": 36496, "rune": 34740, "sentinel": 34792, "slinger": 33256, "stoneRain": 31720, "watchtower": 32984, "whirlwind": 35908, "wind": 36328, "barkShield": 44008, "bear": 28164, "bloom": 37832, "crow": 32104, "desertBolt": 31156, "dock": 39692, "dryad": 41476, "groveCall": 40960, "groveTemple": 44732, "grub": 30716, "monarch": 41152, "naturesWrath": 46072, "nomad": 41184, "owl": 41548, "palmGrove": 48280, "quicksand": 37584, "renewal": 44544, "sapling": 35832, "spear": 44632, "spider": 40788, "thornHedge": 48884, "treant": 43048, "treeOfLife": 44316, "vine": 40616, "witch": 39488, "wolf": 33272}, "mime": "image/webp"}];
 
 function loadPack(kind, cb){
   const m = ASSET_MAN[kind];
@@ -915,12 +915,16 @@ function floopDests(st, side, li, includeOccupied){
   return out;
 }
 
-function floop(st, side, li, destLi){
+function floop(st, side, li, destLi, target){
   if(!canFloop(st, side, li)) return false;
   const s = st.sides[side];
   const c = s.lanes[li].creature;
   const cd = C[c.id];
   const f = cd.floop;
+  if(f.kind === 'damageAny'){
+    const tg = target || null;
+    if(!tg || tg.li == null || !st.sides[tg.side] || !st.sides[tg.side].lanes[tg.li].creature) return false;
+  }
   if(f.kind === 'move'){
     if(destLi == null || destLi === li) return false;
     s.ap -= floopCost(cd);
@@ -939,6 +943,7 @@ function floop(st, side, li, destLi){
   log(st, C[c.id].name + ' عمل فلووب.');
   if(f.kind === 'healHero') healHero(st, side, f.n);
   else if(f.kind === 'damageFacing') damageCreature(st, other(side), li, f.n, { killer:{ side:side, li:li } });
+  else if(f.kind === 'damageAny') damageCreature(st, target.side, target.li, f.n, { killer:{ side:side, li:li } });
   else if(f.kind === 'damageAllEnemy'){
     for(let i=0;i<LANES;i++) damageCreature(st, other(side), i, f.n, {});
   } else if(f.kind === 'buffAllFriendly'){
@@ -961,7 +966,7 @@ function applyAction(st, a){
     return playCard(st, a.side, a.handIdx, a.li);
   }
   if(a.type === 'attack') return attack(st, a.side, a.li, a.targetLi);
-  if(a.type === 'floop') return floop(st, a.side, a.li, a.destLi);
+  if(a.type === 'floop') return floop(st, a.side, a.li, a.destLi, a.target);
   if(a.type === 'destroy'){
     const s2 = st.sides[a.side];
     if(!s2 || a.li == null || a.li < 0 || a.li >= LANES) return false;
@@ -1121,6 +1126,18 @@ function attackScore(st, side, li, targetLi){
   return -2;
 }
 
+function bestDamageTarget(st, side, n){
+  const foeSide = other(side);
+  let best = null, bestSc = -99;
+  for(let i=0;i<LANES;i++){
+    if(!st.sides[foeSide].lanes[i].creature) continue;
+    const hp = hpOf(st, foeSide, i);
+    const sc = hp <= n ? 100 - hp : 10 - hp;
+    if(sc > bestSc){ bestSc = sc; best = { side:foeSide, li:i }; }
+  }
+  return best;
+}
+
 function floopScore(st, side, li, destLi){
   const me = st.sides[side];
   const c = me.lanes[li].creature;
@@ -1135,6 +1152,18 @@ function floopScore(st, side, li, destLi){
     if(hp <= f.n) return 7;
     if(hp <= f.n + 2) return 3;
     return 0.4;
+  }
+  if(f.kind === 'damageAny'){
+    const foeSide = other(side);
+    let best = -1;
+    for(let i=0;i<LANES;i++){
+      if(!st.sides[foeSide].lanes[i].creature) continue;
+      const hp = hpOf(st, foeSide, i);
+      if(hp <= f.n) best = Math.max(best, 7);
+      else if(hp <= f.n + 2) best = Math.max(best, 3);
+      else best = Math.max(best, 0.4);
+    }
+    return best;
   }
   if(f.kind === 'damageAllEnemy'){
     let n = 0;
@@ -1250,7 +1279,16 @@ function aiChoose(st, sideArg){
   for(let i=0;i<LANES;i++){
     if(!canFloop(st, side, i)) continue;
     const c = me.lanes[i].creature;
-    const isMove = C[c.id].floop.kind === 'move';
+    const fk = C[c.id].floop.kind;
+    if(fk === 'damageAny'){
+      const sc = floopScore(st, side, i, null);
+      if(sc > bestFloopScore){
+        bestFloopScore = sc;
+        bestFloop = { type:'floop', side:side, li:i, target:bestDamageTarget(st, side, C[c.id].floop.n) };
+      }
+      continue;
+    }
+    const isMove = fk === 'move';
     const dests = isMove ? floopDests(st, side, i) : [null];
     for(let d=0; d<dests.length; d++){
       const sc = floopScore(st, side, i, dests[d]);
@@ -1642,6 +1680,9 @@ function highlightFor(side, li){
   if(mode.kind === 'target'){
     for(let i=0;i<mode.targets.length;i++) if(mode.targets[i].side === side && mode.targets[i].li === li) return ' target';
   }
+  if(mode.kind === 'floopTarget'){
+    for(let i=0;i<mode.targets.length;i++) if(mode.targets[i].side === side && mode.targets[i].li === li) return ' target';
+  }
   if(mode.kind === 'attackTarget' && side === 'a') return ' target';
   if(mode.kind === 'moveDest' && side === 'p' && mode.dests.indexOf(li) >= 0)
     return st.sides.p.lanes[li].creature ? ' target swap' : ' target';
@@ -1707,6 +1748,15 @@ function renderBoard(){
   }
 }
 
+function anyCreatureTargets(st){
+  const out = [];
+  for(let i=0;i<LANES;i++){
+    if(st.sides.a.lanes[i].creature) out.push({ side:'a', li:i });
+    if(st.sides.p.lanes[i].creature) out.push({ side:'p', li:i });
+  }
+  return out;
+}
+
 function actionChips(li, creature){
   const chips = document.createElement('div');
   chips.className = 'chips';
@@ -1725,6 +1775,8 @@ function actionChips(li, creature){
     const f = C[creature.id].floop;
     if(f.kind === 'move'){
       mk('➜ تحرّك (' + floopCost(C[creature.id]) + ')', '', function(){ mode = { kind:'moveDest', li:li, dests:floopDests(st, 'p', li, true) }; render(); });
+    } else if(f.kind === 'damageAny'){
+      mk('✨ فلووب (' + floopCost(C[creature.id]) + '): ' + f.n + ' ضرر', '', function(){ mode = { kind:'floopTarget', li:li, targets:anyCreatureTargets(st) }; render(); showTip('اضغط على أي مخلوق على الطاولة عشان الفلووب يضربه.'); });
     } else {
       mk('✨ فلووب (' + (floopCost(C[creature.id]) ? floopCost(C[creature.id]) : 'ببلاش') + ')', '', function(){ doAction({ type:'floop', side:'p', li:li }); });
     }
@@ -2203,6 +2255,14 @@ $('board').addEventListener('click', function(ev){
   if(mode && mode.kind === 'moveDest' && side === 'p' && mode.dests.indexOf(li) >= 0){
     doAction({ type:'floop', side:'p', li: mode.li, destLi: li });
     return;
+  }
+  if(mode && mode.kind === 'floopTarget'){
+    for(let i=0;i<mode.targets.length;i++){
+      if(mode.targets[i].side === side && mode.targets[i].li === li){
+        doAction({ type:'floop', side:'p', li: mode.li, target: mode.targets[i] });
+        return;
+      }
+    }
   }
   if(side === 'p'){
     const c = st.sides.p.lanes[li].creature;

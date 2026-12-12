@@ -136,6 +136,21 @@ button{font-family:inherit}
   border-bottom:1px solid rgba(255,255,255,.08);
   text-shadow:0 4px 10px rgba(0,0,0,.85)}
 .card .art span{filter:drop-shadow(0 3px 6px rgba(0,0,0,.7))}
+.tip.warn{color:#ffc2b6;border-color:#a33a3a;background:rgba(64,16,16,.55)}
+@keyframes droppulse{0%{box-shadow:inset 0 0 0 2px rgba(255,217,138,.55)}50%{box-shadow:inset 0 0 0 3px rgba(255,225,150,.95),0 0 18px rgba(255,205,90,.35)}100%{box-shadow:inset 0 0 0 2px rgba(255,217,138,.55)}}
+.slot.drop{animation:droppulse 1.5s ease-in-out infinite}
+.card .art .landtag{position:absolute;bottom:2px;left:3px;z-index:4;font-style:normal;
+  display:inline-flex;align-items:center;gap:2px;font-size:7.2px;font-weight:800;line-height:1;
+  padding:1.5px 4px;border-radius:5px;letter-spacing:.2px;color:#fff;white-space:nowrap;
+  background:rgba(8,12,18,.82);border:1px solid rgba(255,255,255,.28);
+  text-shadow:0 1px 2px rgba(0,0,0,.9);box-shadow:0 1px 3px rgba(0,0,0,.5)}
+.card .art .lt-desert{background:rgba(96,64,20,.85);border-color:#d3a05a;color:#ffe6bd}
+.card .art .lt-forest{background:rgba(20,64,34,.85);border-color:#57a865;color:#ccffd9}
+.card .art .lt-mountain{background:rgba(48,52,64,.85);border-color:#9096ab;color:#e6ecff}
+.card .art .lt-sea{background:rgba(16,54,80,.85);border-color:#4d8fbb;color:#cdeeff}
+.card .art .lt-field{background:rgba(72,68,24,.85);border-color:#b3ab63;color:#fdf7c4}
+.card .art .lt-any{background:linear-gradient(90deg,rgba(120,80,10,.9),rgba(60,40,8,.9));border-color:#ffd76a;color:#ffe9a8;
+  box-shadow:0 0 8px rgba(255,200,70,.5)}
 .card .nm{font-size:10.5px;font-weight:800;line-height:1.15;text-align:center;padding:2px 4px 0;color:#fff6e2;
   text-shadow:0 1px 2px #000;direction:rtl}
 .card .en{font-size:7px;text-align:center;color:#8ea3bf;direction:ltr;letter-spacing:.3px;line-height:1.1;padding-top:1px}
@@ -365,12 +380,17 @@ button{font-family:inherit}
   .slot .card .txt{display:none}
   .card .cost{width:17px;height:17px;font-size:10px}
   .card .kw{font-size:6px;padding:0 2px}
+  .card .art .landtag{font-size:6.2px;padding:1px 3px;border-radius:4px;bottom:1px;left:2px;gap:1px}
   .card .stats .a,.card .stats .d{font-size:9.5px;min-width:18px}
   .lane{padding:3px;gap:3px}
   .lane .landbar{font-size:8px;padding:0 3px}
   .controls{width:96px}
   .btn{padding:7px 8px;font-size:11px}
-  .tip{font-size:9.5px;min-height:24px}
+  .tip{position:fixed;left:8px;right:8px;bottom:calc(env(safe-area-inset-bottom,0px) + 163px);z-index:45;
+    font-size:10.5px;min-height:0;padding:5px 9px;border-radius:9px;text-align:center;
+    background:rgba(8,12,18,.94);border:1px solid #33465e;box-shadow:0 6px 18px rgba(0,0,0,.6)}
+  .tip:empty{display:none}
+  .tip.warn{background:rgba(52,12,12,.96);border-color:#a33a3a}
   .chip{font-size:9.5px;padding:3px 6px}
   .modal h2{font-size:19px}
 }
@@ -1850,7 +1870,11 @@ function cardHtml(card, o){
     (o.board && (card.atkBuff > 0 || card.defBuff > 0) ? ' buffed' : '') +
     (cd.legendary ? ' legendary' : '');
   let inner = '<div class="glow"></div><div class="cost">' + cd.cost + '</div>' + kwBadge(cd) +
-    '<div class="art"><span>' + (cd.icon || '✦') + '</span></div>' +
+    '<div class="art"><span>' + (cd.icon || '✦') + '</span>' +
+      (cd.legendary
+        ? '<i class="landtag lt-any">★ أي أرض</i>'
+        : '<i class="landtag lt-' + (cd.land || 'field') + '">' + (LAND[cd.land] ? LAND[cd.land].icon + ' ' + LAND[cd.land].ar : 'أي أرض') + '</i>') +
+    '</div>' +
     '<div class="nm">' + cd.name + '</div>' +
     (o.board ? '' : '<div class="en">' + (cd.en || '') + '</div>') +
     '<div class="txt">' + (cd.text || '') + '</div>' + stats;
@@ -2054,7 +2078,9 @@ function renderHand(){
         } else {
           const lanes = playableLanes(st, 'p', idx);
           mode = { kind:'place', handIdx:idx, li:-1 };
-          showTip(lanes.length ? (cd.name + ' — ' + cd.text + ' اختار لين.') : 'مفيش لين ينفع للكارت ده دلوقتي.');
+          const why = whyNot(idx);
+          if(why) showTip(why, true);
+          else showTip('اختار لين من اللي مضوّي (' + lanes.length + ' لين ينفع).');
         }
         render();
       };
@@ -2078,7 +2104,52 @@ function burnCard(idx){
   showTip('الكارت اتحرق. إيدك بقى فيها ' + s.hand.length + ' كارت.');
 }
 
-function showTip(t){ $('tip').textContent = t; }
+function showTip(t, warn){
+  const el = $('tip');
+  el.textContent = t;
+  el.classList.toggle('warn', !!warn);
+}
+
+function whyNot(idx){
+  const s = st.sides.p, card = s.hand[idx];
+  if(!card) return '';
+  const cd = C[card.id];
+  if(s.ap < cd.cost) return 'مش معاك نقاط: محتاج ' + cd.cost + ' ونقاطك ' + s.ap;
+  if(cd.type === 'spell'){
+    if(cd.target && !spellTargets(st, 'p', idx).length) return 'التعويذة دي مش لاقية هدف دلوقتي';
+    return '';
+  }
+  if(playableLanes(st, 'p', idx).length) return '';
+  if(cd.type === 'creature'){
+    let free = 0, wrong = 0;
+    for(let i=0;i<LANES;i++){
+      const l = s.lanes[i];
+      if(l.creature) continue;
+      free++;
+      if(!laneAllows(st, 'p', cd, i)) wrong++;
+    }
+    if(!free) return 'كل اللينات فيها مخلوقات — مفيش لين فاضي';
+    if(wrong === free) return 'محتاج أرض ' + (LAND[cd.land] ? LAND[cd.land].ar : '') + ' — اللينات الفاضية أرضها تانية';
+    return 'مفيش لين ينفع للكارت ده دلوقتي';
+  }
+  let freeB = 0;
+  for(let i=0;i<LANES;i++) if(!s.lanes[i].building) freeB++;
+  if(!freeB) return 'كل اللينات فيها مبانٍ — المبنى محتاج لين فاضي';
+  return 'مفيش لين فاضي للمبنى ده';
+}
+
+function whyLane(idx, li){
+  const s = st.sides.p, card = s.hand[idx];
+  if(!card) return '';
+  const cd = C[card.id], lane = s.lanes[li];
+  if(s.ap < cd.cost) return 'مش معاك نقاط: محتاج ' + cd.cost + ' ونقاطك ' + s.ap;
+  if(cd.type === 'creature'){
+    if(lane.creature) return 'اللين دي فيها مخلوق — لازم لين فاضي';
+    if(!laneAllows(st, 'p', cd, li)) return 'محتاج أرض ' + LAND[cd.land].ar + ' — اللين دي ' + LAND[lane.land].ar;
+  }
+  if(cd.type === 'building' && lane.building) return 'اللين دي فيها مبنى — المبنى محتاج لين فاضي';
+  return '';
+}
 
 function renderControls(){
   const myTurn = st.active === 'p' && !st.over;
@@ -2286,6 +2357,10 @@ $('board').addEventListener('click', function(ev){
     doAction({ type:'play', side:'p', handIdx: mode.handIdx, li:li });
     return;
   }
+  if(mode && mode.kind === 'place' && side === 'p'){
+    const why = whyLane(mode.handIdx, li);
+    if(why){ showTip(why, true); return; }
+  }
   if(mode && mode.kind === 'target'){
     for(let i=0;i<mode.targets.length;i++){
       if(mode.targets[i].side === side && mode.targets[i].li === li){
@@ -2326,4 +2401,4 @@ updateMuteBtn();
 showMenu();
 </script>
 </body>
-    </html>
+  </html>

@@ -108,8 +108,8 @@ def({ id:'treeOfLife', name:'شجرة الحياة', en:'Tree of Life', type:'cr
   legendary:true, armor:1, onPlay:{ kind:'healHero', n:5 }, floop:{ cost:2, kind:'healHero', n:3 },
   text:'أسطوري — بينزل في أي أرض، وتهجم أو تعمل فلوب أول دور. درع 1. لما تنزل: اشفي بطلك 5. فلووب (2): اشفي 3.' });
 def({ id:'dragon', name:'تنين القمم', en:'Peak Dragon', type:'creature', cost:8, atk:7, hp:7, land:'mountain', icon:'🐉',
-  legendary:true, kw:['flying','haste'], onPlay:{ kind:'damageStrongest', n:3 },
-  text:'أسطوري — بينزل في أي أرض، ويهجم أو يعمل فلوب أول دور. طائر وسرعة. لما ينزل: 3 ضرر لأقوى مخلوق عند الخصم.' });
+  legendary:true, kw:['flying','haste'], onPlay:{ kind:'damageStrongest', n:3 }, floop:{ cost:2, kind:'damageAllEnemy', n:2 },
+  text:'أسطوري — بينزل في أي أرض، ويهجم أو يعمل فلوب أول دور. طائر وسرعة. لما ينزل: 3 ضرر لأقوى مخلوق عند الخصم. فلووب (2): 2 ضرر لكل مخلوقات الخصم.' });
 /* ================= حرس الجبال ================= */
 def({ id:'ram', name:'كبش الجبل', en:'Mountain Ram', type:'creature', cost:2, atk:2, hp:2, land:'mountain', icon:'🐏',
   kw:['haste'], text:'سرعة: يهجم أول دور ينزل فيه.' });
@@ -345,11 +345,15 @@ function heroArt(id){ return HERO_IMG[id] || null; }
 
 const ART_ON = false;   // الرسوم لسه مسودة — بتتفتح لما تخلص
 function artFor(id){ return (ART_ON && ART[id]) ? ART[id] : null; }
+const CARD_ART = {};
+function cardArt(id){ return CARD_ART[id] || null; }
 const HERO_IMG = {};
 /* سينمائية الأسطوري — على الموقع بتتحمّل كملفات منفصلة (لسه مش مرفوعة) */
 const CINE = {};
 /* تحميل الأصول الكاملة في الخلفية (نسخة الموقع) */
 const ASSET_MAN = {"img": {"parts": ["assets/img.1.b64", "assets/img.2.b64", "assets/img.3.b64"], "order": ["pharaoh", "treeOfLife", "dragon"], "len": {"pharaoh": 129964, "treeOfLife": 191352, "dragon": 139480}, "mime": "image/webp"}, "vid": {"parts": ["assets/vid.1.b64", "assets/vid.2.b64", "assets/vid.3.b64", "assets/vid.4.b64"], "order": ["pharaoh", "treeOfLife", "dragon"], "len": {"pharaoh": 268736, "treeOfLife": 354636, "dragon": 248992}, "mime": "video/mp4"}};
+
+const ART_MAN = [{"parts": ["assets/b1.1.b64", "assets/b1.2.b64"], "order": ["creepingSands", "djinn", "ember", "falcon", "guard", "oasisSpring", "raider", "sage", "sandCamp", "sandstorm", "scarab", "scorpion", "sphinx", "trader", "vulture", "wyrm"], "len": {"creepingSands": 23752, "djinn": 21528, "ember": 27212, "falcon": 25144, "guard": 30224, "oasisSpring": 38144, "raider": 22936, "sage": 27520, "sandCamp": 29824, "sandstorm": 22432, "scarab": 31668, "scorpion": 25144, "sphinx": 21464, "trader": 36372, "vulture": 22904, "wyrm": 23828}, "mime": "image/webp"}];
 
 function loadPack(kind, cb){
   const m = ASSET_MAN[kind];
@@ -379,12 +383,49 @@ function loadPack(kind, cb){
   next(0);
 }
 
+function loadArtPack(i, cb){
+  const m = ART_MAN[i];
+  if(!m){ cb && cb(0); return; }
+  let s = '';
+  const finish = function(){
+    let off = 0, got = 0;
+    m.order.forEach(function(k){
+      const len = m.len[k];
+      const b64 = s.slice(off, off + len);
+      off += len;
+      if(b64.length < len) return;
+      CARD_ART[k] = 'data:image/webp;base64,' + b64;
+      got++;
+    });
+    cb && cb(got);
+  };
+  const next = function(j){
+    if(j >= m.parts.length){ finish(); return; }
+    fetch(m.parts[j] + '?v=3').then(function(r){
+      if(!r.ok) throw new Error('art ' + r.status);
+      return r.text();
+    }).then(function(t){ s += t.replace(/\s+/g, ''); next(j + 1); })
+      .catch(function(){ cb && cb(0); });
+  };
+  next(0);
+}
+
+function loadAllArt(i){
+  i = i || 0;
+  if(i >= ART_MAN.length) return;
+  loadArtPack(i, function(got){
+    if(got){ try{ render(); }catch(e){} }
+    loadAllArt(i + 1);
+  });
+}
+
 function loadAssets(){
   if(location.protocol === 'file:') return;
   loadPack('img', function(ok){
     if(ok){ try{ render(); }catch(e){} }
     setTimeout(function(){ loadPack('vid'); }, 600);
   });
+  setTimeout(function(){ loadAllArt(0); }, 300);
 }
 /* =========================================================
    المحرك — قواعد اللعبة
@@ -1478,8 +1519,8 @@ function cardHtml(card, o){
   const hero = heroArt(card.id);
   let inner = (hero ? '<img class="heroart" alt="" src="' + hero + '"><i class="heroscrim"></i>' : '') +
     '<div class="glow"></div><div class="cost">' + cd.cost + '</div>' + kwBadge(cd) +
-    '<div class="art' + (artFor(card.id) ? ' hasart' : '') + '">' +
-      (artFor(card.id) || ('<span>' + (cd.icon || '✦') + '</span>')) +
+    '<div class="art' + ((artFor(card.id) || cardArt(card.id)) ? ' hasart' : '') + '">' +
+      (cardArt(card.id) ? '<img class="cardart" alt="" src="' + cardArt(card.id) + '">' : (artFor(card.id) || ('<span>' + (cd.icon || '✦') + '</span>'))) +
       (cd.legendary
         ? '<i class="landtag lt-any">★ أي أرض</i>'
         : '<i class="landtag lt-' + (cd.land || 'field') + '">' + (LAND[cd.land] ? LAND[cd.land].icon + ' ' + LAND[cd.land].ar : 'أي أرض') + '</i>') +

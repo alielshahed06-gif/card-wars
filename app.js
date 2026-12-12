@@ -1745,6 +1745,10 @@ function highlightFor(side, li){
     if(side === 'p'){
       const ok = mode.sac && mode.sac.length ? canPlayWithSac(st, 'p', mode.handIdx, li, mode.sac) : canPlay(st, 'p', mode.handIdx, li);
       if(ok) return ' drop';
+      /* مع اختيار تضحية: اللين اللي فيها مخلوق ينفع كمان — المخلوق بتاعها داخل التضحية */
+      if(mode.sac && mode.sac.length && st.sides.p.lanes[li].creature){
+        if(canPlayWithSac(st, 'p', mode.handIdx, li, mode.sac.concat([li]))) return ' drop';
+      }
     }
   }
   if(mode.kind === 'target'){
@@ -1778,10 +1782,39 @@ function renderSacBar(){
   const bar = $('sacbar');
   const isPick = !!(mode && mode.kind === 'sacPick');
   const isChoice = !!(mode && mode.kind === 'place' && mode.canSac);
-  if(!isPick && !isChoice){ if(bar) bar.remove(); return; }
+  const isDrop = !!(mode && mode.kind === 'place' && mode.sac && mode.sac.length && !mode.canSac);
+  if(!isPick && !isChoice && !isDrop){ if(bar) bar.remove(); return; }
   const card = st.sides.p.hand[mode.handIdx];
   if(!card){ if(bar) bar.remove(); return; }
   const cd = C[card.id];
+  if(isDrop){
+    let cel = bar;
+    if(!cel){ cel = document.createElement('div'); cel.id = 'sacbar'; cel.className = 'sacbar'; document.body.appendChild(cel); }
+    const chz0 = document.querySelector('.handzone');
+    if(chz0){
+      const cgap0 = Math.max(6, window.innerHeight - chz0.getBoundingClientRect().top + 6);
+      cel.style.bottom = cgap0 + 'px';
+    }
+    const sacNow = mode.sac.slice();
+    const legal = [];
+    for(let i=0;i<LANES;i++){
+      if(canPlayWithSac(st, 'p', mode.handIdx, i, sacNow)) legal.push(i);
+      else if(st.sides.p.lanes[i].creature && canPlayWithSac(st, 'p', mode.handIdx, i, sacNow.concat([i]))) legal.push(i);
+    }
+    cel.innerHTML = '<div class="sactxt">🎯 <b>' + cd.name + '</b> · دوس على اللين اللي عايز تنزّل فيها — أي لين، حتى اللي فيها مخلوق (المخلوق ده هيتضحي كمان).</div>' +
+      '<button class="btn primary" id="sacfirst"' + (legal.length ? '' : ' disabled') + '>نزّل في أول لين ينفع</button>' +
+      '<button class="btn ghost" id="saccancel">إلغاء</button>';
+    const sf = $('sacfirst');
+    if(sf) sf.onclick = function(){
+      if(!legal.length) return;
+      const li0 = legal[0];
+      const sc0 = sacNow.indexOf(li0) >= 0 ? sacNow.slice() : sacNow.concat([li0]);
+      doAction({ type:'play', side:'p', handIdx: mode.handIdx, li: li0, sac: sc0 });
+    };
+    const cx0 = $('saccancel');
+    if(cx0) cx0.onclick = function(){ mode = null; sel = null; render(); showTip('اتلغى الاختيار.'); };
+    return;
+  }
   if(isChoice){
     let cel = bar;
     if(!cel){ cel = document.createElement('div'); cel.id = 'sacbar'; cel.className = 'sacbar'; document.body.appendChild(cel); }
@@ -1829,9 +1862,20 @@ function renderSacBar(){
   const go = $('sacgo');
   if(go) go.onclick = function(){
     if(!enough) return;
+    const legal = [];
+    for(let i=0;i<LANES;i++){
+      if(canPlayWithSac(st, 'p', hid, i, picked)) legal.push(i);
+      else if(st.sides.p.lanes[i].creature && canPlayWithSac(st, 'p', hid, i, picked.concat([i]))) legal.push(i);
+    }
+    if(legal.length === 1){
+      const li1 = legal[0];
+      doAction({ type:'play', side:'p', handIdx: hid, li: li1, sac: picked.indexOf(li1) >= 0 ? picked.slice() : picked.concat([li1]) });
+      return;
+    }
     mode = { kind:'place', handIdx: hid, sac: picked, li: -1 };
     render();
-    showTip('اختار لين من اللي مضوّي عشان تنزّل ' + cd.name + '.');
+    if(!legal.length){ showTip('مفيش لين ينفع للكارت ده دلوقتي.', true); return; }
+    showTip('دوس على اللين اللي عايز ' + cd.name + ' ينزل فيها — اللينات المضوّية كلها ينفعوا.');
   };
   const pay = $('sacpay');
   if(pay) pay.onclick = function(){
@@ -2374,6 +2418,7 @@ function doAction(a){
   playEventSounds(ev);
   saveGame();
   if(!ok){ showTip('الحركة دي مش مسموحة.'); if(st.active === 'a') scheduleAI(500); return; }
+  showTip('');
   if(st.over){ finish(); return; }
   if(st.active === 'a'){ scheduleAI(620); }
   else if(a.type === 'end'){ showBanner('دورك'); }
@@ -2487,19 +2532,29 @@ if(hzEl) hzEl.addEventListener('click', function(ev){
   const onCard = ev.target.closest ? ev.target.closest('.card') : null;
   if(!onCard) clearPick();
 });
-$('board').addEventListener('click', function(ev){
-  const slot = ev.target.closest ? ev.target.closest('.slot') : null;
+/* سبب منع نزول الكارت في لين معين مع اختيار تضحية موجود */
+function sacBlockReason(hi, li, sac){
+  const s = st.sides.p, card = s.hand[hi];
+  if(!card) return '';
+  const cd = C[card.id];
+  if(cd.type === 'creature' && !laneAllows(st, 'p', cd, li))
+    return 'محتاج أرض ' + LAND[cd.land].ar + ' — اللين دي ' + LAND[s.lanes[li].land].ar;
+  if(cd.type === 'building' && s.lanes[li].building) return 'اللين دي فيها مبنى — المبنى محتاج لين فاضي';
+  return '';
+}
+
+/* how: 'tap' (دوسة/كليك) أو 'drop' (سحب وإفلات بالماوس) */
+function laneIntent(side, li, how){
   if(!st || st.over) return;
-  if(!slot){ clearPick(); return; }
-  const side = slot.dataset.side, li = parseInt(slot.dataset.li, 10);
+  const s = st.sides.p;
 
   if(mode && mode.kind === 'sacPick' && side === 'p'){
-    const laneHas = !!st.sides.p.lanes[li].creature;
+    const laneHas = !!s.lanes[li].creature;
     const pickIdx = mode.picked.indexOf(li);
     const infoNow = sacSumOf(st, 'p', mode.picked);
-    const handCardNow = st.sides.p.hand[mode.handIdx];
+    const handCardNow = s.hand[mode.handIdx];
     const costNow = handCardNow ? C[handCardNow.id].cost : 0;
-    const enoughNow = (infoNow.sum + st.sides.p.ap) >= costNow;
+    const enoughNow = (infoNow.sum + s.ap) >= costNow;
     if(pickIdx >= 0){
       /* لين داخل التضحية: لو الاختيار كفاية ينزّل الكارت هنا على طول، وإلا بتتشال من التضحية */
       if(enoughNow && canPlayWithSac(st, 'p', mode.handIdx, li, infoNow.lis)){
@@ -2508,14 +2563,24 @@ $('board').addEventListener('click', function(ev){
       }
       mode.picked.splice(pickIdx, 1);
       sfx('click'); render();
-      showTip('شيلناها من التضحية — مجموعك بقى ' + (sacSumOf(st, 'p', mode.picked).sum + st.sides.p.ap) + ' من ' + costNow + '.');
+      showTip('شيلناها من التضحية — مجموعك بقى ' + (sacSumOf(st, 'p', mode.picked).sum + s.ap) + ' من ' + costNow + '.');
       return;
     }
     if(laneHas){
+      /* إفلات على لين فيها مخلوق وإنت عندك اختيار كفاية = نزّل الكارت هنا، والمخلوق ده داخل التضحية كمان */
+      if(how === 'drop' && infoNow.lis.length && enoughNow){
+        const withLane = infoNow.lis.concat([li]);
+        if(canPlayWithSac(st, 'p', mode.handIdx, li, withLane)){
+          doAction({ type:'play', side:'p', handIdx: mode.handIdx, li: li, sac: withLane });
+          return;
+        }
+        const rb = sacBlockReason(mode.handIdx, li, withLane);
+        if(rb){ showTip(rb, true); return; }
+      }
       mode.picked.push(li);
       sfx('click'); render();
       const sum2 = sacSumOf(st, 'p', mode.picked);
-      const tot2 = sum2.sum + st.sides.p.ap;
+      const tot2 = sum2.sum + s.ap;
       showTip(tot2 >= costNow
         ? ('المجموع ' + tot2 + ' من ' + costNow + ' ✓ — دوس على لين مضوّية (أو على لين من اللي اخترتها) عشان تنزّل الكارت.')
         : ('المجموع ' + tot2 + ' من ' + costNow + ' — ناقص ' + (costNow - tot2) + '. اختار مخلوق تاني.'));
@@ -2534,18 +2599,28 @@ $('board').addEventListener('click', function(ev){
       const need = cd2 ? cd2.cost : 0;
       const have = info.sum + st.sides.p.ap;
       if(have < need){ showTip('التضحية مش كفاية — مجموعك ' + have + ' من ' + need + '.', true); return; }
-      if(whyLane(mode.handIdx, li)){ showTip(whyLane(mode.handIdx, li), true); return; }
+      const rb2 = sacBlockReason(mode.handIdx, li, info.lis);
+      if(rb2){ showTip(rb2, true); return; }
     }
     showTip('اضغط على مخلوقات من طاولتك عشان تضحي بيها، وبعدين اضغط على لين فاضية عشان تنزّل الكارت.', true);
     return;
   }
-  if(mode && mode.kind === 'place' && side === 'p' && canPlayWithSac(st, 'p', mode.handIdx, li, mode.sac)){
-    doAction({ type:'play', side:'p', handIdx: mode.handIdx, li:li, sac: mode.sac || null });
-    return;
-  }
   if(mode && mode.kind === 'place' && side === 'p'){
-    const why = whyLane(mode.handIdx, li);
-    if(why){ showTip(why, true); return; }
+    const sacNow = mode.sac || [];
+    if(canPlayWithSac(st, 'p', mode.handIdx, li, sacNow)){
+      doAction({ type:'play', side:'p', handIdx: mode.handIdx, li: li, sac: sacNow.length ? sacNow.slice() : null });
+      return;
+    }
+    /* وضع النزول بعد اختيار التضحية: لين فيها مخلوق = بتضيفه للتضحية وتنزّل الكارت هناك */
+    if(sacNow.length && s.lanes[li].creature && sacNow.indexOf(li) < 0){
+      const withLane = sacNow.concat([li]);
+      if(canPlayWithSac(st, 'p', mode.handIdx, li, withLane)){
+        doAction({ type:'play', side:'p', handIdx: mode.handIdx, li: li, sac: withLane });
+        return;
+      }
+    }
+    const why0 = (sacNow.length ? sacBlockReason(mode.handIdx, li, sacNow) : '') || whyLane(mode.handIdx, li);
+    if(why0){ showTip(why0, true); return; }
   }
   if(mode && mode.kind === 'target'){
     for(let i=0;i<mode.targets.length;i++){
@@ -2578,6 +2653,61 @@ $('board').addEventListener('click', function(ev){
     const c = st.sides.a.lanes[li].creature;
     if(c) showCardInfo(c, 'a', li);
   }
+}
+
+/* كارت اتسحب من إيد اللاعب واتفلت على لين */
+function dropCardOnLane(hi, li){
+  if(!st || st.over || st.active !== 'p'){ return; }
+  const s = st.sides.p;
+  const card = s.hand[hi];
+  if(!card) return;
+  const cd = C[card.id];
+
+  if(cd.type === 'spell'){
+    sel = { kind:'hand', idx: hi };
+    if(cd.target){
+      const targets = spellTargets(st, 'p', hi);
+      if(!targets.length){ mode = null; render(); showTip('مفيش هدف مناسب للتعويذة دي دلوقتي.', true); return; }
+      mode = { kind:'target', handIdx: hi, targets: targets };
+      render();
+      showTip('اختار المخلوق اللي عايز التعويذة تصيبه.');
+      return;
+    }
+    if(s.ap < cd.cost){ mode = null; render(); showTip('مش معاك نقاط: محتاج ' + cd.cost + ' ونقاطك ' + s.ap, true); return; }
+    doAction({ type:'play', side:'p', handIdx: hi });
+    return;
+  }
+
+  if(mode && (mode.kind === 'sacPick' || mode.kind === 'place') && mode.handIdx === hi){
+    laneIntent('p', li, 'drop');
+    return;
+  }
+
+  sel = { kind:'hand', idx: hi };
+  const laneHas = !!s.lanes[li].creature;
+  if(!laneHas && canPlay(st, 'p', hi, li)){
+    doAction({ type:'play', side:'p', handIdx: hi, li: li });
+    return;
+  }
+  if(laneHas){
+    mode = { kind:'sacPick', handIdx: hi, picked: [li] };
+    render();
+    const sum = sacSumOf(st, 'p', mode.picked);
+    const tot = sum.sum + s.ap;
+    showTip('اللين دي فيها ' + C[s.lanes[li].creature.id].name + ' — ضحّي بيها عشان تنزّل ' + cd.name +
+      ' (مجموعك ' + tot + ' من ' + cd.cost + '). اسحب الكارت على نفس اللين تاني، أو دوس «نزّل الكارت».');
+    return;
+  }
+  const why = whyLane(hi, li) || whyNot(hi);
+  mode = null; render();
+  showTip(why || 'مش عارف أنزّل الكارت هنا.', true);
+}
+
+$('board').addEventListener('click', function(ev){
+  const slot = ev.target.closest ? ev.target.closest('.slot') : null;
+  if(!st || st.over) return;
+  if(!slot){ clearPick(); return; }
+  laneIntent(slot.dataset.side, parseInt(slot.dataset.li, 10), 'tap');
 });
 
 function showCardInfo(card, side, li){
@@ -2872,3 +3002,100 @@ function arRender(){
   }
   if(!list.length) pick.innerHTML = '<div class="dim">مفيش كروت في الفلتر ده.</div>';
 }
+/* ---------- سحب الكارت من الإيد وإفلاته على لين (ماوس/تراكباد) ---------- */
+(function(){
+  let dg = null, suppress = false;
+  const ghost = document.createElement('div');
+  ghost.id = 'dragghost';
+  document.body.appendChild(ghost);
+
+  function handIndex(el){
+    const hand = document.getElementById('hand');
+    if(!hand || !hand.contains(el)) return -1;
+    let n = el;
+    while(n && n.parentNode !== hand) n = n.parentNode;
+    return n ? Array.prototype.indexOf.call(hand.children, n) : -1;
+  }
+  function under(x, y){
+    ghost.style.display = 'none';
+    const el = document.elementFromPoint(x, y);
+    if(ghost.innerHTML) ghost.style.display = 'block';
+    return el;
+  }
+  function slotAt(x, y){
+    const el = under(x, y);
+    if(!el || !el.closest) return -1;
+    const slot = el.closest('.slot');
+    const board = document.getElementById('board');
+    if(!slot || !board || !board.contains(slot)) return -1;
+    if(slot.dataset.side !== 'p') return -1;
+    const li = parseInt(slot.dataset.li, 10);
+    return isNaN(li) ? -1 : li;
+  }
+  function overHand(x, y){
+    const el = under(x, y);
+    const hz = document.querySelector('.handzone');
+    return !!(el && hz && hz.contains(el));
+  }
+  function hideGhost(){ ghost.style.display = 'none'; ghost.innerHTML = ''; }
+  function stopDrag(){ dg = null; hideGhost(); document.body.classList.remove('dragging'); }
+
+  document.addEventListener('dragstart', function(ev){
+    if(ev.target && ev.target.closest && ev.target.closest('.card')) ev.preventDefault();
+  });
+
+  document.addEventListener('pointerdown', function(ev){
+    if(ev.pointerType === 'touch') return;
+    if(ev.pointerType === 'mouse' && ev.button !== 0) return;
+    if(!st || st.over || st.active !== 'p') return;
+    const t = ev.target;
+    if(!t || !t.closest) return;
+    if(t.closest('.burn')) return;
+    const card = t.closest('.card');
+    if(!card) return;
+    const hi = handIndex(card);
+    if(hi < 0) return;
+    const r = card.getBoundingClientRect();
+    dg = { hi: hi, card: card, x0: ev.clientX, y0: ev.clientY, moved: false, w: r.width, h: r.height, pid: ev.pointerId };
+  });
+
+  document.addEventListener('pointermove', function(ev){
+    if(!dg || ev.pointerId !== dg.pid) return;
+    if(!dg.moved){
+      const dx = ev.clientX - dg.x0, dy = ev.clientY - dg.y0;
+      if(dx * dx + dy * dy < 64) return;
+      dg.moved = true;
+      const cl = dg.card.cloneNode(true);
+      const b = cl.querySelector('.burn'); if(b) b.remove();
+      cl.style.width = dg.w + 'px'; cl.style.height = dg.h + 'px';
+      cl.style.margin = '0'; cl.style.pointerEvents = 'none';
+      ghost.innerHTML = ''; ghost.appendChild(cl);
+      ghost.style.display = 'block';
+      document.body.classList.add('dragging');
+    }
+    ghost.style.left = ev.clientX + 'px';
+    ghost.style.top = ev.clientY + 'px';
+    const li = slotAt(ev.clientX, ev.clientY);
+    ghost.classList.toggle('over', li >= 0);
+    if(ev.cancelable) ev.preventDefault();
+  }, { passive: false });
+
+  document.addEventListener('pointerup', function(ev){
+    if(!dg || ev.pointerId !== dg.pid) return;
+    const d = dg;
+    if(!d.moved){ stopDrag(); return; }
+    const li = slotAt(ev.clientX, ev.clientY);
+    const onHand = overHand(ev.clientX, ev.clientY);
+    stopDrag();
+    suppress = true;
+    setTimeout(function(){ suppress = false; }, 400);
+    if(li >= 0){ dropCardOnLane(d.hi, li); return; }
+    if(onHand){ clearPick(); return; }
+    showTip('الكارت ما نزلش — اسحبه على لين من طاولتك.', true);
+  });
+
+  document.addEventListener('pointercancel', function(){ if(dg) stopDrag(); });
+  document.addEventListener('click', function(ev){
+    if(suppress){ suppress = false; ev.stopPropagation(); ev.preventDefault(); }
+  }, true);
+})();

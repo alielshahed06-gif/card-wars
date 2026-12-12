@@ -1090,3 +1090,40 @@ img{-webkit-user-drag:none;user-drag:none}
 .apbadge.tier3{color:#9fe4ff}
 .herobar.ap-tier2{border-color:#a8402c;box-shadow:0 0 14px rgba(200,60,40,.28) inset}
 .herobar.ap-tier3{border-color:#2f86b8;box-shadow:0 0 14px rgba(60,170,230,.28) inset}
+
+/* =========================================================
+   بناء الكتيبة
+   ========================================================= */
+.dbbox{max-width:760px;text-align:right}
+.dbbox h2{margin-bottom:4px}
+.dbsub{font-size:11px;color:#9fb0c6;margin-bottom:10px}
+.dbrow{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-bottom:8px}
+.dblbl{font-size:11px;color:#c8d4e4}
+.dblane{background:#16202c;border:1px solid #3d4f68;color:#dfe9f6;border-radius:9px;padding:6px 9px;
+  font-size:11px;cursor:pointer;font-family:inherit}
+.dblane:hover{border-color:#6d84a8}
+.dbcount{font-size:12px;font-weight:800;color:#9df0c6;margin:6px 0 8px}
+.dbcount.low{color:#ffb4a8}
+.dbgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(78px,1fr));gap:6px;
+  max-height:46vh;overflow-y:auto;padding:4px;background:rgba(6,10,16,.55);border-radius:10px;border:1px solid #253449}
+.dbtile{position:relative;background:#0f1722;border:1px solid #2c3d52;border-radius:8px;padding:0 0 14px;
+  overflow:hidden;cursor:pointer;font-family:inherit;color:#dfe9f6;display:block}
+.dbtile.picked{border-color:#e0b04a;box-shadow:0 0 10px rgba(224,176,74,.35)}
+.dbtart{display:block;width:100%;height:52px;overflow:hidden;background:#0a1018}
+.dbtart img{width:100%;height:100%;object-fit:cover;display:block}
+.dbtart i{display:flex;align-items:center;justify-content:center;height:100%;font-size:22px;font-style:normal}
+.dbtc{position:absolute;top:2px;right:2px;background:radial-gradient(circle at 35% 28%,#fff2c0,#e0ab3c 60%,#96681a);
+  color:#241704;font-size:9px;font-weight:900;width:15px;height:15px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;border:1px solid #7a5715}
+.dbtn{position:absolute;top:2px;left:2px;background:#1f7a4d;color:#eafff2;font-size:9px;font-weight:900;
+  min-width:14px;height:14px;border-radius:4px;display:flex;align-items:center;justify-content:center;padding:0 3px}
+.dbtlt{position:absolute;bottom:12px;left:2px;font-size:8px;opacity:.85}
+.dbtname{position:absolute;bottom:0;left:0;right:0;font-size:8px;text-align:center;color:#e8f0fa;
+  background:rgba(0,0,0,.55);padding:1px 2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dbbtns{display:flex;gap:8px;margin-top:10px}
+.dbbtns .btn{flex:1;font-size:12px;padding:9px 8px}
+@media (max-width:520px){
+  .dbgrid{grid-template-columns:repeat(auto-fill,minmax(66px,1fr));max-height:38vh}
+  .dbtart{height:42px}
+  .dbsub{font-size:10px}
+}

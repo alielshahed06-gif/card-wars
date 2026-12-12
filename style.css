@@ -1100,11 +1100,11 @@ img{-webkit-user-drag:none;user-drag:none}
 @keyframes c2In{from{opacity:0}to{opacity:1}}
 @keyframes c2Out{to{opacity:0;filter:blur(2px)}}
 .c2vig{position:absolute;inset:0;
-  background:radial-gradient(circle at 50% 48%, rgba(96,62,12,.92), rgba(6,7,12,.99) 66%);
+  background:radial-gradient(circle at 50% 48%, rgba(126,84,20,.95), rgba(8,9,14,.99) 68%);
   animation:c2Vig 4.4s ease-in-out forwards}
 @keyframes c2Vig{0%{opacity:.15}22%{opacity:1}88%{opacity:1}100%{opacity:.9}}
 .c2rays{position:absolute;left:50%;top:48%;width:150vmax;height:150vmax;margin:-75vmax 0 0 -75vmax;opacity:0;
-  background:repeating-conic-gradient(from 0deg, rgba(255,215,140,.14) 0deg 2.2deg, transparent 2.2deg 9deg);
+  background:repeating-conic-gradient(from 0deg, rgba(255,218,150,.22) 0deg 2.4deg, transparent 2.4deg 9deg);
   animation:c2Rays 4.4s ease-out forwards}
 @keyframes c2Rays{0%,34%{opacity:0;transform:rotate(-8deg) scale(.7)}
   52%{opacity:.75;transform:rotate(0deg) scale(1)}
@@ -1115,34 +1115,34 @@ img{-webkit-user-drag:none;user-drag:none}
 .c2three{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:24px;
   animation:c2ThreeOut .3s linear 1.72s forwards}
 @keyframes c2ThreeOut{to{opacity:0}}
-.c2c{position:relative;width:104px;height:148px;border-radius:11px;overflow:hidden;
-  border:1px solid rgba(255,224,160,.7);box-shadow:0 18px 40px rgba(0,0,0,.75);
-  filter:blur(1.2px) brightness(.75)}
+.c2c{position:relative;width:146px;height:206px;border-radius:13px;overflow:hidden;
+  border:2px solid rgba(255,228,168,.85);box-shadow:0 0 26px rgba(255,200,110,.45),0 18px 44px rgba(0,0,0,.8);
+  filter:blur(1.2px) brightness(.85)}
 .c2c img{width:100%;height:100%;object-fit:cover;display:block}
 .c2c b{position:absolute;left:0;right:0;bottom:0;font-size:9px;text-align:center;color:#fff8e6;
   background:linear-gradient(0deg,rgba(0,0,0,.88),transparent);padding:12px 3px 3px}
-.c2c0{animation:c2Fly0 1.72s cubic-bezier(.3,.7,.3,1) forwards}
-.c2c1{animation:c2Fly1 1.72s cubic-bezier(.3,.7,.3,1) forwards}
-.c2c2{animation:c2Fly2 1.72s cubic-bezier(.3,.7,.3,1) forwards}
+.c2c0{animation:c2Fly0 1.95s cubic-bezier(.3,.7,.3,1) forwards}
+.c2c1{animation:c2Fly1 1.95s cubic-bezier(.3,.7,.3,1) .12s forwards}
+.c2c2{animation:c2Fly2 1.95s cubic-bezier(.3,.7,.3,1) .24s forwards}
 @keyframes c2Fly0{
-  0%{opacity:0;transform:translate(-30vw,14vh) rotate(-26deg) scale(.35);filter:blur(6px) brightness(.4)}
+  0%{opacity:0;transform:translate(-46vw,18vh) rotate(-30deg) scale(.30);filter:blur(8px) brightness(.35)}
   18%{opacity:1}
-  62%{transform:translate(-118px,26px) rotate(-11deg) scale(1);filter:blur(0) brightness(1)}
-  84%{transform:translate(-58px,12px) rotate(-5deg) scale(.9)}
+  62%{transform:translate(-236px,22px) rotate(-9deg) scale(1);filter:blur(0) brightness(1)}
+  84%{transform:translate(-112px,10px) rotate(-4deg) scale(.92)}
   100%{transform:translate(0,0) rotate(0) scale(.1);opacity:0;filter:brightness(2.4)}
 }
 @keyframes c2Fly1{
-  0%{opacity:0;transform:translate(0,26vh) rotate(0deg) scale(.35);filter:blur(6px) brightness(.4)}
+  0%{opacity:0;transform:translate(0,32vh) rotate(0deg) scale(.30);filter:blur(8px) brightness(.35)}
   18%{opacity:1}
   62%{transform:translate(0,54px) rotate(0) scale(1);filter:blur(0) brightness(1)}
   84%{transform:translate(0,24px) scale(.9)}
   100%{transform:translate(0,0) scale(.1);opacity:0;filter:brightness(2.4)}
 }
 @keyframes c2Fly2{
-  0%{opacity:0;transform:translate(30vw,14vh) rotate(26deg) scale(.35);filter:blur(6px) brightness(.4)}
+  0%{opacity:0;transform:translate(46vw,18vh) rotate(30deg) scale(.30);filter:blur(8px) brightness(.35)}
   18%{opacity:1}
-  62%{transform:translate(118px,26px) rotate(11deg) scale(1);filter:blur(0) brightness(1)}
-  84%{transform:translate(58px,12px) rotate(5deg) scale(.9)}
+  62%{transform:translate(236px,22px) rotate(9deg) scale(1);filter:blur(0) brightness(1)}
+  84%{transform:translate(112px,10px) rotate(4deg) scale(.92)}
   100%{transform:translate(0,0) rotate(0) scale(.1);opacity:0;filter:brightness(2.4)}
 }
 /* الوميض في لحظة الاندماج */
@@ -1177,9 +1177,9 @@ img{-webkit-user-drag:none;user-drag:none}
   100%{opacity:0;transform:rotate(var(--a)) translateX(var(--d)) scale(.9)}
 }
 /* الكارت البطل: إطار ذهبي بينفتح والصورة بتظهر من قلب الضوء */
-.c2hero{position:absolute;display:flex;flex-direction:column;align-items:center;gap:12px;opacity:0;
+.c2hero{position:absolute;display:flex;flex-direction:column;align-items:center;gap:10px;opacity:0;
   animation:c2Hero 4.4s ease-out forwards}
-.c2frame{position:relative;width:min(56vw,286px);height:min(56vw,286px);border-radius:16px;overflow:hidden;
+.c2frame{position:relative;width:min(60vw,250px);aspect-ratio:5/7;height:auto;border-radius:16px;overflow:hidden;
   border:2px solid rgba(255,228,158,.9);
   box-shadow:0 0 70px rgba(255,200,90,.6),0 22px 60px rgba(0,0,0,.85),inset 0 0 40px rgba(255,190,80,.25)}
 .c2frame img{width:100%;height:100%;object-fit:cover;display:block;
@@ -1217,9 +1217,9 @@ img{-webkit-user-drag:none;user-drag:none}
   padding:8px 16px;font-size:12px;cursor:pointer;font-family:inherit}
 .c2skip:hover{border-color:#ffe6a8;background:rgba(20,14,4,.8)}
 @media (max-width:520px){
-  .c2c{width:78px;height:110px}
+  .c2c{width:96px;height:136px}
   .c2name{font-size:25px}
-  .c2frame{width:min(74vw,232px);height:min(74vw,232px)}
+  .c2frame{width:min(72vw,214px)}
   .c2skip{font-size:11px;padding:7px 13px}
 }
 

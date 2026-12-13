@@ -967,8 +967,6 @@
   /* تحميل مسبق في وقت الفراغ — مش بيأخّر تحميل اللعبة */
   function prefetch(){
     if(failed || url) return;
-    /* الفيديو متصوّر على تلات كروت — بنستخدمه بس لما الوصفة تلاتة */
-    if(typeof FUSE_IDS !== 'undefined' && FUSE_IDS.length !== 3) return;
     build();
   }
   if(document.readyState === 'complete') setTimeout(prefetch, 2200);
@@ -1038,9 +1036,9 @@
   }
 
   playFuseCine = function(card, onDone){
-    /* الوصفة دلوقتي كارتين (شجرة الحياة + جولم الصخر): الفيديو متصوّر على تلاتة،
-       فنستخدم أنيميشن الكروت اللي بيقرأ الأسماء من الوصفة نفسها. */
-    if(typeof FUSE_IDS !== 'undefined' && FUSE_IDS.length !== 3){ CSS(card, onDone); return; }
+    /* الفيديو متصوّر على التلات كروت — بيشتغل لوصفة «قلب التلاتة» بس،
+       وقلب الحجر بيمشي على أنيميشن الشظايا اللي بيقرا أسماء الوصفة. */
+    if(!card || card.id !== 'crownOfThreeTriple'){ CSS(card, onDone); return; }
     if(typeof fuseOpen !== 'undefined' && fuseOpen){ if(onDone) onDone(); return; }
     fuseOpen = true;
     build().then(function(src){
@@ -1165,37 +1163,113 @@
 
 /* ===== rename.js ===== */
 /* =========================================================
-   rename.js — هوية المخلوق المدموج: قلب الحجر = شجرة الحياة + جولم الصخر
-   المعرّف crownOfThree زي ما هو عشان صيغة الحفظ ما تتكسرش.
+   rename.js — هويتين للاندماج، من غير ما نلمس app.js:
+   • «قلب التلاتة»  = فرعون الرمال + شجرة الحياة + تنين القمم  → crownOfThreeTriple
+   • «قلب الحجر»   = شجرة الحياة + جولم الصخر                → crownOfThree
+   بنلفّ fuseInfo و doFuse و شريط الدمج و شاشة التأكيد.
    ========================================================= */
 (function(){
   'use strict';
   if(typeof C === 'undefined' || !C.crownOfThree) return;
-  var OLD = 'تاج الثلاثة', NEW = 'قلب الحجر';
-  C.crownOfThree.name = NEW;
+
+  var OLD = 'تاج الثلاثة';
+
+  /* ---------- المخلوق التاني: الدمج التلاتي ---------- */
+  if(!C.crownOfThreeTriple && typeof def === 'function'){
+    def({ id:'crownOfThreeTriple', name:'قلب التلاتة', en:'Heart of the Three',
+      type:'creature', cost:0, atk:12, hp:12, land:'field', icon:'👑',
+      legendary:true, fused:true, armor:1, kw:['flying','haste'],
+      onPlay:{ kind:'fuseBurst', n:3, heal:6 },
+      floop:{ cost:2, kind:'fusePulse', n:2, atk:2, def:2 },
+      onDeath:{ kind:'fuseFall', n:3 },
+      text:'اندماج التلاتة: فرعون الرمال + شجرة الحياة + تنين القمم. 12/12، درع 1، طائر وسرعة. نزول: 3 ضرر لكل مخلوقات الخصم و+6 صحة. فلووب (2): 2 ضرر للكل و+2/+2. موت: 3 ضرر للكل.' });
+  }
+
+  /* ---------- المخلوق الأول: قلب الحجر ---------- */
+  C.crownOfThree.name = 'قلب الحجر';
   C.crownOfThree.en = 'Heart of Stone';
   C.crownOfThree.text = 'اندماج شجرة الحياة وجولم الصخر. 12/12، درع 1، طائر وسرعة. نزول: 3 ضرر لكل مخلوقات الخصم و+6 صحة. فلووب (2): 2 ضرر للكل و+2/+2. موت: 3 ضرر للكل.';
 
-  /* ---------- الوصفة: شجرة الحياة + جولم الصخر بدل التلاتة ---------- */
-  var ING = ['treeOfLife','golem'];
-  var recipeOk = false;
-  if(typeof FUSE_IDS !== 'undefined' && FUSE_IDS && typeof FUSE_IDS.length === 'number'){
-    try{
-      while(FUSE_IDS.length) FUSE_IDS.pop();
-      for(var i = 0; i < ING.length; i++) FUSE_IDS.push(ING[i]);
-      recipeOk = (FUSE_IDS.length === ING.length);
-    }catch(e){ recipeOk = false; }
+  /* ---------- الوصفات ---------- */
+  var RECIPES = [
+    { ids:['pharaoh','treeOfLife','dragon'], out:'crownOfThreeTriple', label:'قلب التلاتة',
+      bar:'⚡ فرعون + شجرة الحياة + تنين القمم — ادمج في <b>قلب التلاتة</b>',
+      ask:'تدمج التلاتة أساطير؟',
+      sub:'فرعون الرمال + شجرة الحياة + تنين القمم هيتحوّلوا لمخلوق واحد — <b>قلب التلاتة</b>. التلاتة هيسيبوا الطاولة، ومش بيرجعوا.' },
+    { ids:['treeOfLife','golem'], out:'crownOfThree', label:'قلب الحجر',
+      bar:'⚡ شجرة الحياة + جولم الصخر — ادمج في <b>قلب الحجر</b>',
+      ask:'تدمج شجرة الحياة + جولم الصخر؟',
+      sub:'شجرة الحياة وجولم الصخر هيتحوّلوا لمخلوق واحد — <b>قلب الحجر</b>. الاتنين هيسيبوا الطاولة، ومش بيرجعوا.' }
+  ];
+
+  function byOut(id){ for(var i=0;i<RECIPES.length;i++){ if(RECIPES[i].out === id) return RECIPES[i]; } return null; }
+
+  window.CW_RECIPE_IDS = function(cardId){ var r = byOut(cardId); return r ? r.ids.slice() : null; };
+  window.CW_RECIPES = RECIPES;
+
+  function scan(st, side, ids){
+    var s = st.sides[side], lis = [], have = {};
+    for(var i=0;i<LANES;i++){
+      var c = s.lanes[i].creature;
+      if(c && ids.indexOf(c.id) >= 0){ lis.push(i); have[c.id] = 1; }
+    }
+    var ok = true;
+    for(var j=0;j<ids.length;j++){ if(!have[ids[j]]) ok = false; }
+    return { ok:ok, lanes:lis };
+  }
+
+  /* ---------- fuseInfo: بيختار الوصفة الجاهزة ---------- */
+  var _fuseInfo = fuseInfo;
+  fuseInfo = function(st, side){
+    if(!st || !st.sides || !st.sides[side]) return _fuseInfo(st, side);
+    for(var r=0;r<RECIPES.length;r++){
+      var rec = RECIPES[r], got = scan(st, side, rec.ids);
+      if(got.ok && !st.over){
+        var sorted = got.lanes.slice().sort(function(a,b){ return a - b; });
+        return { ok:true, lanes:got.lanes, sorted:sorted,
+          dest: sorted[Math.floor(sorted.length/2)],
+          out: rec.out, ids: rec.ids.slice(), recipe: rec };
+      }
+    }
+    return { ok:false, lanes:[], sorted:[], dest:-1 };
+  };
+
+  /* ---------- doFuse: بيطلّع المخرج بتاع الوصفة ---------- */
+  doFuse = function(st, side){
+    var info = fuseInfo(st, side);
+    if(!info.ok) return false;
+    var s = st.sides[side], names = [];
+    for(var i=0;i<info.lanes.length;i++){
+      var li = info.lanes[i];
+      names.push(C[s.lanes[li].creature.id].name);
+      s.lanes[li].creature = null;
+    }
+    st.events.push({ t:'fuse', side:side, lanes:info.lanes.slice(), dest:info.dest });
+    log(st, names.join(' + ') + ' اندمجوا في بعض...');
+    var card = mkCard(info.out);
+    card.playedTurn = st.turn;
+    s.lanes[info.dest].creature = card;
+    st.events.push({ t:'summon', side:side, li:info.dest, uid:card.uid, legendary:true, fused:true });
+    log(st, 'طلع ' + C[info.out].name + ' — أقوى مخلوق في اللعبة!');
+    applyOnPlay(st, side, info.dest, C[info.out].onPlay);
+    checkWin(st);
+    return true;
+  };
+
+  function liveRecipe(){
+    if(typeof st === 'undefined' || !st || st.over || st.active !== 'p') return null;
+    var info = fuseInfo(st, 'p');
+    return info.ok ? info.recipe : null;
   }
 
   function scrub(root){
     if(!root) return;
+    var rec = liveRecipe(), NEW = rec ? rec.label : 'قلب الحجر';
     var w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null);
     var n, list = [];
     while((n = w.nextNode())){ if(n.nodeValue && n.nodeValue.indexOf(OLD) >= 0) list.push(n); }
-    for(var i = 0; i < list.length; i++) list[i].nodeValue = list[i].nodeValue.split(OLD).join(NEW);
+    for(var i = 0; i < list.length; i++){ list[i].nodeValue = list[i].nodeValue.split(OLD).join(NEW); }
   }
-
-  var BAR = '⚡ شجرة الحياة + جولم الصخر على طاولتك — ادمجهم في <b>' + NEW + '</b>';
 
   if(typeof renderFuseBar === 'function'){
     var _rf = renderFuseBar;
@@ -1203,8 +1277,8 @@
       _rf();
       var bar = document.getElementById('fusebar');
       if(!bar) return;
-      var t = bar.querySelector('.fbtxt');
-      if(t) t.innerHTML = BAR;
+      var rec = liveRecipe(), t = bar.querySelector('.fbtxt');
+      if(t && rec) t.innerHTML = rec.bar;
       scrub(bar);
     };
   }
@@ -1215,9 +1289,10 @@
       _cf(cb);
       var d = document.getElementById('cfm');
       if(!d) return;
+      var rec = liveRecipe();
       var t1 = d.querySelector('.cfmtxt'), t2 = d.querySelector('.cfmsub');
-      if(t1) t1.textContent = 'تدمج شجرة الحياة + جولم الصخر؟';
-      if(t2) t2.innerHTML = 'شجرة الحياة وجولم الصخر هيتحوّلوا لمخلوق واحد — <b>' + NEW + '</b>. الاتنين هيسيبوا الطاولة، ومش بيرجعوا.';
+      if(rec && t1) t1.textContent = rec.ask;
+      if(rec && t2) t2.innerHTML = rec.sub;
       scrub(d);
     };
   }
@@ -1227,7 +1302,7 @@
     render = function(){ _r(); scrub(document.body); };
   }
 
-  window.CW_RENAME = { old: OLD, now: NEW, scrub: scrub, recipe: ING.slice(), recipeOk: recipeOk };
+  window.CW_RENAME = { old: OLD, recipes: RECIPES, scrub: scrub };
 })();
 
 /* ===== arena.js ===== */
@@ -1237,42 +1312,51 @@
 (function(){
   'use strict';
 
-  var THREE = ['treeOfLife','golem'];
+  var RECIPES = [
+    { ids:['pharaoh','treeOfLife','dragon'], out:'crownOfThreeTriple',
+      cine:'🎬 قلب التلاتة', fuse:'⚡ ادمج التلاتة', tag:'arCine3', ftag:'arFuse3' },
+    { ids:['treeOfLife','golem'], out:'crownOfThree',
+      cine:'🎬 قلب الحجر', fuse:'⚡ ادمج الاتنين', tag:'arCine2', ftag:'arFuse2' }
+  ];
+
+  function placeAndFuse(rec){
+    var lanes = [];
+    for(var i=0;i<4 && lanes.length<rec.ids.length;i++) lanes.push(i);
+    for(var k=0;k<rec.ids.length;k++) AR.p[lanes[k]] = mkCard(rec.ids[k]);
+    arRender();
+    var card = mkCard(rec.out);
+    playFuseCine(card, function(){
+      for(var j=0;j<rec.ids.length;j++) AR.p[lanes[j]] = null;
+      AR.p[lanes[0]] = card;
+      AR.act = null;
+      arRender();
+    });
+  }
 
   function btnRow(){
     var head = document.querySelector('.arbox .arhead');
-    if(!head || document.getElementById('arCine')) return;
+    if(!head || document.getElementById('arCine3')) return;
     var bar = document.createElement('div');
     bar.className = 'arcinema';
-    bar.innerHTML =
-      '<button class="archip arbig" id="arCine" type="button">🎬 اعرض سينما قلب الحجر</button>' +
-      '<button class="archip arbig" id="arFuse" type="button">⚡ حطّ شجرة الحياة + الجولم وادمجهم</button>';
+    var html = '';
+    for(var i=0;i<RECIPES.length;i++){
+      html += '<button class="archip arbig" type="button" id="' + RECIPES[i].tag + '">' + RECIPES[i].cine + '</button>' +
+              '<button class="archip arbig" type="button" id="' + RECIPES[i].ftag + '">' + RECIPES[i].fuse + '</button>';
+    }
+    bar.innerHTML = html;
     head.appendChild(bar);
-
-    var cine = bar.querySelector('#arCine');
-    cine.onclick = function(ev){
-      ev.stopPropagation();
-      if(typeof CW_CINEVID !== 'undefined' && CW_CINEVID.preload) CW_CINEVID.preload();
-      var card = mkCard('crownOfThree');
-      playFuseCine(card, function(){ arRender(); });
-    };
-
-    var fuse = bar.querySelector('#arFuse');
-    fuse.onclick = function(ev){
-      ev.stopPropagation();
-      /* حطّ شجرة الحياة والجولم في أول لينين فاضيين عندك، وبعدين اندمجوا */
-      var lanes = [];
-      for(var i=0;i<4 && lanes.length<THREE.length;i++) lanes.push(i);
-      for(var k=0;k<THREE.length;k++) AR.p[lanes[k]] = mkCard(THREE[k]);
-      arRender();
-      var card = mkCard('crownOfThree');
-      playFuseCine(card, function(){
-        for(var j=0;j<THREE.length;j++) AR.p[lanes[j]] = null;
-        AR.p[lanes[0]] = card;
-        AR.act = null;
-        arRender();
-      });
-    };
+    for(var j=0;j<RECIPES.length;j++){ (function(rec){
+      bar.querySelector('#' + rec.tag).onclick = function(ev){
+        ev.stopPropagation();
+        if(typeof CW_CINEVID !== 'undefined' && CW_CINEVID.prefetch) CW_CINEVID.prefetch();
+        else if(typeof CW_CINEVID !== 'undefined' && CW_CINEVID.preload) CW_CINEVID.preload();
+        playFuseCine(mkCard(rec.out), function(){ arRender(); });
+      };
+      bar.querySelector('#' + rec.ftag).onclick = function(ev){
+        ev.stopPropagation();
+        placeAndFuse(rec);
+      };
+    })(RECIPES[j]); }
   }
 
   var _arOpen = arOpen;
@@ -1307,8 +1391,10 @@
   };
 
   window.CW_ARENA = {
-    fuse: function(){ var b = document.getElementById('arFuse'); if(b) b.click(); },
-    cine: function(){ var b = document.getElementById('arCine'); if(b) b.click(); }
+    fuse: function(){ var b = document.getElementById('arFuse3'); if(b) b.click(); },
+    fuseTwo: function(){ var b = document.getElementById('arFuse2'); if(b) b.click(); },
+    cine: function(){ var b = document.getElementById('arCine3'); if(b) b.click(); },
+    cineTwo: function(){ var b = document.getElementById('arCine2'); if(b) b.click(); }
   };
 })();
 
@@ -1499,7 +1585,8 @@ window.CW_FIGCUT_AR=0.73871;
 (function(){
   'use strict';
 
-  var FUSED = 'crownOfThree';
+  var FUSED_IDS = ['crownOfThree','crownOfThreeTriple'];
+  function isFused(id){ return FUSED_IDS.indexOf(id) >= 0; }
 
   var _cardHtml = cardHtml;
 
@@ -1520,7 +1607,7 @@ window.CW_FIGCUT_AR=0.73871;
   cardHtml = function(card, o){
     var onBoard = !!(o && o.board && typeof st !== 'undefined' && st);
     var inArena = onBoard ? null : arenaHit(card);
-    if(!(card && card.id === FUSED && (onBoard || inArena))) return _cardHtml(card, o);
+    if(!(card && isFused(card.id) && (onBoard || inArena))) return _cardHtml(card, o);
 
     var cd = C[card.id];
     var atk, hp, mx;
@@ -1534,7 +1621,8 @@ window.CW_FIGCUT_AR=0.73871;
       hp  = (typeof arHp === 'function') ? arHp(card) : (cd.hp || 0);
       mx  = Math.max(1, (typeof arHp === 'function' ? arHp(card) : (cd.hp || 0)) + (card.dmg || 0));
     }
-    var art = window.CW_FIGCUT ||
+    var art = (window.CW_FIGCUTS && window.CW_FIGCUTS[card.id]) ||
+              window.CW_FIGCUT ||
               (typeof heroArt === 'function' ? heroArt(card.id) : null) ||
               (typeof cardArt === 'function' ? cardArt(card.id) : null);
     var da = atk - (cd.atk || 0);
@@ -1563,7 +1651,13 @@ window.CW_FIGCUT_AR=0.73871;
   };
 
   /* ---------- مقاس المجسم: نسبة ثابتة + شريحة الاسم جوّه اللين ---------- */
-  var ART_AR = window.CW_FIGCUT_AR || 1.113;   /* نسبة القصّة الشفافة — بنحافظ عليها بالظبط */
+  var ART_AR_DEF = window.CW_FIGCUT_AR || 1.113;   /* نسبة القصّة الشفافة — بنحافظ عليها بالظبط */
+  function arFor(el){
+    var m = el && el.className ? String(el.className).match(/hero-([A-Za-z0-9_]+)/) : null;
+    var id = m ? m[1] : null;
+    var map = window.CW_FIGCUTS_AR || {};
+    return (id && map[id]) ? map[id] : ART_AR_DEF;
+  }
 
   function ffigFit(){
     var list = document.querySelectorAll('.card.ffig');
@@ -1594,6 +1688,7 @@ window.CW_FIGCUT_AR=0.73871;
 
       /* البلتات لازم تفضل جوّه اللين: بنحسب أقصى عرض للجسم بحيث البلتة تدخل جوّاه
          شوية وتفضل باقية جوه حدود اللين */
+      var ART_AR = arFor(el);
       var arFig = el.classList && el.classList.contains('arfig');
       var narrow = (window.innerWidth || 0) <= 520;
       var ovMax = Math.max(6, Math.round(pw * (arFig ? 0.42 : (narrow ? 0.92 : 0.72))));
@@ -1613,7 +1708,7 @@ window.CW_FIGCUT_AR=0.73871;
     }
   }
 
-  window.CW_FIG = { isFused: function(id){ return id === FUSED; }, fit: ffigFit };
+  window.CW_FIG = { isFused: isFused, fit: ffigFit };
 
   var _render = render;
   render = function(){ _render(); try{ ffigFit(); }catch(e){} };

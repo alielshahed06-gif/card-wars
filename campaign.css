@@ -87,9 +87,7 @@
 .res .camp-hero{padding-top:44px}
 
 /* زرار الخروج من ماتش الحملة */
-.camp-exit{position:fixed;top:8px;left:8px;z-index:410;border:1px solid #33415a;background:rgba(12,18,26,.92);
-  color:#c8d4e4;border-radius:10px;padding:7px 11px;font-size:11.5px;font-weight:800;cursor:pointer;
-  font-family:inherit;backdrop-filter:blur(3px)}
+.camp-exit{white-space:nowrap}
 .camp-exit:hover{border-color:var(--gold);color:#fff}
 body.camp-open{overflow:hidden}
 

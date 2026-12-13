@@ -96,3 +96,15 @@ body.camp-open{overflow:hidden}
   box-shadow:0 0 0 1px rgba(217,164,65,.25), 0 6px 20px rgba(217,164,65,.12)}
 .deckbtn.campaign b{color:#ffe9b8}
 .deckbtn.campaign:hover{border-color:var(--gold2)}
+
+/* شريط الخصم في الحملة بياخد لون الحارس */
+.herobar.enemy.camp-foe{border-color:var(--camp-acc,#d9a441);
+  box-shadow:0 2px 0 rgba(0,0,0,.5), inset 0 1px 0 rgba(255,255,255,.05), 0 0 0 1px var(--camp-acc,#d9a441)}
+.herobar.enemy.camp-foe .who{color:var(--camp-acc,#ffe9b8)}
+
+/* أوراق الحارس على شاشة المرحلة */
+.cfoe-deck{margin-top:12px;font-size:11.5px;color:#cbbf9a;line-height:2}
+.cfoe-deck b{color:#ffe9b8}
+.ccardchip{display:inline-block;margin:0 3px 3px 0;padding:2px 8px;border-radius:9px;
+  background:rgba(255,255,255,.06);border:1px solid rgba(217,164,65,.35);color:#f0e6cc;font-size:11px}
+.ccardchip.more{opacity:.7}

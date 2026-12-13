@@ -932,3 +932,205 @@
     val: val
   };
 })();
+
+/* ===== cinevid.js ===== */
+/* =========================================================
+   cinevid.js — سينما تاج الثلاثة بفيديو حقيقي (مع رجوع للأنيميشن لو فشل)
+   ========================================================= */
+(function(){
+  'use strict';
+
+  var VER = 'b6d1e8c4';
+  var PARTS = ['assets/cine.1.b64','assets/cine.2.b64','assets/cine.3.b64','assets/cine.4.b64',
+               'assets/cine.5.b64','assets/cine.6.b64','assets/cine.7.b64'];
+  var url = null, loading = null, failed = false;
+
+  function build(){
+    if(url) return Promise.resolve(url);
+    if(loading) return loading;
+    loading = Promise.all(PARTS.map(function(p){
+      return fetch(p + '?v=' + VER).then(function(r){
+        if(!r.ok) throw new Error('part ' + r.status);
+        return r.text();
+      });
+    })).then(function(parts){
+      var b64 = parts.join('').replace(/\s+/g, '');
+      var bin = atob(b64), n = bin.length, u8 = new Uint8Array(n);
+      for(var i=0;i<n;i++) u8[i] = bin.charCodeAt(i);
+      url = URL.createObjectURL(new Blob([u8], { type:'video/mp4' }));
+      return url;
+    }).catch(function(){
+      failed = true; loading = null; return null;
+    });
+    return loading;
+  }
+
+  /* تحميل مسبق في وقت الفراغ — مش بيأخّر تحميل اللعبة */
+  function prefetch(){
+    if(failed || url) return;
+    build();
+  }
+  if(document.readyState === 'complete') setTimeout(prefetch, 2200);
+  else window.addEventListener('load', function(){ setTimeout(prefetch, 2200); });
+
+  var CSS = playFuseCine;   /* نسخة الأنيميشن القديمة = الخطة البديلة */
+
+  function finishAll(wrap, done, onDone){
+    if(done.d) return;
+    done.d = true;
+    document.removeEventListener('keydown', onKey, true);
+    wrap.classList.add('out');
+    setTimeout(function(){ if(wrap.parentNode) wrap.parentNode.removeChild(wrap); }, 420);
+    fuseOpen = false;
+    if(onDone) setTimeout(onDone, 120);
+  }
+  var onKey;
+
+  function playVideo(src, card, onDone){
+    var cd = C[card.id];
+    var wrap = document.createElement('div');
+    wrap.className = 'fcinev';
+    wrap.innerHTML =
+      '<video class="cvv" playsinline webkit-playsinline preload="auto"></video>' +
+      '<button class="cvvskip" type="button">تخطي ⏭</button>';
+    document.body.appendChild(wrap);
+    var v = wrap.querySelector('.cvv');
+    var done = { d:false };
+    var fell = { v:false };
+
+    function fallback(){
+      if(fell.v || done.d) return;
+      fell.v = true;
+      if(wrap.parentNode) wrap.parentNode.removeChild(wrap);
+      document.removeEventListener('keydown', onKey, true);
+      fuseOpen = false;
+      CSS(card, onDone);
+    }
+
+    onKey = function(ev){
+      if(ev.key === 'Escape' || ev.key === 'Enter' || ev.key === ' '){
+        ev.preventDefault(); ev.stopPropagation();
+        try{ v.pause(); }catch(e){}
+        finishAll(wrap, done, onDone);
+      }
+    };
+    document.addEventListener('keydown', onKey, true);
+    wrap.querySelector('.cvvskip').addEventListener('click', function(ev){
+      ev.stopPropagation();
+      try{ v.pause(); }catch(e){}
+      finishAll(wrap, done, onDone);
+    });
+    v.addEventListener('ended', function(){ finishAll(wrap, done, onDone); });
+    v.addEventListener('error', fallback);
+    v.src = src;
+    var started = false;
+    v.addEventListener('playing', function(){ started = true; });
+    var guard = setTimeout(function(){ if(!started) fallback(); }, 3500);
+
+    var pr = v.play();
+    if(pr && pr.catch) pr.catch(function(){
+      v.muted = true;
+      var pr2 = v.play();
+      if(pr2 && pr2.catch) pr2.catch(function(){ clearTimeout(guard); fallback(); });
+    });
+    setTimeout(function(){ if(!started) clearTimeout(guard); }, 4000);
+  }
+
+  playFuseCine = function(card, onDone){
+    if(typeof fuseOpen !== 'undefined' && fuseOpen){ if(onDone) onDone(); return; }
+    fuseOpen = true;
+    build().then(function(src){
+      if(!src){ fuseOpen = false; CSS(card, onDone); return; }
+      playVideo(src, card, onDone);
+    });
+  };
+
+  window.CW_CINEVID = {
+    ready: function(){ return !!url; },
+    failed: function(){ return failed; },
+    preload: prefetch,
+    play: function(card, onDone){ playFuseCine(card || mkCard('crownOfThree'), onDone); }
+  };
+})();
+
+/* ===== arena.js ===== */
+/* =========================================================
+   arena.js — ساحة التجارب: كل حاجة متاحة + اندماج + سينما على الطلب
+   ========================================================= */
+(function(){
+  'use strict';
+
+  var THREE = ['pharaoh','treeOfLife','dragon'];
+
+  function btnRow(){
+    var head = document.querySelector('.arbox .arhead');
+    if(!head || document.getElementById('arCine')) return;
+    var bar = document.createElement('div');
+    bar.className = 'arcinema';
+    bar.innerHTML =
+      '<button class="archip arbig" id="arCine" type="button">🎬 اعرض سينما تاج الثلاثة</button>' +
+      '<button class="archip arbig" id="arFuse" type="button">⚡ حطّ التلاتة وادمجهم</button>';
+    head.appendChild(bar);
+
+    var cine = bar.querySelector('#arCine');
+    cine.onclick = function(ev){
+      ev.stopPropagation();
+      if(typeof CW_CINEVID !== 'undefined' && CW_CINEVID.preload) CW_CINEVID.preload();
+      var card = mkCard('crownOfThree');
+      playFuseCine(card, function(){ arRender(); });
+    };
+
+    var fuse = bar.querySelector('#arFuse');
+    fuse.onclick = function(ev){
+      ev.stopPropagation();
+      /* حطّ التلاتة في أول تلات لينين فاضية عندك، وبعدين اندمجوا */
+      var lanes = [];
+      for(var i=0;i<4 && lanes.length<3;i++) lanes.push(i);
+      for(var k=0;k<3;k++) AR.p[lanes[k]] = mkCard(THREE[k]);
+      arRender();
+      var card = mkCard('crownOfThree');
+      playFuseCine(card, function(){
+        for(var j=0;j<3;j++) AR.p[lanes[j]] = null;
+        AR.p[lanes[1]] = card;
+        AR.act = null;
+        arRender();
+      });
+    };
+  }
+
+  var _arOpen = arOpen;
+  arOpen = function(){
+    _arOpen();
+    btnRow();
+    if(typeof CW_CINEVID !== 'undefined' && CW_CINEVID.preload) CW_CINEVID.preload();
+  };
+
+  /* كل الكروت من غير استثناء — حتى التوكنز */
+  var _arRender = arRender;
+  arRender = function(){
+    _arRender();
+    var pick = document.getElementById('arPick');
+    if(!pick || document.getElementById('arTokRow')) return;
+    if(AR.filter !== 'all' && AR.filter !== 'creature') return;
+    var toks = Object.keys(C).filter(function(id){ return C[id].token; });
+    if(!toks.length) return;
+    var row = document.createElement('div');
+    row.id = 'arTokRow';
+    row.className = 'artokrow';
+    row.innerHTML = '<span class="artoklbl">توكنز:</span>';
+    toks.forEach(function(id){
+      var b = document.createElement('button');
+      b.className = 'archip artok';
+      b.type = 'button';
+      b.textContent = C[id].name + ' ' + C[id].atk + '/' + C[id].hp;
+      b.onclick = function(){ AR.sel = mkCard(id); arRender(); };
+      row.appendChild(b);
+    });
+    pick.appendChild(row);
+  };
+
+  window.CW_ARENA = {
+    fuse: function(){ var b = document.getElementById('arFuse'); if(b) b.click(); },
+    cine: function(){ var b = document.getElementById('arCine'); if(b) b.click(); }
+  };
+})();

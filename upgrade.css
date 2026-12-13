@@ -415,3 +415,17 @@
   .hand .card .txt{-webkit-line-clamp:1}
 }
 
+/* ---------- أزرار التحكم: النص ما يتقصّش ---------- */
+.controls .btn{white-space:normal;line-height:1.22;text-align:center}
+.controls .btn:nth-child(4){font-size:11px;padding:7px 5px}
+@media (max-width:520px){
+  .controls .btn:nth-child(4){font-size:10px;padding:6px 4px}
+}
+
+/* ---------- الموبايل: صف الإيد ما يلزقش في عمود الأزرار ---------- */
+@media (max-width:520px){
+  .handzone{gap:11px}
+  .hand{mask-image:linear-gradient(to left, #000 calc(100% - 14px), transparent 100%);
+        -webkit-mask-image:linear-gradient(to left, #000 calc(100% - 14px), transparent 100%)}
+}
+

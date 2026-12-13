@@ -33,6 +33,11 @@ Object.keys(TOPUP).forEach(function(k){
   }
 });
 
+/* القائمة ات رسمت قبل الكمالة، فنعيد رسمها عشان الرقم يبان 60 */
+if(typeof showMenu === 'function'){
+  setTimeout(function(){ try{ showMenu(); }catch(e){} }, 0);
+}
+
 /* ---------- زر الملي التلقائي في بناء الكتيبة ---------- */
 if(typeof renderDeckBuilder !== 'function' || typeof dbAutoFill !== 'function') return;
 var origRDB = renderDeckBuilder;

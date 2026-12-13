@@ -967,6 +967,8 @@
   /* تحميل مسبق في وقت الفراغ — مش بيأخّر تحميل اللعبة */
   function prefetch(){
     if(failed || url) return;
+    /* الفيديو متصوّر على تلات كروت — بنستخدمه بس لما الوصفة تلاتة */
+    if(typeof FUSE_IDS !== 'undefined' && FUSE_IDS.length !== 3) return;
     build();
   }
   if(document.readyState === 'complete') setTimeout(prefetch, 2200);
@@ -1036,6 +1038,9 @@
   }
 
   playFuseCine = function(card, onDone){
+    /* الوصفة دلوقتي كارتين (شجرة الحياة + جولم الصخر): الفيديو متصوّر على تلاتة،
+       فنستخدم أنيميشن الكروت اللي بيقرأ الأسماء من الوصفة نفسها. */
+    if(typeof FUSE_IDS !== 'undefined' && FUSE_IDS.length !== 3){ CSS(card, onDone); return; }
     if(typeof fuseOpen !== 'undefined' && fuseOpen){ if(onDone) onDone(); return; }
     fuseOpen = true;
     build().then(function(src){
@@ -1160,14 +1165,27 @@
 
 /* ===== rename.js ===== */
 /* =========================================================
-   rename.js — اسم المخلوق المدموج: قلب التلاتة (المعرّف زي ما هو)
+   rename.js — هوية المخلوق المدموج: قلب الحجر = شجرة الحياة + جولم الصخر
+   المعرّف crownOfThree زي ما هو عشان صيغة الحفظ ما تتكسرش.
    ========================================================= */
 (function(){
   'use strict';
   if(typeof C === 'undefined' || !C.crownOfThree) return;
-  var OLD = 'تاج الثلاثة', NEW = 'قلب التلاتة';
+  var OLD = 'تاج الثلاثة', NEW = 'قلب الحجر';
   C.crownOfThree.name = NEW;
-  C.crownOfThree.en = 'Heart of the Three';
+  C.crownOfThree.en = 'Heart of Stone';
+  C.crownOfThree.text = 'اندماج شجرة الحياة وجولم الصخر. 12/12، درع 1، طائر وسرعة. نزول: 3 ضرر لكل مخلوقات الخصم و+6 صحة. فلووب (2): 2 ضرر للكل و+2/+2. موت: 3 ضرر للكل.';
+
+  /* ---------- الوصفة: شجرة الحياة + جولم الصخر بدل التلاتة ---------- */
+  var ING = ['treeOfLife','golem'];
+  var recipeOk = false;
+  if(typeof FUSE_IDS !== 'undefined' && FUSE_IDS && typeof FUSE_IDS.length === 'number'){
+    try{
+      while(FUSE_IDS.length) FUSE_IDS.pop();
+      for(var i = 0; i < ING.length; i++) FUSE_IDS.push(ING[i]);
+      recipeOk = (FUSE_IDS.length === ING.length);
+    }catch(e){ recipeOk = false; }
+  }
 
   function scrub(root){
     if(!root) return;
@@ -1177,19 +1195,39 @@
     for(var i = 0; i < list.length; i++) list[i].nodeValue = list[i].nodeValue.split(OLD).join(NEW);
   }
 
+  var BAR = '⚡ شجرة الحياة + جولم الصخر على طاولتك — ادمجهم في <b>' + NEW + '</b>';
+
   if(typeof renderFuseBar === 'function'){
     var _rf = renderFuseBar;
-    renderFuseBar = function(){ _rf(); scrub(document.getElementById('fusebar')); };
+    renderFuseBar = function(){
+      _rf();
+      var bar = document.getElementById('fusebar');
+      if(!bar) return;
+      var t = bar.querySelector('.fbtxt');
+      if(t) t.innerHTML = BAR;
+      scrub(bar);
+    };
   }
+
   if(typeof confirmFuse === 'function'){
     var _cf = confirmFuse;
-    confirmFuse = function(cb){ _cf(cb); scrub(document.getElementById('cfm')); };
+    confirmFuse = function(cb){
+      _cf(cb);
+      var d = document.getElementById('cfm');
+      if(!d) return;
+      var t1 = d.querySelector('.cfmtxt'), t2 = d.querySelector('.cfmsub');
+      if(t1) t1.textContent = 'تدمج شجرة الحياة + جولم الصخر؟';
+      if(t2) t2.innerHTML = 'شجرة الحياة وجولم الصخر هيتحوّلوا لمخلوق واحد — <b>' + NEW + '</b>. الاتنين هيسيبوا الطاولة، ومش بيرجعوا.';
+      scrub(d);
+    };
   }
+
   if(typeof render === 'function'){
     var _r = render;
     render = function(){ _r(); scrub(document.body); };
   }
-  window.CW_RENAME = { old: OLD, now: NEW, scrub: scrub };
+
+  window.CW_RENAME = { old: OLD, now: NEW, scrub: scrub, recipe: ING.slice(), recipeOk: recipeOk };
 })();
 
 /* ===== arena.js ===== */
@@ -1199,7 +1237,7 @@
 (function(){
   'use strict';
 
-  var THREE = ['pharaoh','treeOfLife','dragon'];
+  var THREE = ['treeOfLife','golem'];
 
   function btnRow(){
     var head = document.querySelector('.arbox .arhead');
@@ -1207,8 +1245,8 @@
     var bar = document.createElement('div');
     bar.className = 'arcinema';
     bar.innerHTML =
-      '<button class="archip arbig" id="arCine" type="button">🎬 اعرض سينما قلب التلاتة</button>' +
-      '<button class="archip arbig" id="arFuse" type="button">⚡ حطّ التلاتة وادمجهم</button>';
+      '<button class="archip arbig" id="arCine" type="button">🎬 اعرض سينما قلب الحجر</button>' +
+      '<button class="archip arbig" id="arFuse" type="button">⚡ حطّ شجرة الحياة + الجولم وادمجهم</button>';
     head.appendChild(bar);
 
     var cine = bar.querySelector('#arCine');
@@ -1222,15 +1260,15 @@
     var fuse = bar.querySelector('#arFuse');
     fuse.onclick = function(ev){
       ev.stopPropagation();
-      /* حطّ التلاتة في أول تلات لينين فاضية عندك، وبعدين اندمجوا */
+      /* حطّ شجرة الحياة والجولم في أول لينين فاضيين عندك، وبعدين اندمجوا */
       var lanes = [];
-      for(var i=0;i<4 && lanes.length<3;i++) lanes.push(i);
-      for(var k=0;k<3;k++) AR.p[lanes[k]] = mkCard(THREE[k]);
+      for(var i=0;i<4 && lanes.length<THREE.length;i++) lanes.push(i);
+      for(var k=0;k<THREE.length;k++) AR.p[lanes[k]] = mkCard(THREE[k]);
       arRender();
       var card = mkCard('crownOfThree');
       playFuseCine(card, function(){
-        for(var j=0;j<3;j++) AR.p[lanes[j]] = null;
-        AR.p[lanes[1]] = card;
+        for(var j=0;j<THREE.length;j++) AR.p[lanes[j]] = null;
+        AR.p[lanes[0]] = card;
         AR.act = null;
         arRender();
       });

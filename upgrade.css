@@ -429,3 +429,15 @@
         -webkit-mask-image:linear-gradient(to left, #000 calc(100% - 14px), transparent 100%)}
 }
 
+/* ---------- شريط الدمج: نضمن إن أول وآخر كلمة ما تتقصّش على حواف الشريط ---------- */
+.fusebar{padding:8px 16px}
+@media (max-width:520px){ .fusebar{padding:7px 14px} .fusebar .fbtxt{line-height:1.4} }
+
+/* شريط الدمج فوق كروت الطاولة والمجسمات — قبل كده الكروت والمجسم كانوا بيغطوا نص الشريط.
+   طبقة المجسم على الطاولة بتشتغل على z-index 300، فالشريط لازم يبقى فوقها،
+   والسينمات (بتاعتنا) بترجع فوق الشريط تاني. */
+.fusebar{z-index:305}
+.fcine3{z-index:320}
+.fcinev{z-index:330}
+.cine{z-index:340}
+

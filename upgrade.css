@@ -153,7 +153,7 @@
 .fcine3::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:2;
   background:radial-gradient(46vmin 46vmin at 50% 46%, rgba(255,240,200,.55), rgba(90,180,140,.22) 45%, transparent 72%);
   opacity:0;animation:c3base 6.6s ease-out both}
-@keyframes c3base{0%{opacity:0}18%{opacity:.35}24%{opacity:.75}34%{opacity:.55}46%,100%{opacity:.34}}
+@keyframes c3base{0%{opacity:0}12%{opacity:.4}18%{opacity:.7}24%{opacity:.8}34%{opacity:.55}46%,100%{opacity:.34}}
 .fcine3::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:4;background:#fff;
   opacity:0;animation:c3flash 6.6s ease-out both}
 @keyframes c3in{from{opacity:0}to{opacity:1}}
@@ -196,7 +196,7 @@
   40%,100%{opacity:0;transform:scale(16)}
 }
 .c3flash{display:none}
-@keyframes c3flash{0%,20%{opacity:0}24%{opacity:.88}30%{opacity:.8}38%{opacity:.12}50%,100%{opacity:0}}
+@keyframes c3flash{0%,14%{opacity:0}17%{opacity:.5}21%{opacity:.86}27%{opacity:.9}34%{opacity:.45}42%{opacity:.1}52%,100%{opacity:0}}
 .c3ring{position:absolute;border-radius:50%;pointer-events:none;border:.5vmin solid rgba(255,225,150,.85);
   width:8vmin;height:8vmin;opacity:0;animation:c3ring 6.6s ease-out both}
 .c3ring.r2{border-color:rgba(140,240,190,.7);animation-delay:.12s}

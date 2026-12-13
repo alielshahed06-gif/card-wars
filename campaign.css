@@ -1,0 +1,100 @@
+/* =========================================================
+   campaign.css — حملة تاج التلاتة
+   ========================================================= */
+.camp{position:fixed;inset:0;z-index:420;background:
+  radial-gradient(1100px 620px at 50% -10%, #1b2434 0%, transparent 62%),
+  radial-gradient(900px 520px at 50% 115%, #131d29 0%, transparent 66%),
+  #05070c;
+  overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+.camp-wrap{max-width:1060px;margin:0 auto;padding:12px 14px 40px;min-height:100%}
+.camp-top{display:flex;align-items:center;gap:10px;padding:6px 4px 12px;position:sticky;top:0;z-index:5;
+  background:linear-gradient(180deg,#05070c 62%,rgba(5,7,12,0));}
+.camp-ttl{flex:1;font-size:17px;font-weight:900;color:var(--gold2);letter-spacing:.3px;
+  text-shadow:0 2px 10px rgba(217,164,65,.35)}
+.camp-prog{font-size:12px;color:var(--dim);font-weight:700}
+.camp-prog b{color:var(--gold2);font-size:15px}
+.camp-x,.camp-back{border:1px solid #33415a;background:#121a25;color:#c8d4e4;border-radius:10px;
+  width:34px;height:34px;font-size:15px;font-weight:900;cursor:pointer}
+.camp-x:hover,.camp-back:hover{border-color:var(--gold);color:#fff}
+
+.camp-ch{margin:14px 0 6px;border:1px solid var(--line);border-radius:16px;padding:12px 12px 14px;
+  background:linear-gradient(180deg,rgba(22,32,46,.9),rgba(10,15,22,.9));
+  box-shadow:0 8px 24px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.04)}
+.camp-chname{font-size:14px;color:var(--gold2);font-weight:900;letter-spacing:.2px}
+.camp-chname b{color:#fff8e2}
+.camp-chline{font-size:11.5px;color:#93a3b8;line-height:1.7;margin:5px 0 10px}
+.camp-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+@media (max-width:760px){ .camp-grid{grid-template-columns:repeat(3,minmax(0,1fr))} }
+@media (max-width:420px){ .camp-grid{grid-template-columns:repeat(2,minmax(0,1fr))} }
+
+.ctile{position:relative;display:flex;flex-direction:column;align-items:center;gap:2px;
+  padding:10px 6px 8px;border-radius:13px;cursor:pointer;text-align:center;
+  border:1px solid #2a3a4f;background:linear-gradient(180deg,#16202e,#0d141d);
+  color:var(--ink);font-family:inherit;transition:transform .12s,border-color .12s}
+.ctile:hover{transform:translateY(-2px)}
+.ctile .cn{font-size:11px;font-weight:900;color:#7f90a8;letter-spacing:.5px}
+.ctile .cmark{font-size:16px;line-height:1.1}
+.ctile .cname{font-size:11.5px;font-weight:800;color:#e7eef8;line-height:1.3}
+.ctile .cdiff{font-size:9px;color:var(--gold);letter-spacing:1px}
+.ctile.done{border-color:#2f6b46;background:linear-gradient(180deg,#12301f,#0b1a12)}
+.ctile.done .cmark{color:#6fe39a}
+.ctile.done .cn{color:#5fbf7d}
+.ctile.open{border-color:var(--gold);background:linear-gradient(180deg,#2a2410,#141008);
+  box-shadow:0 0 0 1px rgba(217,164,65,.35), 0 6px 18px rgba(217,164,65,.16)}
+.ctile.open .cmark{color:var(--gold2)}
+.ctile.lock{opacity:.45;cursor:not-allowed;filter:grayscale(.5)}
+.ctile.boss{border-width:1.5px}
+.ctile.boss .cname{color:#ffe6a8}
+.camp-foot{margin-top:18px;text-align:center;font-size:11px;color:#6f7f96;line-height:1.7}
+
+/* المقدمة والنهاية */
+.camp-hero{max-width:640px;margin:0 auto;text-align:center;padding:28px 8px 10px}
+.camp-crown{font-size:52px;line-height:1;filter:drop-shadow(0 6px 18px rgba(217,164,65,.55))}
+.camp-hero h1{font-size:24px;margin:10px 0 14px;color:var(--gold2);letter-spacing:.4px;
+  text-shadow:0 3px 14px rgba(217,164,65,.35)}
+.camp-hero p{font-size:13.5px;line-height:1.95;color:#c6d2e2;margin:10px 0;text-align:right}
+.camp-cta{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:22px}
+.camp-cta .btn{padding:11px 18px;font-size:13px}
+.cend-art{width:min(62vw,260px);border-radius:16px;display:block;margin:0 auto 6px;
+  box-shadow:0 18px 48px rgba(0,0,0,.7), 0 0 0 1px rgba(217,164,65,.35)}
+
+/* شاشة المرحلة */
+.camp-foe{border:1px solid #4a3b1d;border-radius:18px;padding:16px 16px 14px;
+  background:linear-gradient(180deg,rgba(46,36,16,.9),rgba(14,11,6,.92));
+  box-shadow:0 10px 30px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,255,255,.05)}
+.cfoe-tag{font-size:10.5px;color:#c9a24a;font-weight:800;letter-spacing:.6px}
+.camp-foe h2{margin:4px 0 2px;font-size:22px;color:#fff6dc}
+.cfoe-en{font-size:11px;color:#9a8a63;letter-spacing:.12em;text-transform:uppercase}
+.cfoe-desc{font-size:12.5px;color:#d7d0bf;line-height:1.8;margin:10px 0 0}
+.cfoe-story{margin-top:12px;padding:10px 12px;border-radius:12px;border:1px dashed #5a4a22;
+  background:rgba(217,164,65,.07);font-size:12.5px;color:#f0e2c4;line-height:1.85}
+.camp-pick{margin:16px 0 4px}
+.cpick-ttl{font-size:12px;color:var(--dim);font-weight:800;margin-bottom:8px}
+.cdeck{display:block;width:100%;text-align:right;margin:7px 0;padding:10px 12px;border-radius:12px;
+  border:1px solid #2a3a4f;background:linear-gradient(180deg,#141d29,#0c121a);color:var(--ink);
+  cursor:pointer;font-family:inherit}
+.cdeck:hover{border-color:#4a5f7e}
+.cdeck.on{border-color:var(--gold);background:linear-gradient(180deg,#2a2410,#141008);
+  box-shadow:0 0 0 1px rgba(217,164,65,.3)}
+.cdeck b{display:block;font-size:13px;color:#ffe9b8}
+.cdeck small{display:block;font-size:11px;color:#8fa1b8;margin-top:3px;line-height:1.6}
+.camp-start{display:block;width:100%;margin-top:16px;padding:14px;font-size:15px}
+
+/* النتيجة */
+.cres-mark{font-size:54px;line-height:1}
+.cres-line{font-size:13.5px;color:#d5dfec;line-height:1.9;margin:12px auto;max-width:520px;text-align:center}
+.cres-prog{margin-top:14px;font-size:13px;font-weight:900;color:var(--gold2);letter-spacing:.6px}
+.res .camp-hero{padding-top:44px}
+
+/* زرار الخروج من ماتش الحملة */
+.camp-exit{position:fixed;top:8px;left:8px;z-index:410;border:1px solid #33415a;background:rgba(12,18,26,.92);
+  color:#c8d4e4;border-radius:10px;padding:7px 11px;font-size:11.5px;font-weight:800;cursor:pointer;
+  font-family:inherit;backdrop-filter:blur(3px)}
+.camp-exit:hover{border-color:var(--gold);color:#fff}
+body.camp-open{overflow:hidden}
+
+/* زرار الحملة في القائمة */
+.deckbtn.campaign{border-color:#6b5527;background:linear-gradient(180deg,#2b2310,#141008);
+  box-shadow:0 0 0 1px rgba(217,164,65,.25), 0 6px 20px rgba(217,164,65,.12)}
+.deckbtn.campaign b{color:#ffe9b8}
+.deckbtn.campaign:hover{border-color:var(--gold2)}

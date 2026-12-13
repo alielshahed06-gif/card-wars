@@ -91,7 +91,7 @@ function screenMap(){
       else if(i === P.cleared + 1) cls += ' open';
       else cls += ' lock';
       if(op.boss) cls += ' boss';
-      var mark = i <= P.cleared ? '✓' : (i === P.cleared + 1 ? '⚔' : '🔒');
+      var mark = i <= P.cleared ? '✓' : (i === P.cleared + 1 ? '★' : '🔒');
       h += '<button class="' + cls + '" data-n="' + i + '" type="button">' +
            '<span class="cn">' + i + '</span>' +
            '<span class="cmark">' + mark + '</span>' +
@@ -100,6 +100,7 @@ function screenMap(){
     }
     h += '</div></div>';
   }
+  if(P.cleared >= 30) h += '<div class="camp-cta"><button class="btn ghost camp-end" type="button">👑 شوف نهاية الحملة</button></div>';
   h += '<div class="camp-foot">اختار مرحلة مفتوحة. الشظايا اللي جمعتها محفوظة على الجهاز ده.</div>';
   h += '</div></div>';
   show(h);
@@ -108,6 +109,8 @@ function screenMap(){
 function bindMap(){
   var x = root.querySelector('[data-x]');
   if(x) x.onclick = function(){ hide(); showMenu(); };
+  var eb = root.querySelector('.camp-end');
+  if(eb) eb.onclick = function(){ screenEnding(); };
   var tiles = root.querySelectorAll('.ctile');
   for(var i=0;i<tiles.length;i++){
     tiles[i].onclick = function(){
@@ -175,6 +178,20 @@ function screenResult(win, draw){
   if(win){
     P.cleared = Math.max(P.cleared, n); saveP();
   }
+  if(win && (n === 10 || n === 20)){
+    var ci = n === 10 ? 1 : 2, ch = STORY.ch[ci];
+    var ih = '<div class="camp-wrap intro"><div class="camp-hero">' +
+      '<div class="camp-crown">✦</div>' +
+      '<h1>' + ch.n + ' — ' + ch.name + '</h1>' +
+      '<p>' + ch.line + '</p>' +
+      '<div class="cres-prog">' + P.cleared + ' / 30 شظية</div>' +
+      '<div class="camp-cta"><button class="btn primary cint-go" type="button">كمّل</button>' +
+      '<button class="btn ghost cint-map" type="button">خريطة المراحل</button></div></div></div>';
+    show(ih);
+    root.querySelector('.cint-go').onclick = function(){ screenStage(next); };
+    root.querySelector('.cint-map').onclick = function(){ screenMap(); };
+    return;
+  }
   var h = '<div class="camp-wrap res"><div class="camp-hero">';
   h += '<div class="cres-mark ' + (win ? 'win' : 'lose') + '">' + (win ? '👑' : '💀') + '</div>';
   h += '<h1>' + (win ? 'الشظية معاك' : 'الشظية لسه هناك') + '</h1>';
@@ -241,7 +258,7 @@ function startStage(n){
   DECKS[dkey] = { key:dkey, name:op.name, en:op.en, desc:op.desc,
     lanes:op.lanes.slice(), cards:op.cards.slice(), camp:1 };
   var pd = DECKS[P.deck] ? P.deck : 'sand';
-  var seed = ((Date.now() % 99991) + 7) | 0;
+  var seed = (window.CAMP_SEED ? (window.CAMP_SEED * 31 + n * 7 + 3) : ((Date.now() % 99991) + 7)) | 0;
   var r = rnd(seed);
   var ps = newSide(pd, r, false), as = newSide(dkey, r, !op.leg);
   ps.turns = 1; ps.ap = 1;
@@ -273,6 +290,16 @@ function patch(){
       return;
     }
     return orig.result.apply(null, arguments);
+  };
+  orig.apply = applyAction;
+  var aiFails = 0;
+  applyAction = function(st, a){
+    var ok = orig.apply.apply(null, arguments);
+    if(!ok && CAMP.inMatch && st && st.active === 'a'){
+      aiFails++;
+      if(aiFails >= 6){ aiFails = 0; return orig.apply(st, { type:'end', side:'a' }); }
+    } else { aiFails = 0; }
+    return ok;
   };
   orig.legs = ensureLegs;
   ensureLegs = function(s, isPlayer){ if(CAMP.starting) return; return orig.legs.apply(null, arguments); };

@@ -235,16 +235,19 @@ function campExit(on){
   var b = document.getElementById('campExit');
   if(!on){ if(b) b.remove(); return; }
   if(b) return;
-  b = el('button', 'camp-exit', '↩ الحملة');
+  b = el('button', 'btn ghost small camp-exit', '↩ الحملة');
   b.id = 'campExit';
   b.type = 'button';
+  b.title = 'ارجع لخريطة الحملة (الماتش هيتلغي)';
   b.onclick = function(){
     CAMP.inMatch = false;
     leaveCampDeck();
     campExit(false);
     screenMap();
   };
-  document.body.appendChild(b);
+  var slot = document.querySelector('.handzone .controls');
+  if(slot) slot.insertBefore(b, slot.firstChild);
+  else document.body.appendChild(b);
 }
 function leaveCampDeck(){
   if(CAMP.stage && DECKS['camp' + CAMP.stage]) delete DECKS['camp' + CAMP.stage];

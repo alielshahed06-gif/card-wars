@@ -393,9 +393,9 @@
   border:1px solid #6b3a2a;background:#2a1410;color:#ffb9a0}
 .arbldrow .arbldempty{font-size:9.5px;color:#7d8fa3;border:1px dashed #3d4f68;border-radius:7px;padding:0 6px;cursor:pointer}
 .arbldrow:not(.on):hover .arbldempty{color:#cfe0f0;border-color:#5b7fa6}
-.arcard .card.ffig{width:96px;height:134px}
+.arcard .card.ffig{width:104px;height:150px}
 @media (max-width:520px){
-  .arcard .card.ffig{width:74px;height:104px}
+  .arcard .card.ffig{width:82px;height:118px}
   .arbldrow{font-size:9px}
 }
 

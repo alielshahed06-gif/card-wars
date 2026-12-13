@@ -1298,6 +1298,16 @@ window.CW_FIGCUT_AR=0.740323;
       var el = list[i];
       var w = el.clientWidth, h = el.clientHeight;
       if (!w || !h) continue;
+      var rect = el.getBoundingClientRect();
+      /* الجسم يقدر يوصل لفوق لحد فاصل اللين زي الكروت العادية */
+      var topLimit = rect.top + 2;
+      var laneEl = el.closest ? el.closest('.lane') : null;
+      var midEl = laneEl ? laneEl.querySelector('.mid') : null;
+      if (midEl) {
+        var mt = midEl.getBoundingClientRect().top;
+        var lt = laneEl.getBoundingClientRect().top;
+        if (mt > lt && mt < rect.bottom) topLimit = mt;
+      }
 
       var nm = el.querySelector('.ffig-nm');
       var nmH = nm ? (nm.offsetHeight || 16) : 16;
@@ -1309,7 +1319,7 @@ window.CW_FIGCUT_AR=0.740323;
       /* البلتات لازم تفضل جوّه اللين: بنحسب أقصى عرض للجسم بحيث البلتة تدخل جوّاه
          شوية وتفضل باقية جوه حدود اللين */
       var ovMax = Math.max(6, Math.round(pw * 0.72));
-      var availH = Math.max(40, h - pad - 2);
+      var availH = Math.max(40, (rect.bottom - pad) - topLimit - 1);
       var availW = w - 2 * Math.max(0, pw - ovMax) - 4;
       var bw = Math.min(availW, availH * ART_AR);
       if (!(bw > 24)) bw = Math.max(24, Math.min(w, availH * ART_AR));

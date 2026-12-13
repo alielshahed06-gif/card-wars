@@ -155,6 +155,14 @@ function screenStage(n){
   h += '<h2>' + op.name + '</h2><div class="cfoe-en">' + op.en + '</div>';
   h += '<p class="cfoe-desc">' + op.desc + '</p>';
   h += '<div class="cfoe-story">' + op.story + '</div>';
+  var ro = CAMP_ROSTERS ? CAMP_ROSTERS[n] : null;
+  if(ro){
+    var chips = '';
+    for(var ci=0; ci<ro.cards.length && ci<8; ci++){
+      chips += '<span class="ccardchip">' + C[ro.cards[ci]].name + '</span>';
+    }
+    h += '<div class="cfoe-deck"><b>أوراقه:</b> ' + chips + (ro.cards.length > 8 ? ' <span class="ccardchip more">+' + (ro.cards.length - 8) + '</span>' : '') + '</div>';
+  }
   h += '</div>';
   h += '<div class="camp-pick"><div class="cpick-ttl">كتيبتك</div>' + pick + '</div>';
   h += '<button class="btn primary camp-start" type="button">ابدأ المعركة ⚔</button>';
@@ -228,6 +236,67 @@ function screenEnding(){
 }
 
 /* ---------- المعركة ---------- */
+
+/* =========================================================
+   هوية كروت الحرّاس: إطار ولون وشارة لكل عدو، ورسم من المكتبة
+   ========================================================= */
+function patchCards(){
+  if(typeof cardHtml !== 'function' || typeof CAMP_ROSTERS === 'undefined') return;
+  /* الرسم: كل كارت بيستعير رسم من المكتبة الموجودة */
+  var origHero = heroArt;
+  heroArt = function(id){
+    var cd = C[id];
+    if(cd && cd.camp){
+      /* لو نزل فن خاص بالكارت نفسه بياخده على طول، وإلا بياخد رسم من المكتبة */
+      return origHero(id) || (cd.art ? (HERO_IMG[cd.art] || null) : null);
+    }
+    return origHero(id);
+  };
+  var origArt = cardArt;
+  cardArt = function(id){
+    var cd = C[id];
+    if(cd && cd.camp){
+      /* نفس الفكرة: فن الكارت الخاص الأول، وبعده رسم من المكتبة */
+      return origArt(id) || (cd.art ? origArt(cd.art) : null);
+    }
+    return origArt(id);
+  };
+  /* الإطار والشارة */
+  var origHtml = cardHtml;
+  cardHtml = function(card, o){
+    var r = origHtml.apply(null, arguments);
+    var cd = C[card.id];
+    if(cd && cd.camp && r && r.cls != null){
+      var ro = CAMP_ROSTERS[cd.camp];
+      r.cls += ' cc cc-a' + cd.camp;
+      r.html = '<i class="cccrest">' + ((ro && ro.crest) || '✦') + '</i>' + r.html;
+    }
+    return r;
+  };
+  /* الكروت دي مش من كروت اللاعب: متظهرش في بناء الكتيبة ولا المتجر */
+  if(typeof deckPoolIds === 'function'){
+    var origPool = deckPoolIds;
+    deckPoolIds = function(){
+      return origPool().filter(function(id){ return !(C[id] && C[id].camp); });
+    };
+  }
+  /* ألوان كل حارس */
+  var css = '';
+  Object.keys(CAMP_ROSTERS).forEach(function(k){
+    var acc = CAMP_ROSTERS[k].acc || '#d9a441';
+    css += '.card.cc-a' + k + '{border-color:' + acc + ';box-shadow:0 0 0 1px ' + acc + '55, 0 4px 14px rgba(0,0,0,.5)}' +
+           '.card.cc-a' + k + ' .cccrest{background:' + acc + ';color:#0b1119}';
+  });
+  css += '.card.cc .cccrest{position:absolute;top:3px;left:3px;z-index:7;width:17px;height:17px;border-radius:50%;' +
+         'display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:900;' +
+         'box-shadow:0 2px 6px rgba(0,0,0,.6)}' +
+         '.card.cc .art{filter:saturate(.9) contrast(1.05)}';
+  var st = document.createElement('style');
+  st.id = 'campCardCss';
+  st.textContent = css;
+  document.head.appendChild(st);
+}
+
 var CAMP = { inMatch:false, stage:0, starting:false };
 var orig = {};
 
@@ -257,8 +326,14 @@ function startStage(n){
   var op = CAMP_OPP[n-1];
   if(!op) return;
   var dkey = 'camp' + n;
-  DECKS[dkey] = { key:dkey, name:op.name, en:op.en, desc:op.desc,
+  var ro = CAMP_ROSTERS ? CAMP_ROSTERS[n] : null;
+  DECKS[dkey] = { key:dkey, name:(ro ? ro.crest + ' ' : '') + op.name, en:op.en, desc:op.desc,
     lanes:op.lanes.slice(), cards:op.cards.slice(), camp:1 };
+  var eb = document.getElementById('enemyBar');
+  if(eb && ro){
+    eb.style.setProperty('--camp-acc', ro.acc || '#d9a441');
+    eb.classList.add('camp-foe');
+  }
   var pd = DECKS[P.deck] ? P.deck : 'sand';
   var seed = (window.CAMP_SEED ? (window.CAMP_SEED * 31 + n * 7 + 3) : ((Date.now() % 99991) + 7)) | 0;
   var r = rnd(seed);
@@ -336,6 +411,7 @@ function openCampaign(){
 /* ---------- التشغيل ---------- */
 function init(){
   patch();
+  patchCards();
   addCampBtn();
 }
 if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);

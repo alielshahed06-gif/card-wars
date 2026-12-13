@@ -281,3 +281,17 @@
 .artoklbl{font-size:10px;color:#8fa1b8}
 .archip.artok{font-size:10.5px;padding:5px 9px}
 @media (max-width:560px){ .archip.arbig{font-size:11.5px;padding:9px 11px} }
+
+/* ---------- وضوح أرقام القتال ---------- */
+.card .stats .a .up,.card .stats .d .up{font-style:normal;font-size:.72em;font-weight:900;
+  margin-inline-start:2px;color:#1a3a12;background:#b6ffb0;border-radius:4px;padding:0 2px;
+  box-shadow:0 0 6px rgba(140,255,140,.6)}
+.card.big .stats .a .up,.card.big .stats .d .up{font-size:.6em;padding:0 3px}
+.card .stats .a .up{background:#ffe6a8;color:#4a2a00;box-shadow:0 0 6px rgba(255,200,90,.6)}
+
+/* ---------- زر إغلاق السجل ---------- */
+.logx{position:sticky;top:0;float:left;z-index:3;width:26px;height:26px;border-radius:7px;cursor:pointer;
+  font-family:inherit;font-size:13px;font-weight:900;line-height:1;color:#ffb3b3;
+  border:1px solid #a33a3a;background:linear-gradient(180deg,#3a1414,#1a0808);
+  box-shadow:0 2px 6px rgba(0,0,0,.6);margin:0 0 4px 4px}
+.logx:hover{color:#fff;background:linear-gradient(180deg,#5e1c1c,#2a0a0a);border-color:#ff8a8a}

@@ -3560,7 +3560,7 @@ function playFuseCine(card, onDone){
    بناء الكتيبة
    ========================================================= */
 const CUSTOM_KEY = 'cw.deck.v1';
-const DB_MAX = 40, DB_MIN = 25, DB_COPIES = 3;
+const DB_MAX = 60, DB_MIN = 25, DB_COPIES = 3;
 const DB_LANDS = ['desert','forest','mountain','sea','field'];
 let db = null;
 
@@ -3717,10 +3717,59 @@ function renderDeckBuilder(){
   $('dbBack').onclick = function(){ closeDeckBuilder(); };
 }
 
+/* ---------- ملي تلقائي منظم لـ60 كارت ---------- */
+function dbAutoFill(){
+  if(!db) return;
+  var lanes = db.lanes.slice();
+  var pool = deckPoolIds();
+  function landOk(id){
+    var cd = C[id];
+    if(!cd || cd.token || cd.fused) return false;
+    if(cd.legendary || cd.type !== 'creature') return true;
+    return cd.land === 'field' || lanes.indexOf(cd.land) >= 0;
+  }
+  var creatures = pool.filter(function(id){ return C[id].type === 'creature' && landOk(id); });
+  var spells = pool.filter(function(id){ return C[id].type === 'spell' && landOk(id); });
+  var builds = pool.filter(function(id){ return C[id].type === 'building' && landOk(id); });
+  var out = [], cnt = {};
+  function add(id){ if(out.length >= DB_MAX) return false; if((cnt[id] || 0) >= DB_COPIES) return false; out.push(id); cnt[id] = (cnt[id] || 0) + 1; return true; }
+  function fillBucket(list, want){
+    var guard = 0;
+    while(want > 0 && guard++ < 400){
+      var any = false;
+      for(var i = 0; i < list.length && want > 0; i++){
+        if(add(list[i])){ want--; any = true; }
+      }
+      if(!any) break;
+    }
+  }
+  /* الأسطوريين التلاتة لو أرضهم متاحة */
+  ['pharaoh', 'treeOfLife', 'dragon'].forEach(function(id){ if(landOk(id)) add(id); });
+  /* منحنى: رخيص كتير، متوسط، وتقيل محسوب */
+  var c1 = creatures.filter(function(id){ return C[id].cost <= 1; });
+  var c2 = creatures.filter(function(id){ return C[id].cost === 2; });
+  var c3 = creatures.filter(function(id){ return C[id].cost === 3; });
+  var c4 = creatures.filter(function(id){ return C[id].cost === 4; });
+  var c5 = creatures.filter(function(id){ return C[id].cost >= 5; });
+  fillBucket(c1, 7); fillBucket(c2, 11); fillBucket(c3, 9); fillBucket(c4, 7); fillBucket(c5, 5);
+  fillBucket(spells, 12);
+  fillBucket(builds, 6);
+  /* كمّل لأي حاجة فاضلة */
+  var rest = creatures.concat(spells, builds);
+  var guard = 0;
+  while(out.length < DB_MAX && guard++ < 400){
+    var any = false;
+    for(var i = 0; i < rest.length && out.length < DB_MAX; i++){ if(add(rest[i])) any = true; }
+    if(!any) break;
+  }
+  db.cards = out;
+  renderDeckBuilder();
+  if(typeof showTip === 'function') showTip('اتملت ' + out.length + ' كارت — عدّل زي ما تحب واحفظ.');
+}
 function closeDeckBuilder(){
   const m = $('modal');
   m.classList.remove('dbfull');
   m.style.display = 'none';
   m.innerHTML = '';
   showMenu();
-}
+     }

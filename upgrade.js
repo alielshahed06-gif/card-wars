@@ -940,7 +940,7 @@
 (function(){
   'use strict';
 
-  var VER = 'b6d1e8c4';
+  var VER = 'e3a7c5d9';
   var PARTS = ['assets/cine.1.b64','assets/cine.2.b64','assets/cine.3.b64','assets/cine.4.b64',
                'assets/cine.5.b64','assets/cine.6.b64','assets/cine.7.b64'];
   var url = null, loading = null, failed = false;
@@ -1133,4 +1133,110 @@
     fuse: function(){ var b = document.getElementById('arFuse'); if(b) b.click(); },
     cine: function(){ var b = document.getElementById('arCine'); if(b) b.click(); }
   };
+})();
+
+/* ===== fixes.js ===== */
+/* =========================================================
+   fixes.js — وضوح أرقام القتال + إغلاق السجل
+   ========================================================= */
+(function(){
+  'use strict';
+
+  /* ---------- ١) الكارت على الطاولة يوضّح الزيادة ---------- */
+  var _cardHtml = cardHtml;
+  cardHtml = function(card, o){
+    var b = _cardHtml(card, o);
+    try{
+      if(o && o.board && card && C[card.id] && C[card.id].type === 'creature' && st){
+        var cd = C[card.id];
+        var atk = atkOf(st, o.side, o.li);
+        var mx = maxHpOf(st, o.side, o.li);
+        var hp = hpOf(st, o.side, o.li);
+        var da = atk - (cd.atk || 0);
+        var dh = mx - (cd.hp || 0);
+        var stats = '<div class="stats">' +
+          '<span class="a">' + atk + (da > 0 ? '<i class="up">+' + da + '</i>' : '') + '</span>' +
+          '<span class="d">' + hp + '<i>/' + mx + '</i>' + (dh > 0 ? '<i class="up">+' + dh + '</i>' : '') + '</span>' +
+          '</div>';
+        b.html = b.html.replace(/<div class="stats">[\s\S]*?<\/div>\s*$/, stats);
+      }
+    }catch(e){}
+    return b;
+  };
+
+  /* ---------- ٢) سطر حساب واضح بعد كل هجوم ---------- */
+  var _attack = attack;
+  attack = function(st, side, li, targetLi){
+    if(targetLi == null) targetLi = li;
+    var foeSide = other(side);
+    var me = st.sides[side].lanes[li] ? st.sides[side].lanes[li].creature : null;
+    var foe = st.sides[foeSide].lanes[targetLi] ? st.sides[foeSide].lanes[targetLi].creature : null;
+    var myAtk = me ? atkOf(st, side, li) : 0;
+    var defAtk = foe ? atkOf(st, foeSide, targetLi) : 0;
+    var defHp = foe ? hpOf(st, foeSide, targetLi) : 0;
+    var armor = foe ? (C[foe.id].armor || 0) : 0;
+    var ok = _attack(st, side, li, targetLi);
+    if(ok && me && foe){
+      log(st, 'الحساب: هجوم ' + C[me.id].name + ' ' + myAtk + ' − درع ' + armor +
+        ' = ' + Math.max(0, myAtk - armor) + ' على صحة ' + defHp +
+        ' · ضرر راجع ' + defAtk + '.');
+    }
+    return ok;
+  };
+
+  /* ---------- ٣) السجل: زر إغلاق + Esc + ضغطة برّه ---------- */
+  function closeLog(){
+    if(typeof logOpen === 'undefined') return;
+    logOpen = false;
+    renderLog();
+  }
+  var _renderLog = renderLog;
+  renderLog = function(){
+    _renderLog();
+    var l = document.getElementById('log');
+    if(!l || !l.classList.contains('open')) return;
+    if(!l.querySelector('.logx')){
+      var x = document.createElement('button');
+      x.className = 'logx';
+      x.type = 'button';
+      x.title = 'اقفل السجل';
+      x.textContent = '✕';
+      x.addEventListener('click', function(ev){ ev.stopPropagation(); closeLog(); });
+      l.insertBefore(x, l.firstChild);
+    }
+    l.scrollTop = l.scrollHeight;
+  };
+
+  document.addEventListener('keydown', function(ev){
+    if(ev.key === 'Escape' && typeof logOpen !== 'undefined' && logOpen){
+      ev.preventDefault(); ev.stopPropagation(); closeLog();
+    }
+  }, true);
+
+  document.addEventListener('click', function(ev){
+    if(typeof logOpen === 'undefined' || !logOpen) return;
+    var l = document.getElementById('log');
+    if(!l) return;
+    var t = ev.target;
+    if(l.contains(t)) return;
+    if(t && (t.id === 'btnLog' || (t.closest && t.closest('#btnLog')))) return;
+    closeLog();
+  }, true);
+
+  /* ---------- ٤) ساحة التجارب: نفس أرقام القتال الحقيقية ---------- */
+  var _arAtk = arAtk;
+  arAtk = function(c, li, foe){
+    if(!c) return 0;
+    var cd = C[c.id];
+    var v = cd.atk + (c.atkBuff || 0);
+    if(AR.built[li] && cd.land === AR.land[li] && foe && C[foe.id].land !== cd.land) v += 3;
+    return Math.max(0, v);
+  };
+  var _arHp = arHp;
+  arHp = function(c){
+    if(!c) return 0;
+    return Math.max(0, C[c.id].hp + (c.defBuff || 0) - (c.dmg || 0));
+  };
+
+  window.CW_FIX = { closeLog: closeLog };
 })();

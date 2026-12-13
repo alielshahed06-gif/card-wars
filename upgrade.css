@@ -264,7 +264,7 @@
 .fcinev{position:fixed;inset:0;z-index:210;background:#000;display:flex;align-items:center;justify-content:center;
   animation:c3in .2s ease-out both}
 .fcinev.out{animation:c3out .4s ease-in forwards}
-.fcinev .cvv{width:auto;height:auto;max-width:min(1280px,100vw);max-height:min(70vh,100vh);object-fit:contain;display:block;
+.fcinev .cvv{width:auto;height:auto;max-width:100vw;max-height:100vh;object-fit:contain;display:block;
   background:#000;box-shadow:0 0 0 1px rgba(255,215,106,.18), 0 2vmin 6vmin rgba(0,0,0,.85);border-radius:.4vmin}
 .fcinev::before{content:"";position:absolute;inset:0;pointer-events:none;
   background:radial-gradient(closest-side at 50% 50%, rgba(60,120,90,.18), transparent 78%)}
@@ -298,3 +298,78 @@
   border:1px solid #a33a3a;background:linear-gradient(180deg,#3a1414,#1a0808);
   box-shadow:0 2px 6px rgba(0,0,0,.6);margin:0 0 4px 4px}
 .logx:hover{color:#fff;background:linear-gradient(180deg,#5e1c1c,#2a0a0a);border-color:#ff8a8a}
+
+/* =========================================================
+   تاج الثلاثة على الطاولة — مجسم واقف على قاعدة
+   ========================================================= */
+.card.ffig{background:none;border:0;box-shadow:none;overflow:visible;max-width:172px;width:100%;
+  aspect-ratio:auto;height:100%;display:flex;align-items:flex-end;justify-content:center;
+  perspective:520px;perspective-origin:50% 70%}
+.card.ffig .ffig-in{position:relative;width:100%;height:100%;display:flex;align-items:flex-end;justify-content:center}
+
+.card.ffig .ffig-halo{position:absolute;left:50%;bottom:6%;width:120%;height:88%;transform:translateX(-50%);
+  background:radial-gradient(ellipse at 50% 62%, rgba(90,220,160,.30), rgba(255,205,90,.16) 46%, transparent 72%);
+  filter:blur(6px);pointer-events:none;animation:ffigHalo 5.5s ease-in-out infinite}
+@keyframes ffigHalo{0%,100%{opacity:.75}50%{opacity:1}}
+
+.card.ffig .ffig-body{position:relative;width:96%;height:92%;transform-style:preserve-3d;
+  transform:rotateY(-9deg) rotateX(5deg);animation:ffigSway 7s ease-in-out infinite;
+  filter:drop-shadow(0 10px 10px rgba(0,0,0,.75))}
+@keyframes ffigSway{
+  0%,100%{transform:rotateY(-9deg) rotateX(5deg) translateY(0)}
+  50%{transform:rotateY(7deg) rotateX(2deg) translateY(-2px)}
+}
+.card.ffig .ffig-art{width:100%;height:100%;object-fit:cover;object-position:50% 6%;display:block;
+  border-radius:46% 46% 8% 8% / 32% 32% 5% 5%;
+  -webkit-mask-image:linear-gradient(#000 74%, rgba(0,0,0,.25) 92%, transparent 100%);
+  mask-image:linear-gradient(#000 74%, rgba(0,0,0,.25) 92%, transparent 100%)}
+.card.ffig .ffig-noart{display:flex;align-items:center;justify-content:center;font-size:44px;
+  background:radial-gradient(circle at 50% 40%, #2a4a38, #0a1410)}
+.card.ffig .ffig-rim{position:absolute;inset:0;border-radius:46% 46% 8% 8% / 32% 32% 5% 5%;pointer-events:none;
+  box-shadow:inset 0 0 14px rgba(120,255,190,.35), inset 0 -10px 18px rgba(0,0,0,.65);
+  border:1px solid rgba(255,225,150,.35)}
+
+.card.ffig .ffig-plinth{position:absolute;left:50%;bottom:0;width:74%;height:9px;transform:translateX(-50%);
+  border-radius:50%;
+  background:radial-gradient(ellipse at 50% 35%, #8d8272 0%, #5b5245 42%, #2b271f 78%, #17140f 100%);
+  box-shadow:0 3px 9px rgba(0,0,0,.85), inset 0 1px 0 rgba(255,255,255,.35), inset 0 -2px 3px rgba(0,0,0,.6)}
+.card.ffig .ffig-plinth i{position:absolute;left:8%;right:8%;top:-2px;height:4px;border-radius:50%;
+  background:linear-gradient(90deg, rgba(255,240,200,.15), rgba(255,240,200,.5), rgba(255,240,200,.15))}
+
+.card.ffig .ffig-shadow{position:absolute;left:50%;bottom:-5px;width:70%;height:13px;transform:translateX(-50%);
+  border-radius:50%;background:radial-gradient(ellipse, rgba(0,0,0,.8), transparent 72%);filter:blur(3px)}
+
+.card.ffig .ffig-plate{position:absolute;z-index:6;min-width:26px;padding:1px 6px;border-radius:8px;
+  font-weight:900;font-size:11.5px;line-height:1.35;text-align:center;
+  box-shadow:0 3px 9px rgba(0,0,0,.75), inset 0 1px 0 rgba(255,255,255,.45);
+  animation:ffigBob 5s ease-in-out infinite}
+.card.ffig .ffig-plate i{font-style:normal;font-size:8.5px;opacity:.85;margin-inline-start:2px}
+.card.ffig .ffp-a{right:-13px;top:33%;color:#2b1204;
+  background:linear-gradient(180deg,#ffc08a,#c4601f);border:1px solid #8a3d10}
+.card.ffig .ffp-h{left:-13px;top:50%;color:#06131c;direction:ltr;
+  background:linear-gradient(180deg,#a9e2ff,#3a7ea6);border:1px solid #1f577a;
+  animation-delay:-2.4s}
+@keyframes ffigBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+
+.card.ffig .ffig-nm{position:absolute;bottom:-4px;left:50%;transform:translateX(-50%);z-index:7;
+  font-size:8.5px;font-weight:900;color:#ffe9b8;white-space:nowrap;padding:1px 6px;border-radius:6px;
+  background:linear-gradient(180deg,rgba(52,38,12,.95),rgba(20,14,4,.95));border:1px solid #8a6a24;
+  box-shadow:0 2px 6px rgba(0,0,0,.7)}
+
+.card.ffig.ready{box-shadow:none;animation:none}
+.card.ffig.ready .ffig-body{filter:drop-shadow(0 0 10px rgba(125,255,176,.75)) drop-shadow(0 10px 10px rgba(0,0,0,.75))}
+.card.ffig.sel{transform:none;box-shadow:none}
+.card.ffig.sel .ffig-body{filter:drop-shadow(0 0 12px rgba(255,217,138,.9)) drop-shadow(0 10px 10px rgba(0,0,0,.75))}
+.card.ffig.tapped .ffig-body{filter:grayscale(.35) brightness(.8) drop-shadow(0 10px 10px rgba(0,0,0,.75))}
+.card.ffig.hit .ffig-body{animation:ffigHit .34s ease}
+@keyframes ffigHit{0%,100%{transform:rotateY(-9deg) rotateX(5deg)}
+  30%{transform:translateX(-5px) rotateY(-14deg) rotateX(9deg);filter:brightness(1.7)}
+  65%{transform:translateX(4px) rotateY(-4deg) rotateX(3deg);filter:brightness(1.3)}}
+@media (max-width:520px){
+  .card.ffig{max-width:96px}
+  .card.ffig .ffig-plate{font-size:9.5px;min-width:20px;padding:0 4px}
+  .card.ffig .ffp-a{right:-6px}
+  .card.ffig .ffp-h{left:-6px}
+  .card.ffig .ffig-nm{font-size:7px;bottom:-11px}
+  .card.ffig .ffig-plinth{height:7px}
+}

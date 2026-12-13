@@ -259,3 +259,25 @@
   font-size:clamp(12px,1.9vmin,16px);color:#ffe9b8;background:rgba(10,16,22,.82);
   border:1px solid #7a5f22;box-shadow:0 1vmin 3vmin rgba(0,0,0,.6);animation:c3in .4s ease-out 1s both}
 .c3skip:hover{background:rgba(24,32,42,.95);border-color:#ffd76a}
+
+/* ---------- سينما الفيديو ---------- */
+.fcinev{position:fixed;inset:0;z-index:210;background:#000;display:flex;align-items:center;justify-content:center;
+  animation:c3in .2s ease-out both}
+.fcinev.out{animation:c3out .4s ease-in forwards}
+.fcinev .cvv{width:100%;height:100%;object-fit:contain;display:block;background:#000}
+.fcinev .cvvskip{position:absolute;bottom:2.6vmin;right:2.6vmin;z-index:6;
+  padding:1.4vmin 3.4vmin;border-radius:99px;cursor:pointer;font-family:inherit;font-weight:800;
+  font-size:clamp(12px,1.9vmin,16px);color:#ffe9b8;background:rgba(10,16,22,.82);
+  border:1px solid #7a5f22;box-shadow:0 1vmin 3vmin rgba(0,0,0,.6)}
+.fcinev .cvvskip:hover{background:rgba(24,32,42,.95);border-color:#ffd76a}
+
+/* ---------- ساحة التجارب: أزرار السينما ---------- */
+.arcinema{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:9px}
+.archip.arbig{font-size:13px;padding:10px 15px;font-weight:800;border-color:#7a5fb8;
+  background:linear-gradient(180deg,#2c2150,#1a1330);color:#e9e1ff}
+.archip.arbig:hover{border-color:#b39bff;background:linear-gradient(180deg,#3a2b6b,#221942)}
+.artokrow{flex:1 1 100%;display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:8px 2px 2px;
+  border-top:1px solid #1a2532;margin-top:6px}
+.artoklbl{font-size:10px;color:#8fa1b8}
+.archip.artok{font-size:10.5px;padding:5px 9px}
+@media (max-width:560px){ .archip.arbig{font-size:11.5px;padding:9px 11px} }

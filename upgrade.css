@@ -375,3 +375,27 @@
   .card.ffig .ffig-plinth{height:7px}
 }
 
+/* ---------- وش الكارت: الرسمة الكاملة مالية الكارت ---------- */
+.card.hero-crownOfThree .heroart{width:100%;height:100%;bottom:0;object-fit:cover;object-position:50% 44%}
+.hand .card.hero-crownOfThree .heroart{width:100%;bottom:0}
+.card.big.hero-crownOfThree .heroart{width:100%;bottom:0}
+.card.hero-crownOfThree .heroscrim{height:70%}
+@media (max-width:520px){
+  .hand .card.hero-crownOfThree .heroart{width:100%;bottom:0}
+}
+
+/* ---------- ساحة التجارب: سطر المبنى + المجسم ---------- */
+.arbldrow{display:flex;align-items:center;justify-content:center;gap:4px;min-height:17px;font-size:9.5px}
+.arbldrow .arbld{display:inline-flex;align-items:center;gap:3px;padding:1px 6px;border-radius:7px;
+  background:linear-gradient(180deg,#3a3320,#221c10);border:1px solid #8a6a24;color:#ffe9b8;white-space:nowrap;max-width:100%;overflow:hidden}
+.arbldrow .arbld i{font-style:normal}
+.arbldrow .arbldx{font-family:inherit;font-size:9px;line-height:1;cursor:pointer;padding:2px 5px;border-radius:6px;
+  border:1px solid #6b3a2a;background:#2a1410;color:#ffb9a0}
+.arbldrow .arbldempty{font-size:9.5px;color:#7d8fa3;border:1px dashed #3d4f68;border-radius:7px;padding:0 6px;cursor:pointer}
+.arbldrow:not(.on):hover .arbldempty{color:#cfe0f0;border-color:#5b7fa6}
+.arcard .card.ffig{width:96px;height:134px}
+@media (max-width:520px){
+  .arcard .card.ffig{width:74px;height:104px}
+  .arbldrow{font-size:9px}
+}
+

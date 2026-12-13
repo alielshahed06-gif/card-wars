@@ -264,7 +264,7 @@
 .fcinev{position:fixed;inset:0;z-index:210;background:#000;display:flex;align-items:center;justify-content:center;
   animation:c3in .2s ease-out both}
 .fcinev.out{animation:c3out .4s ease-in forwards}
-.fcinev .cvv{width:auto;height:auto;max-width:100vw;max-height:100vh;object-fit:contain;display:block;
+.fcinev .cvv{width:auto;height:auto;max-width:min(1280px,100vw);max-height:min(70vh,100vh);object-fit:contain;display:block;
   background:#000;box-shadow:0 0 0 1px rgba(255,215,106,.18), 0 2vmin 6vmin rgba(0,0,0,.85);border-radius:.4vmin}
 .fcinev::before{content:"";position:absolute;inset:0;pointer-events:none;
   background:radial-gradient(closest-side at 50% 50%, rgba(60,120,90,.18), transparent 78%)}

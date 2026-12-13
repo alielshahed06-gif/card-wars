@@ -399,3 +399,19 @@
   .arbldrow{font-size:9px}
 }
 
+/* ---------- الطاولة كلها تدخل في الشاشة: كروت الإيد بتصغر مع قصر الشاشة ---------- */
+@media (min-width:521px){
+  .hand .card{height:clamp(104px, 20.5dvh, 156px);width:auto;aspect-ratio:5/7}
+  .hand .card .art{height:clamp(38px, 7.6dvh, 58px)}
+}
+.handzone{min-height:clamp(112px, 24dvh, 176px)}
+@media (max-height:780px){
+  .hand{padding:8px 2px 3px}
+  .controls .btn{padding:7px 10px;font-size:12px}
+  .controls{gap:5px}
+}
+@media (max-height:660px){
+  .controls .btn{padding:5px 9px;font-size:11px}
+  .hand .card .txt{-webkit-line-clamp:1}
+}
+
